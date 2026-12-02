@@ -144,14 +144,24 @@ header nav a:hover { text-decoration: underline }
 .model:nth-child(1) { top: calc(env(safe-area-inset-top, 0px) + 84px) }
 .model:nth-child(2) { top: calc(env(safe-area-inset-top, 0px) + 100px) }
 .model:nth-child(3) { top: calc(env(safe-area-inset-top, 0px) + 116px) }
-.gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr 1fr; gap: 10px; height: min(640px, calc(100vh - 200px)); min-height: 420px }
-.gallery .ph:first-child { grid-row: 1 / 4 }
+.gal { position: relative; min-width: 0 }
+.gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 12px; height: min(640px, calc(100vh - 200px)); min-height: 420px }
+.gallery::-webkit-scrollbar { display: none }
+.gallery .ph { flex: 0 0 100%; scroll-snap-align: start; border-radius: 0; align-items: flex-end; padding-bottom: 56px }
+.gal-nav { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; align-items: center; gap: 12px; pointer-events: none }
+.gal-nav button { pointer-events: auto; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface); color: var(--strong); font-size: 18px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.15) }
+.gal-nav button[disabled] { opacity: .4; cursor: default }
+.gal-count { pointer-events: auto; background: var(--surface); border-radius: 20px; padding: 4px 12px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums }
 .m-info { display: grid; gap: 16px; align-content: start; min-width: 0 }
 .m-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px }
 .m-head h3 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 700; letter-spacing: .02em }
 .m-head .who { color: var(--muted); font-size: 17px }
-.story { font-size: 17px; max-width: 52ch }
+.story { font-size: 19px; line-height: 1.45; color: var(--strong); max-width: 40ch }
 .fleet { font-size: 14px; color: var(--muted) }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0 }
+.facts div { background: var(--surface); padding: 12px 14px; display: grid; gap: 2px }
+.facts dt { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600 }
+.facts dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--strong) }
 .specs { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 15px; margin: 0 }
 .specs dt { color: var(--muted) }
 .specs dd { margin: 0 }
@@ -168,8 +178,8 @@ header nav a:hover { text-decoration: underline }
 @media (max-width: 960px) {
   .model { position: static; min-height: 0; grid-template-columns: 1fr; padding: 0 0 22px; gap: 20px; overflow: hidden; box-shadow: none }
   .model .m-info { padding: 0 18px }
-  .gallery { display: flex; height: auto; min-height: 0; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px }
-  .gallery .ph { flex: 0 0 86%; aspect-ratio: 4 / 5; scroll-snap-align: start; border-radius: 0 }
+  .gallery { height: auto; min-height: 0; border-radius: 0 }
+  .gallery .ph { aspect-ratio: 4 / 5 }
   .index { grid-template-columns: 1fr; gap: 8px }
   .index a { grid-template-columns: 1fr auto; align-items: center }
   .index a span:not(.pr) { display: none }
@@ -246,6 +256,10 @@ table.ins thead th { border-top: 0; font-size: 14px; color: var(--muted); font-w
 .person { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: center }
 .person .ph { aspect-ratio: 1; border-radius: 50% }
 .contacts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px }
+.ways { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line) }
+.ways li { display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px }
+.ways b { color: var(--strong) }
+@media (max-width: 600px) { .ways li { grid-template-columns: 1fr } }
 @media (max-width: 600px) { .person { grid-template-columns: 1fr } .person .ph { width: 140px } }
 
 /* Кроки */
@@ -258,16 +272,35 @@ table.ins thead th { border-top: 0; font-size: 14px; color: var(--muted); font-w
 @media (max-width: 480px) { .steps { grid-template-columns: 1fr } }
 
 /* FAQ */
-.faq { max-width: 820px; display: grid }
-.faq details { border-top: 1px solid var(--line); padding: 18px 0 }
+.faq-wrap { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; align-items: start }
+.faq-aside { display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 96px) }
+.faq-aside .ask { margin-top: 12px; display: grid; gap: 12px; justify-items: start; border-top: 1px solid var(--line); padding-top: 20px }
+.faq { display: grid }
+.faq details { border-top: 1px solid var(--line) }
 .faq details:last-child { border-bottom: 1px solid var(--line) }
-.faq summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style-position: outside }
-.faq details p { margin-top: 10px; color: var(--fg); max-width: 68ch }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0 }
+.faq summary::-webkit-details-marker { display: none }
+.faq summary::after { content: "+"; flex: 0 0 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--strong); display: grid; place-items: center; font-size: 20px; font-weight: 400; line-height: 1 }
+.faq details[open] summary::after { content: "−" }
+.faq summary:hover { text-decoration: underline }
+.faq details p { padding: 0 48px 20px 0; color: var(--fg); max-width: 68ch }
+@media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; gap: 24px } .faq-aside { position: static } .faq-aside .ask { display: none } .faq details p { padding-right: 0 } }
 
 /* фінал */
 .final { text-align: left; display: grid; gap: 16px; justify-items: start }
-footer { border-top: 1px solid var(--line); padding-block: 36px 120px; font-size: 14px; color: var(--muted) }
-footer .wrap > div { display: flex; flex-wrap: wrap; gap: 12px 32px }
+footer { background: var(--strong); color: var(--inv); padding-block: 64px 40px; font-size: 15px }
+footer a { color: var(--inv); text-decoration: none }
+footer a:hover { text-decoration: underline }
+.f-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px }
+.f-brand { display: grid; gap: 14px; align-content: start }
+.f-brand .logo { color: var(--inv); font-size: 22px }
+.f-brand p { opacity: .75; max-width: 30ch }
+.f-col { display: grid; gap: 10px; align-content: start }
+.f-col h4 { margin: 0 0 4px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; font-weight: 600 }
+.f-col .btn { background: var(--inv); color: var(--strong); border-color: var(--inv); justify-self: start; margin-top: 4px }
+.f-bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; opacity: .7 }
+@media (max-width: 860px) { .f-top { grid-template-columns: 1fr 1fr } .f-brand { grid-column: 1 / -1 } }
+@media (max-width: 600px) { footer { padding-bottom: 110px } .f-top { grid-template-columns: 1fr; gap: 28px } }
 
 /* мобільна липка панель */
 .mbar { display: none }
@@ -406,12 +439,11 @@ body.ux .ux-note { display: block }
       <div class="sec-head">
         <span class="eyebrow">Кемпери</span>
         <h2 id="h-models">Ваш кемпер для вашої подорожі</h2>
-        <p class="muted">У парку 12 кемперів трьох моделей<span class="inv">приклад</span>. У кожному автомат, постіль і рушники на всіх. Душ, туалет, ліжка й планування описані в картці кожної моделі.</p>
+        <p class="muted">Три моделі, 12 кемперів у парку<span class="inv">приклад</span>. У кожному автомат, постіль і рушники на всіх.</p>
       </div>
       <div id="resultStatus"></div>
-      <nav class="index" id="mIndex" aria-label="Моделі"></nav>
       <div class="stack" id="cards"></div>
-      <aside class="ux-note"><b>UX · кемпери</b>Моделей лише три, тому замість сітки кожна має власний великий блок з атмосферними фото й історією, блоки накладаються один на одного під час прокрутки (рішення Юлії, 26.11). Щоб не загубилося порівняння, над блоками короткий покажчик: три моделі з ціною чи статусом. Розмір парку 12 машин і розподіл 5/4/3 вигадані для прототипу. До пошуку картки показують сезонний діапазон, після пошуку суму за вибрані дати. Якщо модель зайнята: спершу найближчі дати цієї ж моделі, нижче інші вільні моделі. Дати самі не міняються, параметри пошуку зберігаються. Характеристики з позначкою «приклад» вигадані для прототипу, «уточнити» ще не вирішено. Стани: <a href="#demo-busy">зайнятий COAST</a>, <a href="#demo-none">усе зайнято</a>.</aside>
+      <aside class="ux-note"><b>UX · кемпери</b>Моделей лише три, тому замість сітки кожна має власний великий блок з атмосферними фото й історією, блоки накладаються один на одного під час прокрутки (рішення Юлії, 26.11). Покажчик моделей над блоками прибрано (рішення Юлії, 02.12): він повторював картки. Галерея: одне велике фото, гортається стрілками або свайпом, лічильник «1 / 4». У картці три рівні тексту: одна фраза-історія, 4 факти плиткою, ціна й кнопка. «Коробка автомат» прибрана з картки, бо це вже сказано під першим екраном для всіх моделей. Розмір парку 12 машин і розподіл 5/4/3 вигадані для прототипу. До пошуку картки показують сезонний діапазон, після пошуку суму за вибрані дати. Якщо модель зайнята: спершу найближчі дати цієї ж моделі, нижче інші вільні моделі. Дати самі не міняються, параметри пошуку зберігаються. Характеристики з позначкою «приклад» вигадані для прототипу, «уточнити» ще не вирішено. Стани: <a href="#demo-busy">зайнятий COAST</a>, <a href="#demo-none">усе зайнято</a>.</aside>
     </div>
   </section>
 
@@ -548,9 +580,11 @@ body.ux .ux-note { display: block }
 
   <section class="blk" id="faq" aria-labelledby="h-faq">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="faq-wrap">
+      <div class="faq-aside">
         <span class="eyebrow">Питання й відповіді</span>
         <h2 id="h-faq">Перед бронюванням часто питають</h2>
+        <div class="ask"><p>Не знайшли відповіді? Відповідаємо в WhatsApp щодня з 09:00 до 20:00.</p><a class="btn sm ghost" href="https://wa.me/351000000000" target="_blank" rel="noopener">Запитати в WhatsApp</a></div>
       </div>
       <div class="faq">
         <details><summary>Чи можна із собакою?</summary><p>Так, до двох собак без доплати. Позначте це в пошуку, щоб ми підготували кемпер.</p></details>
@@ -561,6 +595,8 @@ body.ux .ux-note { display: block }
         <details><summary>Що робити, якщо кемпер зламався в дорозі?</summary><p>Дзвоніть на екстрену лінію 24/7 з договору. Ми організуємо допомогу на дорозі й скажемо, що робити далі.</p></details>
         <details><summary>Я ніколи не їздив на кемпері. Впораюся?</summary><p>Усі моделі з автоматом, за кермом вони схожі на великий мінівен. На видачі ми все покажемо, а з First Trip інструктаж довший і є маршрут на перші дні.</p></details>
       </div>
+      </div>
+      <aside class="ux-note"><b>UX · питання</b>Заголовок і питання поруч у дві колонки, ліворуч підказка «запитати в WhatsApp» для тих, хто не знайшов відповіді (рішення Юлії, 02.12: прибрати порожнечу праворуч). Плюс біля кожного питання показує, що його можна розгорнути, у відкритому стає мінусом. На телефоні одна колонка.</aside>
     </div>
   </section>
 
@@ -569,8 +605,12 @@ body.ux .ux-note { display: block }
       <div style="display:grid;gap:14px">
         <span class="eyebrow">Про нас</span>
         <h2 id="h-about">Невелика команда в Лісабоні</h2>
-        <p style="max-width:62ch">Ми самі багато їздили на орендованих кемперах і знаємо, як це: брудний салон і чат-бот замість людини. Тому в NOVARO 12 кемперів, кожен ми готуємо самі, а на кожне питання відповідає людина.<span class="inv">приклад історії</span></p>
-        <p style="max-width:62ch">Пишіть у WhatsApp або дзвоніть щодня з 09:00 до 20:00 за часом Лісабона. Той, хто відповідає вам до поїздки, зустріне вас на видачі й покаже кемпер. Якщо в дорозі щось зламалося, номер екстреної лінії 24/7 буде у вашому договорі.</p>
+        <p style="max-width:52ch;font-size:18px;color:var(--strong)">Ми самі їздили на орендованих кемперах і бачили брудний салон і чат-бот замість людини. Тому кожен кемпер готуємо самі, а відповідає вам людина.<span class="inv">приклад історії</span></p>
+        <ul class="ways">
+          <li><b>WhatsApp або дзвінок</b><span>щодня 09:00–20:00, час Лісабона</span></li>
+          <li><b>На видачі</b><span>вас зустріне той, хто відповідав до поїздки</span></li>
+          <li><b>У дорозі</b><span>екстрена лінія 24/7, номер у договорі</span></li>
+        </ul>
         <div class="contacts">
           <a class="btn sm" href="https://wa.me/351000000000" target="_blank" rel="noopener">Написати у WhatsApp</a>
           <span class="btn sm ghost" style="cursor:text;user-select:all">+351 900 000 000</span>
@@ -583,7 +623,7 @@ body.ux .ux-note { display: block }
         <p class="small muted" style="grid-column:1/-1">Імена, ролі й фото <span class="tbd">уточнити</span></p>
       </div>
     </div>
-    <div class="wrap"><aside class="ux-note"><b>UX · про нас</b>Об'єднано з «Живою людиною» (рішення Юлії, 26.11), щоб не повторювати одне й те саме двічі. Біль «немає з ким говорити» (сегмент Б) закриває конкретна людина з фото й роллю. Історія команди вигадана для прототипу.</aside></div>
+    <div class="wrap"><aside class="ux-note"><b>UX · про нас</b>Об'єднано з «Живою людиною» (рішення Юлії, 26.11), щоб не повторювати одне й те саме двічі. 02.12: історія скорочена до двох речень, контакти подані трьома рядками «канал → коли», бо людина шукає тут саме спосіб зв'язку. Біль «немає з ким говорити» (сегмент Б) закриває конкретна людина з фото й роллю. Історія команди вигадана для прототипу.</aside></div>
   </section>
 
   <section class="blk" id="base" aria-labelledby="h-base">
@@ -722,11 +762,31 @@ body.ux .ux-note { display: block }
 
 <footer>
   <div class="wrap">
-    <div>
-      <span>NOVARO · оренда кемперів, Лісабон</span>
-      <span>WhatsApp і телефон +351 900 000 000, щодня 09:00–20:00</span>
-      <span>Договір оренди · Конфіденційність</span>
-      <span><b>Навчальний прототип, оплата не списується</b></span>
+    <div class="f-top">
+      <div class="f-brand">
+        <a class="logo" href="#top" data-go="home">NOVARO</a>
+        <p>Оренда кемперів у Лісабоні. Готуємо кожен кемпер самі й передаємо з рук у руки.</p>
+      </div>
+      <nav class="f-col" aria-label="Розділи сайту">
+        <h4>Сайт</h4>
+        <a href="#models">Кемпери</a><a href="#price">Ціна й умови</a><a href="#gear">Оснащення</a><a href="#routes">Маршрути</a><a href="#faq">Питання</a>
+      </nav>
+      <div class="f-col">
+        <h4>Зв'язок</h4>
+        <a href="https://wa.me/351000000000" target="_blank" rel="noopener">WhatsApp +351 900 000 000</a>
+        <span>щодня 09:00–20:00, час Лісабона</span>
+        <span>У дорозі: екстрена лінія 24/7, номер у договорі</span>
+      </div>
+      <div class="f-col">
+        <h4>База</h4>
+        <span>Біля аеропорту Лісабона <span class="tbd" style="color:inherit;border-color:currentColor">адреса</span></span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Lisbon+Airport" target="_blank" rel="noopener">Відкрити на карті</a>
+        <a class="btn sm" href="#search" data-cta>Перевірити наявність</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2027 NOVARO · Навчальний прототип, оплата не списується</span>
+      <span><a href="#book" onclick="return false">Договір оренди</a> · <a href="#price">Умови скасування</a> · <a href="#top" onclick="return false">Конфіденційність</a></span>
     </div>
   </div>
 </footer>
@@ -739,9 +799,9 @@ body.ux .ux-note { display: block }
 <script>
 (function () {
   var MODELS = [
-    { id: 'COAST', who: 'Для пари', cap: 2, fleet: 5, story: 'Для двох, хто звик до хорошого готелю. Ліжко стоїть поперек салону під заднім вікном: відчиняєте двері зранку, і перед вами океан. Компактний, тому легко паркується у вузьких вуличках старих містечок.', beds: '2 місця, одне двоспальне ліжко', size: '≈ 5,4 м, як великий мінівен', bath: 'вуличний душ, біотуалет', kitchen: 'дві конфорки, холодильник 40 л', p: [120,145,175], photos: ['спальна зона, ранкове світло, вид на узбережжя', 'кухня з посудом', 'кемпер на парковці біля океану', 'план салону'] },
-    { id: 'NOMAD', who: 'Для сім\'ї до 4', cap: 4, fleet: 4, story: 'Для сім\'ї з дітьми. Батьки сплять унизу, діти нагорі, в ліжку під дахом, що піднімається за хвилину. Душ і туалет усередині, тож вечір у кемпінгу не залежить від черги в санблок.', beds: '4 місця: ліжко внизу і на даху', size: '≈ 6 м', bath: 'душ і касетний туалет усередині', kitchen: 'дві конфорки, холодильник 70 л', p: [150,180,215], photos: ['салон удень, діти в ліжку під дахом', 'стіл на чотирьох', 'кемпер біля пляжу ввечері', 'план салону'] },
-    { id: 'HORIZON', who: 'Для 4 дорослих', cap: 4, fleet: 3, story: 'Для чотирьох друзів, які не хочуть ділити одне ліжко. Дві окремі спальні зони, окремий санвузол і стіл, за яким усі четверо вечеряють разом, навіть якщо надворі дощ.', beds: '4 місця, два окремі двоспальні ліжка', size: '≈ 7 м', bath: 'окремий санвузол з душем', kitchen: 'три конфорки, холодильник 90 л', p: [190,225,265], photos: ['дві спальні зони, вечірнє світло', 'санвузол з душем', 'кемпер у горах', 'план салону'] }
+    { id: 'COAST', who: 'Для пари', cap: 2, fleet: 5, story: 'Відчиняєте задні двері зранку, і перед вами океан. Компактний, легко паркується в старих містечках.', beds: '1 двоспальне ліжко', size: '5,4 м, як мінівен', bath: 'вуличний душ, біотуалет', kitchen: '2 конфорки, холодильник 40 л', p: [120,145,175], photos: ['спальна зона, ранкове світло, вид на узбережжя', 'кухня з посудом', 'кемпер на парковці біля океану', 'план салону'] },
+    { id: 'NOMAD', who: 'Для сім\'ї до 4', cap: 4, fleet: 4, story: 'Батьки сплять унизу, діти нагорі, під дахом, що піднімається за хвилину. Душ і туалет усередині.', beds: 'ліжко внизу + на даху', size: '6 м', bath: 'душ і туалет усередині', kitchen: '2 конфорки, холодильник 70 л', p: [150,180,215], photos: ['салон удень, діти в ліжку під дахом', 'стіл на чотирьох', 'кемпер біля пляжу ввечері', 'план салону'] },
+    { id: 'HORIZON', who: 'Для 4 дорослих', cap: 4, fleet: 3, story: 'Дві окремі спальні зони для чотирьох друзів і стіл, за яким усі вечеряють разом, навіть у дощ.', beds: '2 окремі двоспальні ліжка', size: '7 м', bath: 'окремий санвузол з душем', kitchen: '3 конфорки, холодильник 90 л', p: [190,225,265], photos: ['дві спальні зони, вечірнє світло', 'санвузол з душем', 'кемпер у горах', 'план салону'] }
   ];
   var MON = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
   var S = { pref: '', from: '', to: '', ad: 2, ch: 0, dog: false, searched: false, demo: '', model: 'COAST', ux: false };
@@ -807,13 +867,14 @@ body.ux .ux-note { display: block }
         tag = eur(rent(m, S.from, S.to)) + ' за ' + nd(n);
         foot = '<p class="total"><b>' + eur(rent(m, S.from, S.to)) + '</b> <span class="muted">за ' + nd(n) + ', усе включено</span></p><button type="button" class="btn" data-pick="' + m.id + '">Обрати ' + m.id + '</button>';
       }
-      idx.push({ id: m.id, h: '<a href="#m-' + m.id + '"><b>' + m.id + '</b><span>' + m.who + '</span><span class="pr">' + tag + '</span></a>' });
-      var gal = m.photos.map(function (t) { return '<div class="ph">Фото ' + m.id + ': ' + t + '</div>'; }).join('');
+      idx.push({ id: m.id, h: '' });
+      var gal = m.photos.map(function (t, i) { return '<div class="ph" role="group" aria-label="Фото ' + (i + 1) + ' з ' + m.photos.length + '">Фото ' + m.id + ': ' + t + '</div>'; }).join('');
       return '<article class="model' + ((S.searched && !fits) ? ' off' : '') + '" id="m-' + m.id + '" aria-labelledby="mh-' + m.id + '">' +
-        '<div class="gallery">' + gal + '</div><div class="m-info"><div class="m-head"><h3 id="mh-' + m.id + '">' + m.id + '</h3><span class="who">' + m.who + '</span></div>' +
-        '<p class="story">' + m.story + '</p><p class="fleet">' + m.fleet + ' ' + plural(m.fleet, 'машина', 'однакові машини', 'однакових машин') + ' у парку<span class="inv">приклад</span></p>' +
-        '<dl class="specs"><dt>Спальні місця</dt><dd>' + m.beds + '<span class="inv">приклад</span></dd><dt>Душ і туалет</dt><dd>' + m.bath + '<span class="inv">приклад</span></dd><dt>Кухня</dt><dd>' + m.kitchen + '<span class="inv">приклад</span></dd><dt>Розмір</dt><dd>' + m.size + '<span class="inv">приклад</span></dd><dt>Коробка</dt><dd>автомат</dd><dt>Ліжка</dt><dd><span class="tbd">уточнити розмір</span></dd></dl>' +
-        '<a class="small" href="#gear" style="justify-self:start">Що можна додати: дошки, велосипеди, дитяче крісло</a><div class="m-foot">' + foot + '</div></div></article>';
+        '<div class="gal"><div class="gallery" tabindex="0" aria-label="Фото ' + m.id + '">' + gal + '</div><div class="gal-nav"><button type="button" data-g="-1" aria-label="Попереднє фото" disabled>←</button><span class="gal-count">1 / ' + m.photos.length + '</span><button type="button" data-g="1" aria-label="Наступне фото">→</button></div></div>' +
+        '<div class="m-info"><div class="m-head"><h3 id="mh-' + m.id + '">' + m.id + '</h3><span class="who">' + m.who + ' · ' + m.fleet + ' в парку<span class="inv">приклад</span></span></div>' +
+        '<p class="story">' + m.story + '</p>' +
+        '<dl class="facts"><div><dt>Спати</dt><dd>' + m.beds + '</dd></div><div><dt>Душ і туалет</dt><dd>' + m.bath + '</dd></div><div><dt>Кухня</dt><dd>' + m.kitchen + '</dd></div><div><dt>Довжина</dt><dd>' + m.size + '</dd></div></dl>' +
+        '<p class="small muted"><a href="#gear">Що можна додати: дошки, велосипеди, крісло</a> <span class="inv">характеристики — приклад</span><span class="tbd">розміри ліжок уточнити</span></p><div class="m-foot">' + foot + '</div></div></article>';
     });
     if (S.pref) {
       var pi = MODELS.map(function (m) { return m.id; }).indexOf(S.pref);
@@ -825,7 +886,6 @@ body.ux .ux-note { display: block }
       html = sorted.map(function (o) { return o.h; }); idx = sorted.map(function (o) { return o.x; });
     }
     $('cards').innerHTML = html.join('');
-    $('mIndex').innerHTML = idx.map(function (o) { return o.h; }).join('');
     var st = '';
     if (S.searched) {
       var line = range(S.from, S.to) + ' · ' + nd(n) + ' · ' + travellers();
@@ -842,6 +902,10 @@ body.ux .ux-note { display: block }
     if (a) { var v = a.dataset.alt.split('|'); S.from = v[1]; S.to = v[2]; S.model = v[0]; $('from').value = S.from; $('to').value = S.to; if (S.demo === 'busy' || S.demo === 'none') S.demo = ''; setDemoLinks(); renderCards(); save(); $('resultStatus').scrollIntoView(); return; }
   });
 
+  function galSync(g) { var w = g.clientWidth || 1, n = g.children.length, i = Math.round(g.scrollLeft / w), nav = g.nextElementSibling;
+    nav.querySelector('.gal-count').textContent = (i + 1) + ' / ' + n; nav.querySelector('[data-g="-1"]').disabled = i <= 0; nav.querySelector('[data-g="1"]').disabled = i >= n - 1; }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (!b) return; var g = b.closest('.gal').querySelector('.gallery'); g.scrollBy({ left: +b.dataset.g * g.clientWidth, behavior: 'smooth' }); });
+  document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('gallery')) galSync(e.target); }, true);
   document.querySelectorAll('.hs-dot').forEach(function (b) {
     b.addEventListener('click', function () { var h = b.parentNode, on = !h.classList.contains('open');
       document.querySelectorAll('.hs.open').forEach(function (x) { x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded', 'false'); });
