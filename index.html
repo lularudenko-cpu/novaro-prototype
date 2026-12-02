@@ -139,17 +139,21 @@ header nav a:hover { text-decoration: underline }
 .index a { display: grid; gap: 2px; text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--surface); font-size: 14px; color: var(--muted) }
 .index a b { font-size: 17px; color: var(--strong) }
 .index a .pr { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums }
-.stack { display: grid; gap: 32px; max-width: 860px; margin: 0 auto }
+.stack { display: grid; gap: 32px }
 .model { position: sticky; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 -10px 30px rgba(0,0,0,.10); padding: 18px 24px 20px; display: grid; gap: 12px; scroll-margin-top: 90px }
 .model:nth-child(1) { top: calc(env(safe-area-inset-top, 0px) + 76px) }
 .model:nth-child(2) { top: calc(env(safe-area-inset-top, 0px) + 88px) }
 .model:nth-child(3) { top: calc(env(safe-area-inset-top, 0px) + 100px) }
-.m-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px }
+.m-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px }
+.m-title { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap }
 .m-head h3 { font-size: 32px; font-weight: 700; letter-spacing: .02em }
 .m-head .who { color: var(--fg); font-size: 17px; font-weight: 500 }
-.m-head .fleet { color: var(--muted); font-size: 14px; margin-left: auto }
+.m-price { margin: 0 0 0 auto; font-size: 15px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; justify-content: flex-end }
+.m-price b { font-size: 26px; color: var(--strong) }
+.m-head .btn { min-width: 240px }
+.m-alts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px }
 .gal { position: relative; min-width: 0 }
-.gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 10px; aspect-ratio: 16 / 9 }
+.gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 10px; width: 100%; height: min(calc((100vw - 240px) * 9 / 16), max(360px, calc(100svh - 360px)), 675px) }
 .gallery::-webkit-scrollbar { display: none }
 .gallery .ph { flex: 0 0 100%; scroll-snap-align: start; border-radius: 0; padding: 16px 72px 44px }
 .gal-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); color: var(--strong); font-size: 18px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.18) }
@@ -164,18 +168,16 @@ header nav a:hover { text-decoration: underline }
 .facts div { background: var(--bg); border-radius: 8px; padding: 8px 12px; display: grid; gap: 2px; align-content: start }
 .facts dt { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600 }
 .facts dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--strong); line-height: 1.3 }
+.extras { position: relative }
 .extras summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 20px }
 .extras summary::-webkit-details-marker { display: none }
 .extras summary::after { content: "+"; font-weight: 400; font-size: 18px; line-height: 1 }
 .extras[open] summary::after { content: "−" }
-.extras ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px }
+.extras-pop { position: absolute; z-index: 6; left: 0; bottom: calc(100% + 8px); width: min(560px, 90vw); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.15); padding: 14px 16px }
+.extras ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px }
 .extras li { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 14px }
 .extras li b { font-weight: 600 }
 .extras .all { font-size: 14px; display: inline-block; margin-top: 8px }
-.m-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 2px }
-.m-foot .total { font-size: 15px; margin: 0 }
-.m-foot .total b { font-size: 28px; color: var(--strong) }
-.m-foot .btn { min-width: 260px }
 .model.off .gal { opacity: .5 }
 .flag { font-size: 15px; font-weight: 600; border: 1.5px solid var(--strong); border-radius: 4px; padding: 2px 8px; justify-self: start }
 .alts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; width: 100% }
@@ -183,13 +185,15 @@ header nav a:hover { text-decoration: underline }
   .stack { gap: 24px }
   .model { position: static; box-shadow: none; padding: 0 0 20px; overflow: hidden; gap: 14px }
   .model > :not(.gal) { margin-left: 16px; margin-right: 16px }
-  .m-head { padding-top: 16px; order: -1 }
-  .m-head .fleet { margin-left: 0; width: 100% }
-  .gallery { border-radius: 0; aspect-ratio: 4 / 3 }
+  .m-head { padding-top: 16px; display: contents }
+  .m-title { order: -2; margin: 16px 16px 0 }
+  .m-price { order: -1; margin: -6px 16px 0; justify-content: flex-start }
+  .m-head .btn { order: 9; margin: 4px 16px 0; min-width: 0 }
+  .m-alts { order: 9 }
+  .extras-pop { bottom: auto; top: calc(100% + 8px); width: calc(100vw - 64px) }
+  .gallery { border-radius: 0; height: auto; aspect-ratio: 4 / 3 }
   .gal-arrow { display: none }
   .facts { grid-template-columns: 1fr 1fr }
-  .m-foot { flex-direction: column; align-items: stretch }
-  .m-foot .btn { width: 100%; min-width: 0 }
 }
 @media (prefers-reduced-motion: reduce) { .model { position: static } }
 
@@ -450,7 +454,7 @@ body.ux .ux-note { display: block }
       </div>
       <div id="resultStatus"></div>
       <div class="stack" id="cards"></div>
-      <aside class="ux-note"><b>UX · кемпери</b>Моделей лише три, тому замість сітки кожна має власний великий блок з атмосферними фото й історією, блоки накладаються один на одного під час прокрутки (рішення Юлії, 26.11). Покажчик моделей над блоками прибрано (рішення Юлії, 02.12): він повторював картки. Нова картка (ТЗ Юлії, 02.12): зверху назва, для кого й кількість у парку (другорядно); фото 16:9 на всю ширину картки зі стрілками й крапками; опис в 1–2 рядки; 4 характеристики в ряд (на телефоні 2×2); «Додаткове обладнання» розгортається в картці; під тонкою лінією ціна за добу з «i» ліворуч і кнопка праворуч. Картка 860 px завширшки, бо фото 16:9 на всю ширину сторінки саме мало б 675 px висоти й картка не вмістилася б в екран. Перше фото — салон: продаємо комфорт усередині. Кнопка «Перевірити наявність» у картці підставляє цю модель у пошук. «Коробка автомат» прибрана з картки, бо це вже сказано під першим екраном для всіх моделей. Розмір парку 12 машин і розподіл 5/4/3 вигадані для прототипу. До пошуку картки показують сезонний діапазон, після пошуку суму за вибрані дати. Якщо модель зайнята: спершу найближчі дати цієї ж моделі, нижче інші вільні моделі. Дати самі не міняються, параметри пошуку зберігаються. Характеристики з позначкою «приклад» вигадані для прототипу, «уточнити» ще не вирішено. Стани: <a href="#demo-busy">зайнятий COAST</a>, <a href="#demo-none">усе зайнято</a>.</aside>
+      <aside class="ux-note"><b>UX · кемпери</b>Моделей лише три, тому замість сітки кожна має власний великий блок з атмосферними фото й історією, блоки накладаються один на одного під час прокрутки (рішення Юлії, 26.11). Покажчик моделей над блоками прибрано (рішення Юлії, 02.12): він повторював картки. Нова картка (ТЗ Юлії, 02.12): зверху назва, для кого й кількість у парку (другорядно); фото 16:9 на всю ширину картки зі стрілками й крапками; опис в 1–2 рядки; 4 характеристики в ряд (на телефоні 2×2); «Додаткове обладнання» розгортається в картці; під тонкою лінією ціна за добу з «i» ліворуч і кнопка праворуч. 02.12, друга ітерація: картка знову на всю сітку; назва, для кого, ціна й кнопка в одному верхньому ряду (картка ознайомча, точна ціна — після пошуку); «у парку» прибрано. Фото 16:9, але не вище за екран мінус 360 px, щоб картка вміщалася на 1440×900 (на низьких екранах фото кадрується ширше). «Додаткове обладнання» відкривається поверх, а не розсуває картку, бо інакше наступна картка наїжджала на низ. Перше фото — салон: продаємо комфорт усередині. Кнопка «Перевірити наявність» у картці підставляє цю модель у пошук. «Коробка автомат» прибрана з картки, бо це вже сказано під першим екраном для всіх моделей. Розмір парку 12 машин і розподіл 5/4/3 вигадані для прототипу. До пошуку картки показують сезонний діапазон, після пошуку суму за вибрані дати. Якщо модель зайнята: спершу найближчі дати цієї ж моделі, нижче інші вільні моделі. Дати самі не міняються, параметри пошуку зберігаються. Характеристики з позначкою «приклад» вигадані для прототипу, «уточнити» ще не вирішено. Стани: <a href="#demo-busy">зайнятий COAST</a>, <a href="#demo-none">усе зайнято</a>.</aside>
     </div>
   </section>
 
@@ -861,19 +865,19 @@ body.ux .ux-note { display: block }
   function renderCards() {
     var busy = S.searched ? busyIds() : [], n = S.searched ? days(S.from, S.to) : 0, idx = [];
     var html = MODELS.map(function (m) {
-      var fits = people() <= m.cap, isBusy = busy.indexOf(m.id) >= 0, foot, tag, badge = '';
+      var fits = people() <= m.cap, isBusy = busy.indexOf(m.id) >= 0, foot, tag, badge = '', alts = '';
       if (!S.searched) {
         tag = eur(m.p[0]) + '–' + m.p[2] + ' / день';
-        foot = '<p class="total"><b>' + eur(m.p[0]) + '–' + m.p[2] + '</b> <span class="muted">за добу, залежно від сезону</span>' + tip(m) + '</p><a class="btn" href="#search" data-cta data-pref="' + m.id + '">Перевірити наявність</a>';
+        foot = '<p class="m-price"><b>' + eur(m.p[0]) + '–' + m.p[2] + '</b><span class="muted">за добу, залежно від сезону</span>' + tip(m) + '</p><a class="btn" href="#search" data-cta data-pref="' + m.id + '">Перевірити наявність</a>';
       } else if (!fits) {
         tag = 'не вміщує ' + people();
-        foot = '<span class="flag">Не вміщує ' + people() + ' мандрівників</span><p class="small muted" style="margin:0">Тут ' + m.cap + ' спальних місця.</p>';
+        foot = '<p class="m-price"><span class="flag">Не вміщує ' + people() + ' мандрівників</span><span class="small muted">тут ' + m.cap + ' спальних місця</span></p>';
       } else if (isBusy) {
         tag = 'зайнятий на ваші дати'; badge = 'Зайнятий на ваші дати';
-        foot = '<span class="flag">Зайнятий на ' + range(S.from, S.to) + '</span><div class="alts"><span class="small">Найближчі вільні дати:</span>' + altDates(m) + '</div>';
+        foot = '<p class="m-price"><span class="flag">Зайнятий на ' + range(S.from, S.to) + '</span></p>'; alts = '<div class="m-alts"><span class="small">Найближчі вільні дати ' + m.id + ':</span>' + altDates(m) + '</div>';
       } else {
         tag = eur(rent(m, S.from, S.to)) + ' за ' + nd(n);
-        foot = '<p class="total"><b>' + eur(rent(m, S.from, S.to)) + '</b> <span class="muted">за ' + nd(n) + ', усе включено</span></p><button type="button" class="btn" data-pick="' + m.id + '">Обрати ' + m.id + '</button>';
+        foot = '<p class="m-price"><b>' + eur(rent(m, S.from, S.to)) + '</b><span class="muted">за ' + nd(n) + ', усе включено</span></p><button type="button" class="btn" data-pick="' + m.id + '">Обрати ' + m.id + '</button>';
         badge = 'Вільно ' + range(S.from, S.to);
       }
       idx.push({ id: m.id, h: '' });
@@ -881,14 +885,13 @@ body.ux .ux-note { display: block }
       var dots = m.photos.map(function (t, i) { return '<button type="button" data-dot="' + i + '" aria-label="Фото ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('');
       var extras = GEAR.map(function (g) { return '<li>' + g[0] + ' · <b>' + g[1] + '</b></li>'; }).join('');
       return '<article class="model' + ((S.searched && !fits) ? ' off' : '') + '" id="m-' + m.id + '" aria-labelledby="mh-' + m.id + '">' +
-        '<div class="m-head"><h3 id="mh-' + m.id + '">' + m.id + '</h3><span class="who">' + m.who + '</span><span class="fleet">' + m.fleet + ' ' + plural(m.fleet, 'кемпер', 'кемпери', 'кемперів') + ' у парку<span class="inv">приклад</span></span></div>' +
+        '<div class="m-head"><div class="m-title"><h3 id="mh-' + m.id + '">' + m.id + '</h3><span class="who">' + m.who + '</span></div>' + foot + '</div>' + alts +
         '<div class="gal"><div class="gallery" tabindex="0" aria-label="Фото ' + m.id + ', гортайте вбік">' + gal + '</div>' +
         '<button type="button" class="gal-arrow prev" data-g="-1" aria-label="Попереднє фото" disabled>←</button><button type="button" class="gal-arrow next" data-g="1" aria-label="Наступне фото">→</button>' +
         '<div class="dots">' + dots + '</div>' + (badge ? '<span class="badge">' + badge + '</span>' : '') + '</div>' +
         '<p class="story">' + m.story + '</p>' +
         '<dl class="facts"><div><dt>Спальні місця</dt><dd>' + m.beds + '</dd></div><div><dt>Душ і туалет</dt><dd>' + m.bath + '</dd></div><div><dt>Кухня</dt><dd>' + m.kitchen + '</dd></div><div><dt>Габарити</dt><dd>' + m.size + '</dd></div></dl>' +
-        '<details class="extras"><summary>Додаткове обладнання</summary><ul>' + extras + '</ul><a class="all" href="#gear">Усе оснащення з фото</a></details>' +
-        '<div class="m-foot">' + foot + '</div></article>';
+        '<details class="extras"><summary>Додаткове обладнання</summary><div class="extras-pop"><ul>' + extras + '</ul><a class="all" href="#gear">Усе оснащення з фото</a></div></details></article>';
     });
     if (S.pref) {
       var pi = MODELS.map(function (m) { return m.id; }).indexOf(S.pref);
@@ -926,6 +929,8 @@ body.ux .ux-note { display: block }
     if (c) { S.pref = c.dataset.pref; $('pref').value = S.pref; save(); }
   });
   document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('gallery')) galSync(e.target); }, true);
+  document.addEventListener('click', function (e) { document.querySelectorAll('.extras[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.extras[open]').forEach(function (d) { d.open = false; d.querySelector('summary').focus(); }); });
   document.querySelectorAll('.hs-dot').forEach(function (b) {
     b.addEventListener('click', function () { var h = b.parentNode, on = !h.classList.contains('open');
       document.querySelectorAll('.hs.open').forEach(function (x) { x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded', 'false'); });
