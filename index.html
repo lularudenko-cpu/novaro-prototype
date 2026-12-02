@@ -148,13 +148,14 @@ header nav a:hover { text-decoration: underline }
 .m-title { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap }
 .m-head h3 { font-size: 34px; font-weight: 600; letter-spacing: .01em; line-height: 1.1 }
 .m-head .who { color: var(--muted); font-size: 16px; font-weight: 400 }
-.m-price { margin: 0 0 0 auto; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; justify-content: flex-end }
-.m-price b { font-size: 30px; font-weight: 600; color: var(--strong); line-height: 1.1 }
-.m-price .muted { font-size: 14px }
-.m-head .btn { min-width: 240px; min-height: 50px; font-size: 16px; font-weight: 500 }
+.m-price { margin: 0 0 0 auto; display: flex; align-items: center; gap: 10px; justify-content: flex-end }
+.m-price b { font-size: 24px; font-weight: 600; color: var(--strong); line-height: 1.1; white-space: nowrap }
+.m-price .muted { font-size: 13px; line-height: 1.3 }
+.m-price .tip { margin-left: 0 }
+.m-head .btn { min-width: 240px; min-height: 50px; font-size: 16px; font-weight: 500; margin-left: -8px }
 .m-alts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; margin: -4px 0 16px }
 .gal { position: relative; min-width: 0 }
-.gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 10px; width: 100%; height: min(calc((100vw - 240px) * 9 / 16), max(384px, calc(100svh - 560px)), 675px) }
+.gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 10px; width: 100%; height: min(calc((100vw - 240px) * 9 / 16), max(420px, calc(100svh - 312px)), 675px) }
 .gallery::-webkit-scrollbar { display: none }
 .gallery .ph { flex: 0 0 100%; scroll-snap-align: start; border-radius: 0; padding: 16px 72px 44px; cursor: zoom-in; border: 0; font: inherit; color: inherit }
 .gal-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); color: var(--strong); font-size: 18px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.18) }
@@ -164,7 +165,13 @@ header nav a:hover { text-decoration: underline }
 .dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: var(--surface); opacity: .55; cursor: pointer; pointer-events: auto }
 .dots button[aria-current="true"] { opacity: 1; width: 22px; border-radius: 4px }
 .badge { position: absolute; top: 14px; left: 14px; background: var(--surface); color: var(--strong); border-radius: 6px; padding: 4px 10px; font-size: 14px; font-weight: 600 }
-.story { font-size: 17px; line-height: 1.45; color: var(--fg); margin: 20px 0 18px; max-width: 900px }
+.story { font-size: 16px; line-height: 1.45; color: var(--fg); margin: 18px 0 6px }
+.m-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px }
+.keys { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; font-size: 15px; font-weight: 500; color: var(--strong) }
+.keys li + li::before { content: "·"; margin: 0 10px; color: var(--muted); font-weight: 400 }
+.m-row .m-links { margin: 0 0 -10px auto }
+.spec .incl-list { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px }
+.spec .incl-list li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--strong) }
 .ico { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--strong) }
 .facts { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0 }
 .facts > div { display: grid; gap: 2px; align-content: start; padding: 0 16px; border-left: 1px solid var(--line); min-width: 0 }
@@ -239,7 +246,12 @@ body.modal-open { overflow: hidden }
   .gallery { border-radius: 0; height: auto; aspect-ratio: 4 / 3 }
   .gallery .ph { padding: 16px 16px 40px }
   .gal-arrow { display: none }
-  .story { margin: 16px 16px 16px; font-size: 16px }
+  .story { margin: 16px 16px 8px }
+  .m-row { gap: 4px 20px }
+  .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 15px; width: 100% }
+  .keys li + li::before { content: none }
+  .m-row .m-links { margin: 6px 0 0; flex-direction: column; align-items: flex-start }
+  .m-links button { min-height: 40px }
   .facts { grid-template-columns: 1fr 1fr; gap: 18px 16px }
   .facts > div, .facts > div:first-child, .facts > div:nth-child(4) { padding: 0; border-left: 0 }
   .incl { gap: 10px }
@@ -512,7 +524,7 @@ body.ux .ux-note { display: block }
       </div>
       <div id="resultStatus"></div>
       <div class="stack" id="cards"></div>
-      <aside class="ux-note"><b>UX · кемпери</b>Моделей лише три, тому кожна має власну велику картку, і картки накладаються одна на одну під час гортання. Картка за ТЗ Юлії від 02.12 побудована за принципом поступового розкриття: у самій картці лише те, що потрібно для рішення, а деталі відкриваються у вікнах. Угорі назва, діапазон ціни й кнопка «Перевірити наявність», і поки картка закріплена, кнопка лишається на екрані. Точна ціна з'являється в бронюванні, тому кількість кемперів у парку не показуємо: вона нічого не каже про вільні дати. Далі фото 16:9 на всю ширину (стрілки, крапки, клік відкриває на весь екран), опис на 1–2 рядки, шість характеристик в один ряд. Коробку передач винесено окремо, бо страх керувати великою машиною є одним з болів аудиторії. Нижче «Вже включено у вартість» і два посилання: «Повна комплектація» (таблиця за категоріями) і «Додаткове обладнання» (картки з фото й ціною). Характеристики взято з даних виробників (HYMER, Bürstner, Adria), а те, чого в джерелах немає, позначено «уточнити». Якщо картка вища за екран, вона закріплюється нижнім краєм, тож її можна догорнути до кінця. До пошуку картки показують сезонний діапазон, після пошуку суму за вибрані дати. Якщо модель зайнята: спершу найближчі дати цієї ж моделі, нижче інші вільні моделі. Дати самі не міняються, параметри пошуку зберігаються. Стани: <a href="#demo-busy">зайнятий COAST</a>, <a href="#demo-none">усе зайнято</a>.</aside>
+      <aside class="ux-note"><b>UX · кемпери</b>Моделей лише три, тому кожна має власну велику картку, і картки накладаються одна на одну під час гортання. Картка за ТЗ Юлії від 02.12 побудована за принципом поступового розкриття: у самій картці лише те, що потрібно для рішення, а деталі відкриваються у вікнах. Угорі назва, діапазон ціни й кнопка «Перевірити наявність», і поки картка закріплена, кнопка лишається на екрані. Точна ціна з'являється в бронюванні, тому кількість кемперів у парку не показуємо: вона нічого не каже про вільні дати. Далі фото 16:9 на всю ширину (стрілки, крапки, клік відкриває на весь екран), опис і один тихий ряд (варіант А, рішення Юлії 02.12): чотири головні факти через крапку, кожен в один рядок, і праворуч два посилання. Так під фото лишається близько 100 px, і фото на 1440×900 майже повне 16:9. Коробка серед головних фактів, бо страх керувати великою машиною є одним з болів аудиторії. Решта (кухня, габарити, уточнення, «Вже включено у вартість») у вікні «Повна комплектація», а платне в «Додатковому обладнанні» (картки з фото й ціною). Ціна менша й стоїть упритул до кнопки, «за добу, залежно від сезону» дрібно у 2 рядки. Характеристики взято з даних виробників (HYMER, Bürstner, Adria), а те, чого в джерелах немає, позначено «уточнити». Якщо картка вища за екран, вона закріплюється нижнім краєм, тож її можна догорнути до кінця. До пошуку картки показують сезонний діапазон, після пошуку суму за вибрані дати. Якщо модель зайнята: спершу найближчі дати цієї ж моделі, нижче інші вільні моделі. Дати самі не міняються, параметри пошуку зберігаються. Стани: <a href="#demo-busy">зайнятий COAST</a>, <a href="#demo-none">усе зайнято</a>.</aside>
     </div>
   </section>
 
@@ -874,13 +886,13 @@ body.ux .ux-note { display: block }
 <script>
 (function () {
   var MODELS = [
-    { id: 'COAST', who: 'Для пари', cap: 2, base: 'HYMER Grand Canyon S 600', story: 'Прокидайтеся з видом на океан. COAST — компактний кемпер для подорожей удвох, з яким легко досліджувати навіть вузькі вулички старовинних містечок.', p: [120,145,175],
+    { id: 'COAST', who: 'Для пари', cap: 2, base: 'HYMER Grand Canyon S 600', story: 'Прокидайтеся з видом на океан. COAST — компактний кемпер для подорожей удвох, з яким легко досліджувати навіть вузькі вулички старовинних містечок.', p: [120,145,175], k: ['2 особи', '1 двоспальне ліжко', 'Автомат', 'Душ і туалет усередині'],
       f: [['2 особи', '4 місця з ременями'], ['1 двоспальне ліжко', '195 × 135 см'], ['Автоматична', '9 ступенів'], ['Усередині, з дверима', 'касетний туалет, бойлер 10 л'], ['2 газові конфорки', 'холодильник 90 л'], ['5,93 × 2,06 м', 'висота 2,76 м']],
       photos: ['загальний вигляд, три чверті', 'салон удень, двері відчинені на океан', 'спальна зона, ранкове світло', 'кемпер на скелях над пляжем Алгарве'] },
-    { id: 'NOMAD', who: 'Для сім\'ї до 4', cap: 4, base: 'Bürstner Campeo TD 676 G', story: 'Діти засинають на двоярусному ліжку, а у вас ще цілий вечір біля кемпера. Місця вистачає всім чотирьом, навіть коли за вікном дощ.', p: [150,180,215],
+    { id: 'NOMAD', who: 'Для сім\'ї до 4', cap: 4, base: 'Bürstner Campeo TD 676 G', story: 'Діти засинають на двоярусному ліжку, а у вас ще цілий вечір біля кемпера. Місця вистачає всім чотирьом, навіть коли за вікном дощ.', p: [150,180,215], k: ['4 особи', 'Двоярусне + розкладне ліжко', 'Автомат', 'Душ і туалет усередині'],
       f: [['4 особи', null], ['Двоярусне + розкладне', null], ['Автоматична', null], ['Усередині', 'душ відокремлюється'], ['2 газові конфорки', 'холодильник з морозилкою'], ['6,71 × 2,30 м', 'висота 2,95 м']],
       photos: ['загальний вигляд, три чверті', 'салон, стіл на чотирьох', 'двоярусне ліжко для дітей', 'кемпер у кемпінгу серед коркових дубів'] },
-    { id: 'HORIZON', who: 'Для 4 дорослих', cap: 4, base: 'Adria Matrix Plus 670 DL', story: 'Двоє сплять унизу, двоє нагорі, а за одним столом вечеряють усі четверо. Окрема душова й великий холодильник для довгих подорожей.', p: [190,225,265],
+    { id: 'HORIZON', who: 'Для 4 дорослих', cap: 4, base: 'Adria Matrix Plus 670 DL', story: 'Двоє сплять унизу, двоє нагорі, а за одним столом вечеряють усі четверо. Окрема душова й великий холодильник для довгих подорожей.', p: [190,225,265], k: ['4 особи', '3 ліжка', 'Автомат', 'Окрема душова'],
       f: [['4 особи', '4 місця з ременями'], ['2 односпальні + 1 двоспальне', 'двоспальне над салоном'], ['Автоматична', '8 ступенів'], ['Окрема душова', 'касетний туалет'], ['Газова плита', 'холодильник 140 л'], ['7,49 × 2,30 м', 'висота 2,89 м']],
       photos: ['загальний вигляд, бічні двері', 'вітальня з великим столом', 'спальна зона ззаду', 'кемпер біля виноробні в Алентежу'] }
   ];
@@ -1009,7 +1021,7 @@ body.ux .ux-note { display: block }
       var fits = people() <= m.cap, isBusy = busy.indexOf(m.id) >= 0, foot, tag, badge = '', alts = '';
       if (!S.searched) {
         tag = eur(m.p[0]) + '–' + m.p[2] + ' / день';
-        foot = '<p class="m-price"><b>' + eur(m.p[0]) + '–' + m.p[2] + '</b><span class="muted">за добу, залежно від сезону</span>' + tip(m) + '</p><a class="btn" href="#search" data-cta data-pref="' + m.id + '">Перевірити наявність</a>';
+        foot = '<p class="m-price"><b>' + eur(m.p[0]) + '–' + m.p[2] + '</b><span class="muted">за добу,<br>залежно від сезону</span>' + tip(m) + '</p><a class="btn" href="#search" data-cta data-pref="' + m.id + '">Перевірити наявність</a>';
       } else if (!fits) {
         tag = 'не вміщує ' + people();
         foot = '<p class="m-price"><span class="flag">Не вміщує ' + people() + ' мандрівників</span><span class="small muted">тут ' + m.cap + ' спальних місця</span></p>';
@@ -1018,7 +1030,7 @@ body.ux .ux-note { display: block }
         foot = '<p class="m-price"><span class="flag">Зайнятий на ' + range(S.from, S.to) + '</span></p>'; alts = '<div class="m-alts"><span class="small">Найближчі вільні дати ' + m.id + ':</span>' + altDates(m) + '</div>';
       } else {
         tag = eur(rent(m, S.from, S.to)) + ' за ' + nd(n);
-        foot = '<p class="m-price"><b>' + eur(rent(m, S.from, S.to)) + '</b><span class="muted">за ' + nd(n) + ', усе включено</span></p><button type="button" class="btn" data-pick="' + m.id + '">Обрати ' + m.id + '</button>';
+        foot = '<p class="m-price"><b>' + eur(rent(m, S.from, S.to)) + '</b><span class="muted">за ' + nd(n) + ',<br>усе включено</span></p><button type="button" class="btn" data-pick="' + m.id + '">Обрати ' + m.id + '</button>';
         badge = 'Вільно ' + range(S.from, S.to);
       }
       idx.push({ id: m.id, h: '' });
@@ -1032,9 +1044,8 @@ body.ux .ux-note { display: block }
         '<button type="button" class="gal-arrow prev" data-g="-1" aria-label="Попереднє фото" disabled>←</button><button type="button" class="gal-arrow next" data-g="1" aria-label="Наступне фото">→</button>' +
         '<div class="dots">' + dots + '</div>' + (badge ? '<span class="badge">' + badge + '</span>' : '') + '</div>' +
         '<p class="story">' + m.story + '</p>' +
-        '<dl class="facts">' + facts + '</dl>' +
-        '<div class="incl"><h4>Вже включено у вартість</h4><ul>' + incl + '</ul></div>' +
-        '<div class="m-links"><button type="button" data-spec="' + m.id + '" aria-haspopup="dialog">Повна комплектація</button><button type="button" data-gear="' + m.id + '" aria-haspopup="dialog">Додаткове обладнання</button></div></article>';
+        '<div class="m-row"><ul class="keys" aria-label="Головне про ' + m.id + '">' + m.k.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+        '<div class="m-links"><button type="button" data-spec="' + m.id + '" aria-haspopup="dialog">Повна комплектація</button><button type="button" data-gear="' + m.id + '" aria-haspopup="dialog">Додаткове обладнання</button></div></div></article>';
     });
     if (S.pref) {
       var pi = MODELS.map(function (m) { return m.id; }).indexOf(S.pref);
@@ -1083,7 +1094,9 @@ body.ux .ux-note { display: block }
   function head(t, sub, id) { return '<div class="sh-head"><div><h2 id="' + id + '">' + t + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div><button type="button" class="sh-close" data-close aria-label="Закрити">×</button></div>'; }
   function specHtml(id) {
     var m = model(id), v = SPEC[id];
-    var body = SPEC_S.map(function (s, i) { return '<h3>' + s[0] + '</h3><table><tbody>' + s[1].map(function (l, j) { var x = v[i][j]; return '<tr><th scope="row">' + l + '</th><td>' + (x === null || x === undefined ? TBD : x) + '</td></tr>'; }).join('') + '</tbody></table>'; }).join('');
+    var top = '<h3>Вже включено у вартість</h3><ul class="incl-list">' + INCL.map(function (x) { return '<li>' + ico(x[0]) + x[1] + '</li>'; }).join('') + '</ul>' +
+      '<h3>Коротко</h3><table><tbody>' + m.f.map(function (x, i) { return '<tr><th scope="row">' + FACT_L[i] + '</th><td>' + x[0] + (x[1] ? ', ' + x[1] : '') + '</td></tr>'; }).join('') + '</tbody></table>';
+    var body = top + SPEC_S.map(function (s, i) { return '<h3>' + s[0] + '</h3><table><tbody>' + s[1].map(function (l, j) { var x = v[i][j]; return '<tr><th scope="row">' + l + '</th><td>' + (x === null || x === undefined ? TBD : x) + '</td></tr>'; }).join('') + '</tbody></table>'; }).join('');
     return head('Повна комплектація ' + id, m.base, 'sh-t') + '<div class="sh-body spec">' + body + '<p class="note">Дані з технічних характеристик виробника. Позначене «уточнити» перевіримо для нашої комплектації.</p></div>';
   }
   function gearHtml(id) {
