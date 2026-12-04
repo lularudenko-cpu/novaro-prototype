@@ -295,10 +295,34 @@ section.pc { background: var(--surface) }
 .pc-keys > div:first-child { padding-left: 0; border-left: 0 }
 .pc-keys dt { font-size: 44px; font-weight: 500; line-height: 1.1; color: var(--strong); letter-spacing: -.01em }
 .pc-keys dd { margin: 6px 0 0; font-size: 15px; color: var(--muted) }
-.pc-level { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; border-top: 1px solid var(--line); margin-top: 36px; padding-top: 32px }
+.pc-track { position: relative; margin-top: 44px }
+.pc-pin .pc-stage { position: sticky; top: calc(var(--hh, 68px) + 12px) }
+.pc-tabs { display: flex; gap: 6px; align-items: flex-end; position: relative; z-index: 1; margin-bottom: -1px }
+.pc-tab { display: inline-flex; gap: 10px; align-items: baseline; min-height: 46px; padding: 12px 22px; border: 1px solid var(--line); border-radius: 12px 12px 0 0; background: var(--bg); color: var(--muted); font: inherit; font-size: 16px; font-weight: 500; line-height: 1.25; text-align: left; cursor: pointer; transition: padding .25s ease, background .25s ease, color .25s ease }
+.pc-tab .n { font-size: 12px; font-weight: 400; letter-spacing: .06em }
+.pc-tab:hover { color: var(--strong) }
+.pc-tab[aria-selected="true"] { padding-top: 17px; background: var(--surface); color: var(--strong); border-bottom-color: var(--surface) }
+.pc-tab:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px }
+.pc-panels { display: grid; border: 1px solid var(--line); border-radius: 0 16px 16px 16px; background: var(--surface); padding: 28px 40px 22px }
+.pc-panel { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s }
+.pc-panel.on { opacity: 1; visibility: visible; transform: none; transition: opacity .26s ease .04s, transform .26s ease .04s, visibility 0s }
+.pc-panel:focus-visible { outline: 2px solid var(--strong); outline-offset: 8px; border-radius: 8px }
+.pc-grid { display: grid; grid-template-columns: 9fr 15fr; gap: 56px }
+.pc-grid h3, .pc-grid h4 { margin: 0 }
+.pc-grid.pc-eq { grid-template-columns: 1fr 1fr }
+.pc-grid .pc-col { gap: 12px }
+.pc-grid h4 { padding-top: 6px }
+.pc h4 { font-size: 18px; font-weight: 500; color: var(--strong); line-height: 1.3 }
+.pc-dep { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line) }
+.pc-dep p { margin: 0; flex: 1 1 420px; font-size: 15px; color: var(--fg) }
+.pc-dep p b { font-weight: 600; color: var(--strong) }
+.pc-prog { display: flex; align-items: center; gap: 14px; margin-top: 10px }
+.pc-bar { flex: 1; height: 1px; background: var(--line); position: relative; overflow: hidden }
+.pc-bar i { position: absolute; inset: 0; background: var(--strong); transform-origin: left; transform: scaleX(.3333); transition: transform .3s ease }
+.pc-count { font-size: 13px; color: var(--muted); letter-spacing: .06em; font-variant-numeric: tabular-nums }
 .pc-col { display: grid; gap: 14px; align-content: start; min-width: 0 }
-.pc h3 { font-size: 24px; font-weight: 500; color: var(--strong); line-height: 1.25 }
-.pc-sub { margin: -6px 0 4px; font-size: 15px; color: var(--muted) }
+.pc h3 { font-size: 26px; font-weight: 500; color: var(--strong); line-height: 1.25 }
+.pc-sub { margin: -4px 0 2px; font-size: 15px; color: var(--muted) }
 .pc-note { margin: 0; font-size: 14px; color: var(--muted) }
 .pc-link { justify-self: start; display: inline-flex; gap: 8px; align-items: center; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--strong); cursor: pointer }
 .pc-link::after { content: "→"; transition: transform .15s }
@@ -309,11 +333,11 @@ section.pc { background: var(--surface) }
 .pc-tbl thead th { font-size: 13px; font-weight: 400; color: var(--muted); padding-top: 0 }
 .pc-tbl th:first-child { text-align: left; font-size: 16px }
 .pc-tbl thead th:first-child { font-size: 13px }
-.pc-incl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px }
+.pc-incl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px }
 .pc-incl li, .pc-ret li { display: flex; gap: 12px; align-items: flex-start }
 .pc-incl .ico, .pc-ret .ico { margin-top: 1px }
 .pc-incl b, .pc-ret b { display: block; font-size: 15px; font-weight: 500; color: var(--strong); line-height: 1.35 }
-.pc-incl small, .pc-ret small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--muted); line-height: 1.4 }
+.pc-incl small, .pc-ret small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); line-height: 1.4 }
 .pc-ins th, .pc-ins td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle }
 .pc-ins thead th { font-size: 14px; font-weight: 500; color: var(--strong); border-bottom: 1px solid var(--line) }
 .pc-ins tbody th { padding-left: 0; font-size: 14px; font-weight: 400; color: var(--muted); white-space: nowrap }
@@ -327,14 +351,15 @@ section.pc { background: var(--surface) }
 .pc .tip-box.txt { white-space: normal; width: 260px; display: none; font-size: 13.5px; line-height: 1.45; font-weight: 400; text-align: left }
 .pc .tip:hover .tip-box.txt, .pc .tip:focus-within .tip-box.txt { display: block }
 .pc-steps { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; position: relative }
-.pc-steps li { display: grid; gap: 4px; align-content: start; position: relative }
-.pc-steps li:not(:last-child)::after { content: ""; position: absolute; top: 11px; left: 36px; right: -10px; height: 1px; background: var(--line) }
-.pc-steps .ico { margin-bottom: 6px; background: var(--surface); position: relative; z-index: 1 }
+.pc-steps li { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 4px; align-content: start; align-items: center; position: relative }
+.pc-steps li > b, .pc-steps li > small { grid-column: 1 / -1 }
+.pc-steps li:not(:last-child)::after { content: ""; position: absolute; top: 11px; left: 62px; right: -10px; height: 1px; background: var(--line) }
+.pc-steps .ico { margin-bottom: 2px; background: var(--surface); position: relative; z-index: 1 }
 .pc-steps .n { font-size: 12px; color: var(--muted); letter-spacing: .06em }
 .pc-steps b { font-size: 15px; font-weight: 500; color: var(--strong) }
 .pc-steps small { font-size: 13.5px; color: var(--muted); line-height: 1.4 }
 .pc-facts { margin: 6px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line) }
-.pc-facts > div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line) }
+.pc-facts > div { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line) }
 .pc-facts dt { font-size: 14px; font-weight: 500; color: var(--strong) }
 .pc-facts dd { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45 }
 .pc-cancel { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; border-top: 1px solid var(--line) }
@@ -344,8 +369,8 @@ section.pc { background: var(--surface) }
 .pc-cancel b { font-size: 34px; font-weight: 500; color: var(--strong); line-height: 1.1; font-variant-numeric: tabular-nums }
 .pc-cancel small { font-size: 13.5px; color: var(--muted) }
 .pc-ret { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px }
-.pc.js .pc-level, .pc.js .pc-keys { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease }
-.pc.js .pc-level.pc-vis, .pc.js .pc-keys.pc-vis { opacity: 1; transform: none }
+.pc.js .pc-keys { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease }
+.pc.js .pc-keys.pc-vis { opacity: 1; transform: none }
 .pc-sheet h3 { font-size: 17px; font-weight: 500; color: var(--strong); margin: 22px 0 8px }
 .pc-sheet p { margin: 0 0 8px; font-size: 15px; line-height: 1.5 }
 .pc-sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
@@ -353,7 +378,7 @@ section.pc { background: var(--surface) }
 .pc-sheet thead th { font-size: 13px; color: var(--muted); font-weight: 400 }
 .pc-sheet td { font-weight: 500; color: var(--strong) }
 .pc-sheet ul { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 6px; font-size: 15px }
-@media (max-width: 1100px) { .pc-level { gap: 40px } .pc-incl { grid-template-columns: 1fr } .pc-steps { grid-template-columns: 1fr; gap: 14px } .pc-steps li { grid-template-columns: 30px 1fr; column-gap: 12px } .pc-steps li > :not(.ico) { grid-column: 2 } .pc-steps .ico { grid-row: 1 / span 3; margin: 0 } .pc-steps li:not(:last-child)::after { top: 30px; bottom: -12px; left: 11px; right: auto; width: 1px; height: auto } }
+@media (max-width: 1100px) { .pc-grid { gap: 40px } .pc-panels { padding: 30px 28px 24px } .pc-incl { grid-template-columns: 1fr } .pc-steps { grid-template-columns: 1fr; gap: 14px } .pc-steps li { grid-template-columns: 30px 1fr; column-gap: 12px } .pc-steps li > :not(.ico) { grid-column: 2 } .pc-steps .ico { grid-row: 1 / span 3; margin: 0 } .pc-steps li:not(:last-child)::after { top: 30px; bottom: -12px; left: 11px; right: auto; width: 1px; height: auto } }
 @media (max-width: 860px) {
   .pc-head h2 { font-size: 34px }
   .pc-keys { grid-template-columns: 1fr; gap: 14px; margin-top: 28px }
@@ -362,8 +387,17 @@ section.pc { background: var(--surface) }
   .pc-keys dt { font-size: 32px }
   .pc-keys dd { margin: 4px 0 0 }
   .pc-cancel .per { min-height: 2.9em }
-  .pc-level { grid-template-columns: 1fr; gap: 0; margin-top: 0; padding-top: 0; border-top: 0 }
-  .pc-col { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 28px }
+  .pc-track { margin-top: 32px }
+  .pc-grid, .pc-grid.pc-eq { grid-template-columns: 1fr; gap: 32px }
+  .pc-grid > .pc-col + .pc-col { border-top: 1px solid var(--line); padding-top: 28px }
+  .pc-panel:not(.on) { display: none }
+  .pc-panels { padding: 24px 18px 20px; border-radius: 0 0 14px 14px }
+  .pc-tabs { gap: 4px }
+  .pc-tab { flex: 1 1 0; flex-direction: column; gap: 2px; align-items: flex-start; padding: 10px 10px; font-size: 14px; min-height: 64px; border-radius: 10px 10px 0 0 }
+  .pc-tab[aria-selected="true"] { padding-top: 15px }
+  .pc-dep { align-items: flex-start }
+  .pc-dep p { flex-basis: calc(100% - 40px) }
+  .pc-dep .pc-link { margin-left: 38px; text-align: left }
   .pc h3 { font-size: 22px }
   .pc-incl { grid-template-columns: 1fr 1fr; gap: 14px 16px }
   .pc-tbl th, .pc-tbl td { font-size: 16px; padding: 12px 0 }
@@ -375,7 +409,7 @@ section.pc { background: var(--surface) }
   .pc-cancel li { padding-right: 10px }
 }
 @media (max-width: 420px) { .pc-incl { grid-template-columns: 1fr } }
-@media (prefers-reduced-motion: reduce) { .pc.js .pc-level, .pc.js .pc-keys { opacity: 1; transform: none; transition: none } }
+@media (prefers-reduced-motion: reduce) { .pc.js .pc-keys { opacity: 1; transform: none; transition: none } .pc-panel, .pc-panel.on, .pc-tab, .pc-bar i { transition: none; transform: none } }
 /* ---------- NOVARO READY ---------- */
 .rd { --hh: 68px; --d: 0; background: #f2efe9; color: #1d1d1d }
 .rd-track { position: relative; height: calc(100svh - var(--hh) + 80vh) }
@@ -776,10 +810,16 @@ body.ux .ux-note { display: block }
         <div><dt>24/7</dt><dd>Підтримка в дорозі</dd></div>
       </dl>
 
-      <div class="pc-level">
-        <div class="pc-col">
-          <h3>Вартість оренди</h3>
-          <div class="tbl-wrap">
+      <div class="pc-track">
+        <div class="pc-stage">
+          <div class="pc-folder">
+            <div class="pc-tabs" role="tablist" aria-label="Ціна й умови"><button type="button" class="pc-tab" role="tab" id="pc-t1" aria-controls="pc-p1" aria-selected="true" tabindex="0"><span class="n">01</span>Вартість оренди</button><button type="button" class="pc-tab" role="tab" id="pc-t2" aria-controls="pc-p2" aria-selected="false" tabindex="-1"><span class="n">02</span>Страхування та застава</button><button type="button" class="pc-tab" role="tab" id="pc-t3" aria-controls="pc-p3" aria-selected="false" tabindex="-1"><span class="n">03</span>Умови оренди</button></div>
+            <div class="pc-panels">
+              <div class="pc-panel on" role="tabpanel" id="pc-p1" aria-labelledby="pc-t1" tabindex="0">
+                <div class="pc-grid">
+                  <div class="pc-col">
+                    <h3>Сезонні тарифи</h3>
+                    <div class="tbl-wrap">
             <table class="pc-tbl">
               <thead><tr><th scope="col">Модель</th><th scope="col">Низький сезон</th><th scope="col">Середній сезон</th><th scope="col">Високий сезон</th></tr></thead>
               <tbody>
@@ -789,13 +829,12 @@ body.ux .ux-note { display: block }
               </tbody>
             </table>
           </div>
-          <p class="pc-note">Вартість вказана за одну добу оренди. Точна сума залежить від обраної моделі та дат подорожі.</p>
-          <button type="button" class="pc-link" data-pc="season" aria-haspopup="dialog">Детальніше про сезонні тарифи</button>
-        </div>
-        <div class="pc-col">
-          <h3>Усе необхідне вже включено</h3>
-          <p class="pc-sub">Менше додаткових витрат. Більше можливостей для подорожі.</p>
-          <ul class="pc-incl">
+                    <p class="pc-note">Вартість вказана за одну добу оренди. Точна сума залежить від обраної моделі та дат подорожі.</p>
+                    <button type="button" class="pc-link" data-pc="season" aria-haspopup="dialog">Детальніше про сезонні тарифи</button>
+                  </div>
+                  <div class="pc-col">
+                    <h4>Що вже включено у вартість</h4>
+                    <ul class="pc-incl">
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 12h18"/></svg><span><b>Постіль та рушники</b><small>Свіжа постільна білизна та рушники для всіх мандрівників.</small></span></li>
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 9h2M20 9h2M9 5h6"/></svg><span><b>Обладнана кухня</b><small>Кухонна техніка, посуд та необхідне приладдя.</small></span></li>
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-2 6H5z"/><path d="M5 12v8M19 12v8"/></svg><span><b>Кемпінгове оснащення</b><small>Гриль, стіл, кемпінгові крісла та маркіза.</small></span></li>
@@ -803,18 +842,20 @@ body.ux .ux-note { display: block }
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span><b>Базове страхування</b><small>Страховий захист уже включено у вартість оренди.</small></span></li>
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>Підтримка в дорозі</b><small>Допомога у непередбачених ситуаціях 24/7.</small></span></li>
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21l3-18M17 21l-3-18M12 7v2M12 12v2M12 17v2"/></svg><span><b>Необмежений пробіг</b><small>Без додаткової оплати за кілометри.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.5" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="19" cy="10.5" r="1.8"/><path d="M8.5 18c0-3 2-5.5 4.5-5.5s4 2 4 4.2c0 2-1.5 2.8-3 2.3-1-.3-1.8-.3-2.8.1-1.6.6-2.7-.2-2.7-1.1z"/></svg><span><b>До двох собак без доплати</b></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.5" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="19" cy="10.5" r="1.8"/><path d="M8.5 18c0-3 2-5.5 4.5-5.5s4 2 4 4.2c0 2-1.5 2.8-3 2.3-1-.3-1.8-.3-2.8.1-1.6.6-2.7-.2-2.7-1.1z"/></svg><span><b>До двох собак без доплати</b><small>Можливість подорожувати разом із домашніми улюбленцями.</small></span></li>
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span><b>Подорожі Європою</b><small>Можливість виїжджати за межі Португалії відповідно до умов оренди.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span><b>Персональний менеджер</b><small>Допомога з організаційними питаннями та супровід клієнта.</small></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span><b>Персональний менеджер</b><small>Допомога з організаційними питаннями та супровід клієнта. <span class="tbd">уточнити формат</span></small></span></li>
           </ul>
-        </div>
-      </div>
-
-      <div class="pc-level">
-        <div class="pc-col">
-          <h3>Страхування та захист</h3>
-          <p class="pc-sub">Базове страхування вже включено у вартість оренди. За бажанням ви можете обрати розширений захист.</p>
-          <div class="tbl-wrap">
+                  </div>
+                </div>
+                <div class="pc-dep"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><p>Базове страхування включено. Застава становить <b>€1 000</b> з базовим або <b>€300</b> з розширеним страхуванням.</p><button type="button" class="pc-link" data-pc-go="1">Детальніше про страхування та заставу</button></div>
+              </div>
+              <div class="pc-panel" role="tabpanel" id="pc-p2" aria-labelledby="pc-t2" tabindex="0" inert>
+                <div class="pc-grid">
+                  <div class="pc-col">
+                    <h3>Страхування та захист</h3>
+                    <p class="pc-sub">Базове страхування вже включено у вартість оренди. За бажанням ви можете обрати розширений захист.</p>
+                    <div class="tbl-wrap">
             <table class="pc-ins">
               <thead><tr><th scope="col"><span class="sr">Умови</span></th><th scope="col">Базове</th><th scope="col" class="ext">Розширене</th></tr></thead>
               <tbody>
@@ -824,46 +865,53 @@ body.ux .ux-note { display: block }
               </tbody>
             </table>
           </div>
-          <button type="button" class="pc-link" data-pc="ins" aria-haspopup="dialog">Що покриває страхування</button>
-        </div>
-        <div class="pc-col">
-          <h3>Застава — не додаткова оплата</h3>
-          <p class="pc-sub">Під час видачі кемпера кошти тимчасово блокуються на вашій банківській картці, а не списуються.</p>
-          <ol class="pc-steps">
+                    <button type="button" class="pc-link" data-pc="ins" aria-haspopup="dialog">Що покриває страхування</button>
+                  </div>
+                  <div class="pc-col">
+                    <h4>Застава — не додаткова оплата</h4>
+                    <p class="pc-sub">Під час видачі кемпера кошти тимчасово блокуються на вашій банківській картці, а не списуються.</p>
+                    <ol class="pc-steps">
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span class="n">01</span><b>Блокування коштів</b><small>Під час отримання кемпера відповідна сума тимчасово блокується на картці основного водія.</small></li>
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16V8a2 2 0 0 1 2-2h11l5 5v5z"/><path d="M15 6v5h5M2 12h13"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="n">02</span><b>Ваша подорож</b><small>Протягом оренди кошти залишаються заблокованими.</small></li>
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M13 15l2 2 4-4.5"/></svg><span class="n">03</span><b>Розблокування</b><small>Після повернення та огляду кемпера блокування знімається за відсутності підстав для утримання коштів.</small></li>
           </ol>
-          <dl class="pc-facts">
+                    <dl class="pc-facts">
             <div><dt>Банківські картки</dt><dd>Підходять кредитні та дебетові картки Visa і Mastercard на ім'я основного водія, якщо банк підтримує блокування відповідної суми.</dd></div>
             <div><dt>Строк розблокування</dt><dd>Строк фактичного розблокування коштів залежить від вашого банку.</dd></div>
             <div><dt>Можливі утримання</dt><dd>У разі пошкоджень або інших передбачених договором витрат із застави може бути утримана відповідна сума.</dd></div>
           </dl>
-          <button type="button" class="pc-link" data-pc="dep" aria-haspopup="dialog">Детальніше про заставу</button>
-        </div>
-      </div>
-
-      <div class="pc-level">
-        <div class="pc-col">
-          <h3>Якщо ваші плани зміняться</h3>
-          <p class="pc-sub">Розмір повернення коштів залежить від часу, що залишився до початку оренди.</p>
-          <ol class="pc-cancel">
+                    <button type="button" class="pc-link" data-pc="dep" aria-haspopup="dialog">Детальніше про заставу</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pc-panel" role="tabpanel" id="pc-p3" aria-labelledby="pc-t3" tabindex="0" inert>
+                <div class="pc-grid pc-eq">
+                  <div class="pc-col">
+                    <h3>Якщо ваші плани зміняться</h3>
+                    <p class="pc-sub">Розмір повернення коштів залежить від часу, що залишився до початку оренди.</p>
+                    <ol class="pc-cancel">
             <li><span class="per">За 14 днів і раніше</span><b>100%</b><small>Повернення коштів</small></li>
             <li><span class="per">За 7–13 днів</span><b>50%</b><small>Повернення коштів</small></li>
             <li><span class="per">Менше ніж за 7 днів</span><b>0%</b><small>Повернення коштів</small></li>
           </ol>
-          <button type="button" class="pc-link" data-pc="cancel" aria-haspopup="dialog">Умови скасування та зміни бронювання</button>
-        </div>
-        <div class="pc-col">
-          <h3>Повернення кемпера</h3>
-          <ul class="pc-ret">
+                    <button type="button" class="pc-link" data-pc="cancel" aria-haspopup="dialog">Умови скасування та зміни бронювання</button>
+                  </div>
+                  <div class="pc-col">
+                    <h3>Повернення кемпера</h3>
+                    <ul class="pc-ret">
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Лісабон — основна база</b><small>Ви повертаєте кемпер на нашу базу в Лісабоні, де розпочалася ваша подорож.</small></span></li>
             <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span><b>Повернення в іншому місті</b><small>За додаткову плату можна повернути кемпер на погодженій партнерській базі, зокрема в іншій країні. <span class="tbd">уточнити міста й ціну</span></small></span></li>
-          </ul>
-          <button type="button" class="pc-link" data-pc="ret" aria-haspopup="dialog">Доступні локації та умови повернення</button>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span><b>Подорожі Європою</b><small>Пробіг без обмежень, можна виїжджати за межі Португалії. <span class="tbd">уточнити країни й обмеження</span></small></span></li></ul>
+                    <button type="button" class="pc-link" data-pc="ret" aria-haspopup="dialog">Доступні локації та умови повернення</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pc-prog" aria-hidden="true"><span class="pc-bar"><i></i></span><span class="pc-count">01 / 03</span></div>
         </div>
       </div>
-      <aside class="ux-note"><b>UX · ціна й умови</b>Переробка за ТЗ Юлії від 04.12. Після емоційного NOVARO READY блок дає раціональну паузу: світлий фон, жодних карток, чотири рівні з тонкими лініями. Рівень 1: заголовок і три швидкі факти. Рівень 2: «скільки я плачу» ліворуч і «що отримую» праворуч, щоб ціну одразу зважували з цінністю. Рівень 3: страхування й застава поруч, бо пакет страхування визначає суму застави; розширений пакет виділено лише легкою підкладкою, без нав'язування. Рівень 4: скасування (погоджено 26.11, крок 8) і повернення. Усі суми видно без кліків, у вікна винесено лише деталі. Сезонна таблиця тепер повністю в блоці (рішення Юлії 04.12; у картках моделей лишається діапазон). Що в ринку: COAST з розширеним страхуванням коштує €145 за день у низький сезон, тоді як у Лісабоні €41–100, а в приватника на Goboony €86 разом з нульовою франшизою. Ми дорожчі в 1,7 раза, тому блок показує, за що платить людина. Два наші факти сильніші за ринок: франшиза €1 000 проти €1 500–2 500 у конкурентів і нульова франшиза за €25, а не €45. Джерела: розділ 4 документа.</aside>
+      <aside class="ux-note"><b>UX · ціна й умови</b>Друга переробка за ТЗ Юлії від 04.12: весь зміст лишився, змінилась подача. Шапка й три швидкі факти статичні, під ними папка з трьома вкладками: «Вартість оренди» (скільки й за що плачу), «Страхування та застава» (мої фінансові ризики), «Умови оренди» (якщо плани зміняться). На десктопі папка закріплюється під шапкою сайту, і скрол по черзі відкриває вкладки, назад так само у зворотному порядку. Скрол не блокується і не має затримок: швидкий скрол просто пролітає секцію приблизно за один екран. Клік по вкладці синхронізує позицію, тож наступний рух колеса не поверне попередню вкладку. Якщо папка не вміщується у вікно, закріплення вимикається, і лишаються звичайні вкладки. Висота папки дорівнює найвищій вкладці, щоб при перемиканні нічого не стрибало. Про заставу сказано вже в першій вкладці, щоб її не пропустили. На телефоні звичайні вкладки без закріплення. Ринкові аргументи з попередньої версії (франшиза €1 000 проти €1 500–2 500 у конкурентів, розширене за €25 проти €45) лишаються в розділі 4 документа.</aside>
     </div>
   </section>
 
@@ -1434,7 +1482,56 @@ body.ux .ux-note { display: block }
     var sec = $('price'); if (!sec || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     sec.classList.add('js');
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('pc-vis'); io.unobserve(e.target); } }); }, { threshold: .15 });
-    sec.querySelectorAll('.pc-level, .pc-keys').forEach(function (el) { io.observe(el); });
+    io.observe(sec.querySelector('.pc-keys'));
+  })();
+  /* ---------- Ціна й умови: папка з вкладками ---------- */
+  (function () {
+    var sec = $('price'), track = sec.querySelector('.pc-track'), stage = sec.querySelector('.pc-stage'), folder = sec.querySelector('.pc-folder');
+    var tabs = [].slice.call(sec.querySelectorAll('.pc-tab')), panels = [].slice.call(sec.querySelectorAll('.pc-panel'));
+    var bar = sec.querySelector('.pc-bar i'), cnt = sec.querySelector('.pc-count');
+    var small = matchMedia('(max-width: 960px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+    var cur = 0, sIdx = 0, pinned = false, SEG = 0, EXT = 0, raf = 0;
+    function hh() { return (document.querySelector('header.top') || {}).offsetHeight || 68; }
+    function show(i, focus) {
+      cur = i;
+      tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; panels[k].classList.toggle('on', on); if (on) panels[k].removeAttribute('inert'); else panels[k].setAttribute('inert', ''); });
+      cnt.textContent = '0' + (i + 1) + ' / 03'; bar.style.transform = 'scaleX(' + ((i + 1) / 3).toFixed(4) + ')';
+      if (focus) tabs[i].focus({ preventScroll: true });
+    }
+    function pos() { return hh() + 12 - track.getBoundingClientRect().top; }
+    function idxAt(v) { return v < SEG * .7 ? 0 : v < SEG * 1.7 ? 1 : 2; }
+    function layout() {
+      var H = hh(); sec.style.setProperty('--hh', H + 'px');
+      track.style.height = ''; sec.classList.remove('pc-pin'); pinned = false;
+      if (small.matches || stage.offsetHeight + H + 20 > innerHeight) return;
+      SEG = Math.round(innerHeight * .42); EXT = Math.round(SEG * 2.4);
+      track.style.height = (stage.offsetHeight + EXT) + 'px'; sec.classList.add('pc-pin'); pinned = true;
+      sIdx = idxAt(Math.max(0, Math.min(EXT, pos())));
+    }
+    function tick() {
+      raf = 0;
+      if (!pinned || document.body.classList.contains('modal-open')) return;
+      var i = idxAt(Math.max(0, Math.min(EXT, pos())));
+      if (i !== sIdx) { sIdx = i; if (i !== cur) show(i); }
+    }
+    function go(i, focus) {
+      show(i, focus);
+      var v = pinned ? pos() : -1;
+      if (pinned && v >= 0 && v <= EXT) { sIdx = i; scrollTo({ top: scrollY + ([SEG * .35, SEG * 1.2, SEG * 2.05][i] - v), behavior: 'instant' }); return; }
+      var r = folder.getBoundingClientRect();
+      if (r.top < hh()) scrollTo({ top: scrollY + r.top - hh() - 12, behavior: calm.matches ? 'instant' : 'smooth' });
+    }
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { go(k, false); }); });
+    sec.querySelector('.pc-tabs').addEventListener('keydown', function (e) {
+      var n = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: 2 }[e.key]; if (n === undefined) return;
+      e.preventDefault(); go((n + 3) % 3, true);
+    });
+    sec.addEventListener('click', function (e) { var b = e.target.closest('[data-pc-go]'); if (b) go(+b.dataset.pcGo, true); });
+    function req() { if (!raf) raf = requestAnimationFrame(tick); }
+    var rz = 0; function relayout() { cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { layout(); tick(); }); }
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', relayout); addEventListener('load', relayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    layout();
   })();
   /* ---------- NOVARO READY ---------- */
   var RD_CATS = [
