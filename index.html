@@ -268,6 +268,96 @@ body.modal-open { overflow: hidden }
   .lb-stage .gal-arrow { display: none }
 }
 @media (prefers-reduced-motion: reduce) { .model { position: static } }
+/* ---------- NOVARO READY ---------- */
+.rd { --hh: 68px; --d: 0; background: #f2efe9; color: #1d1d1d }
+.rd-track { position: relative; height: calc(100svh - var(--hh) + 80vh) }
+.rd-stage { position: sticky; top: var(--hh); height: calc(100svh - var(--hh)); min-height: 660px; overflow: hidden }
+.rd-photo { position: absolute; inset: 0; border-radius: 0; max-width: none; background: linear-gradient(105deg, #cbc4b9 0%, #d8d2c8 45%, #e8e4dd 70%, #efece6 100%); align-items: flex-end; justify-content: flex-start; padding: 0 0 28px max(24px, calc((100vw - 1248px) / 2 + 24px)); color: #5f5a52; font-size: 13px; text-align: left }
+.rd-photo span { max-width: 520px; opacity: calc(1 - var(--d)) }
+.rd-grad { position: absolute; inset: 0 0 0 42%; background: linear-gradient(90deg, rgba(242,239,233,0), rgba(242,239,233,.7) 45%, rgba(242,239,233,.85)); pointer-events: none }
+.rd-content { position: absolute; top: 50%; transform: translateY(-50%); right: max(24px, calc((100vw - 1248px) / 2 + 24px)); width: min(560px, 42vw); display: grid; gap: 20px }
+.rd-head { display: grid; gap: 14px }
+.rd-eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .14em; color: #4a463f }
+.rd h2 { white-space: nowrap; font-size: min(46px, 3.5vw); font-weight: 600; line-height: 1.08; letter-spacing: -.01em; color: #111 }
+.rd-head p { font-size: 17px; line-height: 1.5; color: #333; margin: 0 }
+.rd-plates { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px }
+.rd-plates li { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 18px; background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); border: 1px solid rgba(255,255,255,.7); border-radius: 6px }
+.rd-plates b { display: block; font-size: 17px; font-weight: 500; color: #111; line-height: 1.3 }
+.rd-plates small { display: block; font-size: 13.5px; color: #4f4b45; line-height: 1.35 }
+.rd-check { width: 24px; height: 24px; flex: none; fill: none; stroke: #111; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+.rd.js .rd-check { opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .3s cubic-bezier(.2,.7,.3,1); transition-delay: calc(var(--i) * 120ms) }
+.rd.js .rd-check path { stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset .3s ease; transition-delay: calc(var(--i) * 120ms + 80ms) }
+.rd.js.rd-go .rd-check { opacity: 1; transform: none }
+.rd.js.rd-go .rd-check path { stroke-dashoffset: 0 }
+.rd.js .rd-head { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease }
+.rd.js.rd-go .rd-head { opacity: 1; transform: none }
+.rd-confirm { display: grid; gap: 6px; min-height: 118px; align-content: start; border-top: 1px solid rgba(0,0,0,.15); padding-top: 14px }
+.rd-confirm b { font-size: 16px; font-weight: 500; color: #111 }
+.rd-confirm p { margin: 0; font-size: 15px; line-height: 1.45; color: #333 }
+.rd-link { justify-self: start; display: inline-flex; gap: 8px; align-items: center; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 500; color: #111; cursor: pointer }
+.rd-link::after { content: "→"; transition: transform .15s }
+.rd-link:hover { text-decoration: underline; text-underline-offset: 4px } .rd-link:hover::after { transform: translateX(3px) }
+.rd-link:focus-visible { outline: 2px solid #111; outline-offset: 3px; border-radius: 4px }
+.rd.js .rd-confirm { opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease, visibility 0s .45s }
+.rd.js.rd-done .rd-confirm { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .45s ease, visibility 0s }
+.rd-doc { position: absolute; top: 50%; left: calc(max(24px, calc((100vw - 1248px) / 2 + 24px)) + 2%); width: calc(min((max(100svh, 728px) - var(--hh)) * .8, 740px) / 1.414); aspect-ratio: 1 / 1.414; container-type: inline-size; transform: translateY(calc(-50% - (1 - var(--d)) * 125vh)) rotate(calc(-3deg - (1 - var(--d)) * 2deg)); will-change: transform }
+.rd-paper { position: absolute; inset: 0; background: #fbfaf6; background-image: radial-gradient(rgba(0,0,0,.025) 1px, transparent 1px), linear-gradient(180deg, #fdfcf9, #f6f4ee); background-size: 3px 3px, 100% 100%; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 24px 60px rgba(40,30,20,.22); padding: 8cqw 8cqw 7cqw; display: flex; flex-direction: column; gap: 4cqw; color: #222 }
+.rp-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: .3cqw solid #222; padding-bottom: 3cqw }
+.rp-logo { font-size: 5.4cqw; letter-spacing: .3em; font-weight: 600 }
+.rp-top span { font-size: 2.4cqw; text-align: right; letter-spacing: .08em; line-height: 1.4; color: #555 }
+.rp-meta { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2cqw; margin: 0 }
+.rp-meta dt { font-size: 1.9cqw; color: #888; text-transform: uppercase; letter-spacing: .06em }
+.rp-meta dd { margin: .6cqw 0 0; font-size: 2.6cqw; font-weight: 500 }
+.rp-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2cqw 5cqw; flex: 1; align-content: start }
+.rp-cats h4 { font-size: 2.5cqw; font-weight: 600; margin: 0 0 1cqw; letter-spacing: .04em; text-transform: uppercase }
+.rp-cats li { list-style: none; display: flex; justify-content: space-between; gap: 2cqw; font-size: 2.2cqw; padding: .8cqw 0; border-bottom: .15cqw solid #ddd; color: #444 }
+.rp-cats ul { padding: 0; margin: 0 }
+.rp-cats li::after { content: "✓"; font-weight: 600; color: #222 }
+.rp-sign { display: flex; justify-content: space-between; align-items: flex-end; border-top: .15cqw solid #bbb; padding-top: 2.5cqw }
+.rp-sign span { display: block; font-size: 1.9cqw; color: #888; text-transform: uppercase; letter-spacing: .06em }
+.rp-sign b { font-size: 2.8cqw; font-weight: 500 }
+.rp-sign svg { width: 24cqw; height: 8cqw; fill: none; stroke: #1f2c5c; stroke-width: 1.6; stroke-linecap: round }
+.rd-sheet h3 { font-size: 17px; font-weight: 500; color: var(--strong); margin: 22px 0 6px }
+.rd-sheet ul { list-style: none; padding: 0; margin: 0 }
+.rd-sheet li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--fg) }
+.rd-sheet li::after { content: "✓"; font-weight: 600; color: var(--strong) }
+.rd-sheet .meta { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 28px; justify-content: start; margin: 16px 0 0; font-size: 14px }
+.rd-sheet .meta dt { color: var(--muted) } .rd-sheet .meta dd { margin: 0; font-weight: 500; color: var(--strong) }
+.rd-sheet .sign { margin-top: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; font-size: 14px; color: var(--muted) }
+.rd-sheet .sign b { display: block; color: var(--strong); font-weight: 500; font-size: 15px }
+.rd-sheet .sign svg { width: 120px; height: 40px; fill: none; stroke: var(--strong); stroke-width: 1.6; stroke-linecap: round }
+@media (max-height: 820px) and (min-width: 961px) {
+  .rd h2 { font-size: min(42px, 3.3vw) } .rd-content { gap: 16px } .rd-head { gap: 10px }
+  .rd-plates { gap: 8px } .rd-plates li { min-height: 54px; padding: 8px 16px }
+  .rd-confirm { min-height: 108px; padding-top: 10px }
+}
+@media (max-width: 1180px) and (min-width: 961px) { .rd-content { width: 44vw } .rd-doc { width: calc(min((max(100svh, 728px) - var(--hh)) * .72, 640px) / 1.414) } }
+@media (max-width: 960px) {
+  .rd-track { height: auto }
+  .rd-stage { position: static; height: auto; min-height: 0; overflow: visible; display: flex; flex-direction: column; padding-bottom: 48px }
+  .rd-photo { position: relative; inset: auto; aspect-ratio: 4 / 5; padding: 16px; align-items: flex-end }
+  .rd-grad { display: none }
+  .rd-content { display: contents }
+  .rd-head { order: 2; padding: 28px 16px 20px }
+  .rd h2 { font-size: 34px; white-space: normal }
+  .rd-photo span { opacity: 1 }
+  .rd-head p { font-size: 16px }
+  .rd-plates { order: 3; padding: 0 16px; gap: 8px }
+  .rd-plates li { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: rgba(0,0,0,.06); min-height: 56px; padding: 8px 14px }
+  .rd-plates b { font-size: 16px } .rd-plates small { font-size: 13px }
+  .rd-doc { order: 4; position: relative; top: auto; left: auto; height: auto; width: min(82%, 360px); margin: 36px auto 8px; transform: rotate(-2.5deg) }
+  .rd.js .rd-doc { opacity: 0; transform: translateY(-36px) rotate(-4deg); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1) }
+  .rd.js.rd-in .rd-doc { opacity: 1; transform: rotate(-2.5deg) }
+  .rd-confirm { order: 5; margin: 24px 16px 0; min-height: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-track { height: auto }
+  .rd-stage { position: relative; top: auto }
+  .rd-doc { transform: translateY(-50%) rotate(-3deg) }
+  .rd.js .rd-check, .rd.js .rd-check path, .rd.js .rd-head, .rd.js .rd-confirm, .rd.js .rd-doc { opacity: 1; visibility: visible; transform: none; stroke-dashoffset: 0; transition: none }
+  .rd.js .rd-doc { transform: translateY(-50%) rotate(-3deg) }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 960px) { .rd.js .rd-doc, .rd-doc { transform: rotate(-2.5deg) } }
 
 .tip { position: relative; display: inline-block; vertical-align: middle; margin-left: 6px }
 .tip-btn { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--muted); background: none; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1; cursor: help; padding: 0 }
@@ -532,28 +622,42 @@ body.ux .ux-note { display: block }
     </div>
   </section>
 
-  <section class="blk" id="ready" aria-labelledby="h-ready">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">NOVARO Ready</span>
-        <h2 id="h-ready">Готовий до вашої подорожі</h2>
-        <p class="muted">Перед кожною видачею ми перевіряємо кемпер за одним чек-листом і віддаємо вам копію з підписом того, хто перевіряв.</p>
-      </div>
-      <div class="two">
-        <ul class="check" aria-label="Фрагмент чек-листа">
-          <li><span class="box" aria-hidden="true"></span><span><b>Технічний стан.</b> Шини, гальма, рівні рідин, світло, акумулятор житлового блоку.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><b>Салон.</b> Прибраний, продезінфікований, свіжа постіль і рушники.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><b>Кухня.</b> Плита й холодильник працюють, посуд на всіх, газовий балон повний.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><b>Санвузол.</b> Чисто, бак з водою повний, касета туалету порожня.</span></li>
-          <li><span class="box" aria-hidden="true"></span><span><b>Оснащення.</b> Стільці, стіл, кабель для кемпінгу, аптечка, жилети.</span></li>
-        </ul>
-        <div class="doc">
-          <div class="ph">Приклад документа: чек-лист NOVARO Ready з датою, номером кемпера й підписом</div>
-          <p>Документ лежить у кемпері й приходить вам на пошту в день видачі. Якщо щось не так, напишіть нам до виїзду, і ми виправимо на місці.</p>
-          <p class="small muted">Пункти чек-листа <span class="tbd">уточнити</span> з реальним сервісом.</p>
+  <section class="rd" id="ready" aria-labelledby="h-ready">
+    <div class="rd-track">
+      <div class="rd-stage">
+        <div class="ph rd-photo"><span>Фото на весь екран: інтер'єр кемпера в стилі бутик-готелю. Ліворуч застелене ліжко, свіжа білизна, складені рушники, дерево й льон, м'яке ранкове світло. Праворуч спокійна світла стіна без деталей під текст.</span></div>
+        <div class="rd-grad" aria-hidden="true"></div>
+        <div class="rd-doc" aria-hidden="true">
+          <div class="rd-paper">
+            <div class="rp-top"><b class="rp-logo">NOVARO</b><span>NOVARO READY<br>Чек-лист підготовки</span></div>
+            <dl class="rp-meta"><div><dt>Кемпер</dt><dd>COAST · HYMER Grand Canyon S</dd></div><div><dt>Номер</dt><dd>AA-00-AA</dd></div><div><dt>Дата перевірки</dt><dd>14.05.2027</dd></div></dl>
+            <div class="rp-cats" id="rpCats"></div>
+            <div class="rp-sign"><div><span>Відповідальний спеціаліст</span><b>Ана Рібейру</b></div><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 28c8-14 14-20 18-14s-6 16 2 12 10-18 16-16-4 18 4 14 8-12 14-10 2 8 10 6 14-8 22-10 12 2 22-2"/></svg></div>
+          </div>
+        </div>
+        <div class="rd-content">
+          <div class="rd-head">
+            <span class="rd-eyebrow">NOVARO READY</span>
+            <h2 id="h-ready">Усе готово.<br>Залишилося вирушити.</h2>
+            <p>Перед кожною подорожжю ми ретельно перевіряємо та готуємо ваш кемпер, щоб ви могли вирушити в дорогу без зайвих турбот.</p>
+          </div>
+          <ul class="rd-plates">
+            <li style="--i:0"><svg class="rd-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span><b>Технічна справність</b><small>Перевірені основні системи автомобіля.</small></span></li>
+            <li style="--i:1"><svg class="rd-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span><b>Чистота та свіжа білизна</b><small>Підготовлений салон, свіжа постіль та рушники.</small></span></li>
+            <li style="--i:2"><svg class="rd-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span><b>Готова кухня</b><small>Справна техніка, посуд та запас газу.</small></span></li>
+            <li style="--i:3"><svg class="rd-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span><b>Підготовлений санвузол</b><small>Чистота, запас води та готовий до використання туалет.</small></span></li>
+            <li style="--i:4"><svg class="rd-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span><b>Повне оснащення</b><small>Усе необхідне для комфортної подорожі.</small></span></li>
+          </ul>
+          <div class="rd-confirm">
+            <b>Готовність підтверджено.</b>
+            <p>Перед видачею ви отримуєте персональний чек-лист перевірки вашого кемпера з датою та підписом відповідального спеціаліста.</p>
+            <button type="button" class="rd-link" data-ready-doc aria-haspopup="dialog">Переглянути приклад чек-листа</button>
+          </div>
         </div>
       </div>
-      <aside class="ux-note"><b>UX · NOVARO Ready</b>Відповідає на біль «брудна машина» з голосів клієнтів (крок 2). Показуємо доказ (фрагмент чек-листа і документ), а не обіцянку «ідеальна чистота».</aside>
+    </div>
+    <div class="wrap">
+      <aside class="ux-note"><b>UX · NOVARO Ready</b>Відповідає на біль «брудна машина» з голосів клієнтів (крок 2). Переробка за ТЗ Юлії від 04.12: повноекранна іміджева секція, сценарій «впевненість → несподіванка → довіра». Спершу результат: заголовок про те, що отримує клієнт, і п'ять категорій, у яких галочки з'являються самі одразу при вході в секцію (≈0,8 с, не залежать від скролу, один раз). Потім доказ: коли людина гортає далі, секція коротко фіксується, і зверху опускається документ, рух прив'язаний до скролу, без перехоплення коліщатка. Після документа з'являється «Готовність підтверджено» і посилання на повний чек-лист у вікні. Місце під цей текст зарезервовано, тож нічого не зсувається. На телефоні без фіксації: фото, текст, плашки, документ з'являється при прокрутці. З prefers-reduced-motion одразу фінальний стан. Пункти чек-листа <span class="tbd">погодити</span> зі стандартом підготовки.</aside>
     </div>
   </section>
 
@@ -1141,6 +1245,48 @@ body.ux .ux-note { display: block }
     });
   }
   addEventListener('resize', fitSticky);
+  /* ---------- NOVARO READY ---------- */
+  var RD_CATS = [
+    ['Технічний стан', ['Шини', 'Гальмівна система', 'Рівні технічних рідин', 'Зовнішнє освітлення', 'Акумулятор автомобіля', 'Акумулятор житлового блоку', 'Основні системи автомобіля']],
+    ['Салон', ['Чистота інтер\'єру', 'Дезінфекція поверхонь', 'Свіжа постільна білизна', 'Чисті рушники', 'Стан меблів та внутрішнього оснащення']],
+    ['Кухня', ['Справність варильної поверхні', 'Справність холодильника', 'Наявність посуду', 'Наявність кухонного приладдя', 'Запас газу']],
+    ['Санвузол', ['Чистота душової зони', 'Чистота туалету', 'Запас чистої води', 'Підготовлена туалетна касета']],
+    ['Оснащення', ['Кемпінговий стіл', 'Кемпінгові крісла', 'Гриль', 'Кабель для підключення до електроживлення', 'Аптечка', 'Світловідбивні жилети', 'Інше передбачене комплектацією обладнання']]
+  ];
+  var SIGN = '<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 28c8-14 14-20 18-14s-6 16 2 12 10-18 16-16-4 18 4 14 8-12 14-10 2 8 10 6 14-8 22-10 12 2 22-2"/></svg>';
+  $('rpCats').innerHTML = RD_CATS.map(function (c) { return '<div><h4>' + c[0] + '</h4><ul>' + c[1].slice(0, 4).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>'; }).join('');
+  function readyHtml() {
+    return head('Чек-лист NOVARO READY', 'Приклад документа, який ви отримуєте перед видачею', 'sh-t') + '<div class="sh-body rd-sheet">' +
+      '<dl class="meta"><dt>Кемпер</dt><dt>Номер</dt><dt>Дата перевірки</dt><dd>COAST · HYMER Grand Canyon S</dd><dd>AA-00-AA</dd><dd>14.05.2027</dd></dl>' +
+      RD_CATS.map(function (c) { return '<h3>' + c[0] + '</h3><ul>' + c[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }).join('') +
+      '<div class="sign"><div>Відповідальний спеціаліст<b>Ана Рібейру</b></div>' + SIGN + '</div>' +
+      '<p class="small muted" style="margin-top:16px">Остаточний перелік пунктів <span class="tbd">погодити</span> зі стандартом підготовки NOVARO.</p></div>';
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-ready-doc]')) openSheet(readyHtml(), false); });
+  (function () {
+    var sec = $('ready'), track = sec.querySelector('.rd-track'), stage = sec.querySelector('.rd-stage'), doc = sec.querySelector('.rd-doc');
+    var small = matchMedia('(max-width: 960px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+    sec.classList.add('js');
+    if (calm.matches || !window.IntersectionObserver) { sec.classList.add('rd-go', 'rd-in', 'rd-done'); sec.style.setProperty('--d', 1); return; }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sec.classList.add('rd-go'); io.disconnect(); } }, { threshold: .5 });
+    io.observe(sec.querySelector('.rd-plates'));
+    var io2 = new IntersectionObserver(function (es) { if (small.matches && es[0].isIntersecting) { sec.classList.add('rd-in'); setTimeout(function () { sec.classList.add('rd-done'); }, 500); io2.disconnect(); } }, { threshold: .3 });
+    io2.observe(doc);
+    var raf = 0;
+    function tick() {
+      raf = 0;
+      if (small.matches) { sec.style.setProperty('--d', 1); return; }
+      var hh = (document.querySelector('header.top') || {}).offsetHeight || 68;
+      sec.style.setProperty('--hh', hh + 'px');
+      var r = track.getBoundingClientRect(), dist = r.height - stage.offsetHeight;
+      var p = dist > 0 ? Math.min(1, Math.max(0, (hh - r.top) / dist)) : 1;
+      var d = Math.min(1, Math.max(0, (p - .06) / .72)); d = 1 - Math.pow(1 - d, 3);
+      sec.style.setProperty('--d', d.toFixed(4));
+      sec.classList.toggle('rd-done', d > .94);
+    }
+    function req() { if (!raf) raf = requestAnimationFrame(tick); }
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); tick();
+  })();
   document.querySelectorAll('.hs-dot').forEach(function (b) {
     b.addEventListener('click', function () { var h = b.parentNode, on = !h.classList.contains('open');
       document.querySelectorAll('.hs.open').forEach(function (x) { x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded', 'false'); });
