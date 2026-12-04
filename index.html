@@ -268,6 +268,97 @@ body.modal-open { overflow: hidden }
   .lb-stage .gal-arrow { display: none }
 }
 @media (prefers-reduced-motion: reduce) { .model { position: static } }
+/* ---------- Ціна й умови ---------- */
+section.pc { background: var(--surface) }
+.pc-head { display: grid; gap: 14px; max-width: 760px }
+.pc-head h2 { font-size: 46px; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; color: var(--strong) }
+.pc-head p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--fg) }
+.pc-keys { display: grid; grid-template-columns: repeat(3, 1fr); margin: 36px 0 0 }
+.pc-keys > div { padding: 4px 32px; border-left: 1px solid var(--line) }
+.pc-keys > div:first-child { padding-left: 0; border-left: 0 }
+.pc-keys dt { font-size: 44px; font-weight: 500; line-height: 1.1; color: var(--strong); letter-spacing: -.01em }
+.pc-keys dd { margin: 6px 0 0; font-size: 15px; color: var(--muted) }
+.pc-level { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; border-top: 1px solid var(--line); margin-top: 36px; padding-top: 32px }
+.pc-col { display: grid; gap: 14px; align-content: start; min-width: 0 }
+.pc h3 { font-size: 24px; font-weight: 500; color: var(--strong); line-height: 1.25 }
+.pc-sub { margin: -6px 0 4px; font-size: 15px; color: var(--muted) }
+.pc-note { margin: 0; font-size: 14px; color: var(--muted) }
+.pc-link { justify-self: start; display: inline-flex; gap: 8px; align-items: center; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--strong); cursor: pointer }
+.pc-link::after { content: "→"; transition: transform .15s }
+.pc-link:hover { text-decoration: underline; text-underline-offset: 4px } .pc-link:hover::after { transform: translateX(3px) }
+.pc-link:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px; border-radius: 4px }
+.pc-tbl, .pc-ins { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.pc-tbl th, .pc-tbl td { padding: 14px 0; border-bottom: 1px solid var(--line); text-align: right; font-size: 17px; font-weight: 500; color: var(--strong) }
+.pc-tbl thead th { font-size: 13px; font-weight: 400; color: var(--muted); padding-top: 0 }
+.pc-tbl th:first-child { text-align: left; font-size: 16px }
+.pc-tbl thead th:first-child { font-size: 13px }
+.pc-incl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px }
+.pc-incl li, .pc-ret li { display: flex; gap: 12px; align-items: flex-start }
+.pc-incl .ico, .pc-ret .ico { margin-top: 1px }
+.pc-incl b, .pc-ret b { display: block; font-size: 15px; font-weight: 500; color: var(--strong); line-height: 1.35 }
+.pc-incl small, .pc-ret small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--muted); line-height: 1.4 }
+.pc-ins th, .pc-ins td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle }
+.pc-ins thead th { font-size: 14px; font-weight: 500; color: var(--strong); border-bottom: 1px solid var(--line) }
+.pc-ins tbody th { padding-left: 0; font-size: 14px; font-weight: 400; color: var(--muted); white-space: nowrap }
+.pc-ins td { font-size: 22px; font-weight: 500; color: var(--strong) }
+.pc-ins td small { font-size: 14px; font-weight: 400; color: var(--muted) }
+.pc-ins .ext { background: var(--bg) }
+.pc-ins thead .ext { border-radius: 8px 8px 0 0 }
+.pc-ins tbody tr:last-child .ext { border-radius: 0 0 8px 8px }
+.pc-ins tbody tr:last-child th, .pc-ins tbody tr:last-child td { border-bottom: 0 }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.pc .tip-box.txt { white-space: normal; width: 260px; display: none; font-size: 13.5px; line-height: 1.45; font-weight: 400; text-align: left }
+.pc .tip:hover .tip-box.txt, .pc .tip:focus-within .tip-box.txt { display: block }
+.pc-steps { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; position: relative }
+.pc-steps li { display: grid; gap: 4px; align-content: start; position: relative }
+.pc-steps li:not(:last-child)::after { content: ""; position: absolute; top: 11px; left: 36px; right: -10px; height: 1px; background: var(--line) }
+.pc-steps .ico { margin-bottom: 6px; background: var(--surface); position: relative; z-index: 1 }
+.pc-steps .n { font-size: 12px; color: var(--muted); letter-spacing: .06em }
+.pc-steps b { font-size: 15px; font-weight: 500; color: var(--strong) }
+.pc-steps small { font-size: 13.5px; color: var(--muted); line-height: 1.4 }
+.pc-facts { margin: 6px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line) }
+.pc-facts > div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line) }
+.pc-facts dt { font-size: 14px; font-weight: 500; color: var(--strong) }
+.pc-facts dd { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45 }
+.pc-cancel { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; border-top: 1px solid var(--line) }
+.pc-cancel li { display: grid; gap: 4px; padding: 16px 20px 0 0; position: relative }
+.pc-cancel li::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--strong) }
+.pc-cancel .per { font-size: 13.5px; color: var(--muted) }
+.pc-cancel b { font-size: 34px; font-weight: 500; color: var(--strong); line-height: 1.1; font-variant-numeric: tabular-nums }
+.pc-cancel small { font-size: 13.5px; color: var(--muted) }
+.pc-ret { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px }
+.pc.js .pc-level, .pc.js .pc-keys { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease }
+.pc.js .pc-level.pc-vis, .pc.js .pc-keys.pc-vis { opacity: 1; transform: none }
+.pc-sheet h3 { font-size: 17px; font-weight: 500; color: var(--strong); margin: 22px 0 8px }
+.pc-sheet p { margin: 0 0 8px; font-size: 15px; line-height: 1.5 }
+.pc-sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.pc-sheet th, .pc-sheet td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); font-size: 15px }
+.pc-sheet thead th { font-size: 13px; color: var(--muted); font-weight: 400 }
+.pc-sheet td { font-weight: 500; color: var(--strong) }
+.pc-sheet ul { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 6px; font-size: 15px }
+@media (max-width: 1100px) { .pc-level { gap: 40px } .pc-incl { grid-template-columns: 1fr } .pc-steps { grid-template-columns: 1fr; gap: 14px } .pc-steps li { grid-template-columns: 30px 1fr; column-gap: 12px } .pc-steps li > :not(.ico) { grid-column: 2 } .pc-steps .ico { grid-row: 1 / span 3; margin: 0 } .pc-steps li:not(:last-child)::after { top: 30px; bottom: -12px; left: 11px; right: auto; width: 1px; height: auto } }
+@media (max-width: 860px) {
+  .pc-head h2 { font-size: 34px }
+  .pc-keys { grid-template-columns: 1fr; gap: 14px; margin-top: 28px }
+  .pc-keys > div, .pc-keys > div:first-child { padding: 0 0 14px; border-left: 0; border-bottom: 1px solid var(--line) }
+  .pc-keys > div:last-child { border-bottom: 0; padding-bottom: 0 }
+  .pc-keys dt { font-size: 32px }
+  .pc-keys dd { margin: 4px 0 0 }
+  .pc-cancel .per { min-height: 2.9em }
+  .pc-level { grid-template-columns: 1fr; gap: 0; margin-top: 0; padding-top: 0; border-top: 0 }
+  .pc-col { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 28px }
+  .pc h3 { font-size: 22px }
+  .pc-incl { grid-template-columns: 1fr 1fr; gap: 14px 16px }
+  .pc-tbl th, .pc-tbl td { font-size: 16px; padding: 12px 0 }
+  .pc-tbl thead th { font-size: 12px; padding-left: 8px }
+  .pc-ins th, .pc-ins td { padding: 12px 10px }
+  .pc-ins td { font-size: 19px }
+  .pc-facts > div { grid-template-columns: 1fr; gap: 2px }
+  .pc-cancel b { font-size: 28px }
+  .pc-cancel li { padding-right: 10px }
+}
+@media (max-width: 420px) { .pc-incl { grid-template-columns: 1fr } }
+@media (prefers-reduced-motion: reduce) { .pc.js .pc-level, .pc.js .pc-keys { opacity: 1; transform: none; transition: none } }
 /* ---------- NOVARO READY ---------- */
 .rd { --hh: 68px; --d: 0; background: #f2efe9; color: #1d1d1d }
 .rd-track { position: relative; height: calc(100svh - var(--hh) + 80vh) }
@@ -661,58 +752,107 @@ body.ux .ux-note { display: block }
     </div>
   </section>
 
-  <section class="blk" id="price" aria-labelledby="h-price">
+  <section class="blk pc" id="price" aria-labelledby="h-price">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="pc-head">
         <span class="eyebrow">Ціна й умови</span>
-        <h2 id="h-price">Прозорі ціни. Жодних сюрпризів</h2>
-        <p class="muted">Повну суму ви бачите до оплати. Застава окремо, вона не списується.</p>
+        <h2 id="h-price">Прозорі ціни. Жодних прихованих витрат.</h2>
+        <p>Повну вартість оренди ви бачите ще до оплати. Усе необхідне вже включено, а додаткові послуги обираєте лише ви.</p>
       </div>
-      <div class="price-grid">
-        <div class="panel">
+      <dl class="pc-keys">
+        <div><dt>€0</dt><dd>Прихованих обов'язкових платежів</dd></div>
+        <div><dt>Безлімітний</dt><dd>Пробіг без доплат за кілометри</dd></div>
+        <div><dt>24/7</dt><dd>Підтримка в дорозі</dd></div>
+      </dl>
+
+      <div class="pc-level">
+        <div class="pc-col">
           <h3>Вартість оренди</h3>
           <div class="tbl-wrap">
-            <table class="ins">
-              <thead><tr><th>Модель</th><th>Низький</th><th>Середній</th><th>Високий</th></tr></thead>
+            <table class="pc-tbl">
+              <thead><tr><th scope="col">Модель</th><th scope="col">Низький сезон</th><th scope="col">Середній сезон</th><th scope="col">Високий сезон</th></tr></thead>
               <tbody>
-                <tr><td>COAST</td><td>€120</td><td>€145</td><td>€175</td></tr>
-                <tr><td>NOMAD</td><td>€150</td><td>€180</td><td>€215</td></tr>
-                <tr><td>HORIZON</td><td>€190</td><td>€225</td><td>€265</td></tr>
+                <tr><th scope="row">COAST</th><td>€120</td><td>€145</td><td>€175</td></tr>
+                <tr><th scope="row">NOMAD</th><td>€150</td><td>€180</td><td>€215</td></tr>
+                <tr><th scope="row">HORIZON</th><td>€190</td><td>€225</td><td>€265</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="small muted">Ціна за день. Точну суму за ваші дати покажемо після пошуку.</p>
-          <p><b>Уже в ціні:</b></p>
-          <ul>
-            <li>постіль і рушники на всіх</li>
-            <li>кухня з посудом</li>
-            <li>підготовка за NOVARO Ready і прибирання після</li>
-            <li>базове страхування</li>
-            <li>підтримка в дорозі 24/7</li>
-            <li>до двох собак без доплати</li>
-            <li>кілометри без ліміту</li>
-            <li>поїздки Європою: можна виїжджати за межі Португалії</li>
-          </ul>
-          <p class="small"><b>Повернення.</b> Кемпер повертаєте на нашу базу в Лісабоні, де його забрали. За доплату можна залишити його на базі партнера, наприклад в Іспанії <span class="tbd">уточнити міста й ціну</span></p>
-          <p class="small">Скасування: за 14 днів і раніше повертаємо 100%, за 7–13 днів 50%, менше ніж за 7 днів гроші не повертаються.</p>
+          <p class="pc-note">Вартість вказана за одну добу оренди. Точна сума залежить від обраної моделі та дат подорожі.</p>
+          <button type="button" class="pc-link" data-pc="season" aria-haspopup="dialog">Детальніше про сезонні тарифи</button>
         </div>
-        <div class="panel">
-          <h3>Страхування й застава</h3>
-          <div class="tbl-wrap">
-            <table class="ins">
-              <thead><tr><th></th><th>Базове</th><th>Розширене</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Ціна</th><td>у ціні оренди</td><td>+€25 за день</td></tr>
-                <tr><th scope="row">Франшиза</th><td>€1 000</td><td>€0</td></tr>
-                <tr><th scope="row">Застава</th><td>€1 000</td><td>€300</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><b>Як працює застава.</b> Під час видачі ми блокуємо суму на картці основного водія. Гроші не списуються. Після повернення й огляду кемпера блокування знімається, строк залежить від вашого банку.</p>
-          <p class="small muted">Підходять кредитні й дебетові Visa і Mastercard на ім'я основного водія, якщо банк підтримує блокування суми. Що не покриває страхування, покажемо до оплати.</p>
+        <div class="pc-col">
+          <h3>Усе необхідне вже включено</h3>
+          <p class="pc-sub">Менше додаткових витрат. Більше можливостей для подорожі.</p>
+          <ul class="pc-incl">
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 12h18"/></svg><span><b>Постіль та рушники</b><small>Свіжа постільна білизна та рушники для всіх мандрівників.</small></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 9h2M20 9h2M9 5h6"/></svg><span><b>Обладнана кухня</b><small>Кухонна техніка, посуд та необхідне приладдя.</small></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-2 6H5z"/><path d="M5 12v8M19 12v8"/></svg><span><b>Кемпінгове оснащення</b><small>Гриль, стіл, кемпінгові крісла та маркіза.</small></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5.5-6"/></svg><span><b>Підготовка та прибирання</b><small>Підготовка за стандартом NOVARO READY та стандартне прибирання після повернення.</small></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span><b>Базове страхування</b><small>Страховий захист уже включено у вартість оренди.</small></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>Підтримка в дорозі</b><small>Допомога у непередбачених ситуаціях 24/7.</small></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21l3-18M17 21l-3-18M12 7v2M12 12v2M12 17v2"/></svg><span><b>Необмежений пробіг</b><small>Без додаткової оплати за кілометри.</small></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.5" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="19" cy="10.5" r="1.8"/><path d="M8.5 18c0-3 2-5.5 4.5-5.5s4 2 4 4.2c0 2-1.5 2.8-3 2.3-1-.3-1.8-.3-2.8.1-1.6.6-2.7-.2-2.7-1.1z"/></svg><span><b>До двох собак без доплати</b></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span><b>Подорожі Європою</b><small>Можливість виїжджати за межі Португалії відповідно до умов оренди.</small></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span><b>Персональний менеджер</b><small>Допомога з організаційними питаннями та супровід клієнта.</small></span></li>
+          </ul>
         </div>
       </div>
-      <aside class="ux-note"><b>UX · ціна (перевірка оферу)</b>COAST з розширеним страхуванням: €145 за день у низький сезон. Ринок у Лісабоні €41–100 за день, у приватника на Goboony €41 + €45 за пакет з нульовою франшизою = €86. Ми дорожчі в 1,7 раза, тому різницю треба показати: автомат, постіль і прибирання в ціні, видача з людиною, NOVARO Ready. Два наші факти сильніші за ринок: франшиза €1 000 проти €1 500–2 500 у конкурентів і нульова франшиза за €25, а не €45. Джерела: розділ 4 документа.</aside>
+
+      <div class="pc-level">
+        <div class="pc-col">
+          <h3>Страхування та захист</h3>
+          <p class="pc-sub">Базове страхування вже включено у вартість оренди. За бажанням ви можете обрати розширений захист.</p>
+          <div class="tbl-wrap">
+            <table class="pc-ins">
+              <thead><tr><th scope="col"><span class="sr">Умови</span></th><th scope="col">Базове</th><th scope="col" class="ext">Розширене</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Вартість</th><td>Включено</td><td class="ext">+€25 <small>/ доба</small></td></tr>
+                <tr><th scope="row">Франшиза<span class="tip"><button type="button" class="tip-btn" aria-label="Що таке франшиза" aria-describedby="tip-fr">i</button><span class="tip-box txt" role="tooltip" id="tip-fr">Франшиза — частина збитків, яку ви сплачуєте самостійно у разі страхового випадку відповідно до умов договору.</span></span></th><td>€1 000</td><td class="ext">€0</td></tr>
+                <tr><th scope="row">Застава</th><td>€1 000</td><td class="ext">€300</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="pc-link" data-pc="ins" aria-haspopup="dialog">Що покриває страхування</button>
+        </div>
+        <div class="pc-col">
+          <h3>Застава — не додаткова оплата</h3>
+          <p class="pc-sub">Під час видачі кемпера кошти тимчасово блокуються на вашій банківській картці, а не списуються.</p>
+          <ol class="pc-steps">
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span class="n">01</span><b>Блокування коштів</b><small>Під час отримання кемпера відповідна сума тимчасово блокується на картці основного водія.</small></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16V8a2 2 0 0 1 2-2h11l5 5v5z"/><path d="M15 6v5h5M2 12h13"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="n">02</span><b>Ваша подорож</b><small>Протягом оренди кошти залишаються заблокованими.</small></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M13 15l2 2 4-4.5"/></svg><span class="n">03</span><b>Розблокування</b><small>Після повернення та огляду кемпера блокування знімається за відсутності підстав для утримання коштів.</small></li>
+          </ol>
+          <dl class="pc-facts">
+            <div><dt>Банківські картки</dt><dd>Підходять кредитні та дебетові картки Visa і Mastercard на ім'я основного водія, якщо банк підтримує блокування відповідної суми.</dd></div>
+            <div><dt>Строк розблокування</dt><dd>Строк фактичного розблокування коштів залежить від вашого банку.</dd></div>
+            <div><dt>Можливі утримання</dt><dd>У разі пошкоджень або інших передбачених договором витрат із застави може бути утримана відповідна сума.</dd></div>
+          </dl>
+          <button type="button" class="pc-link" data-pc="dep" aria-haspopup="dialog">Детальніше про заставу</button>
+        </div>
+      </div>
+
+      <div class="pc-level">
+        <div class="pc-col">
+          <h3>Якщо ваші плани зміняться</h3>
+          <p class="pc-sub">Розмір повернення коштів залежить від часу, що залишився до початку оренди.</p>
+          <ol class="pc-cancel">
+            <li><span class="per">За 14 днів і раніше</span><b>100%</b><small>Повернення коштів</small></li>
+            <li><span class="per">За 7–13 днів</span><b>50%</b><small>Повернення коштів</small></li>
+            <li><span class="per">Менше ніж за 7 днів</span><b>0%</b><small>Повернення коштів</small></li>
+          </ol>
+          <button type="button" class="pc-link" data-pc="cancel" aria-haspopup="dialog">Умови скасування та зміни бронювання</button>
+        </div>
+        <div class="pc-col">
+          <h3>Повернення кемпера</h3>
+          <ul class="pc-ret">
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Лісабон — основна база</b><small>Ви повертаєте кемпер на нашу базу в Лісабоні, де розпочалася ваша подорож.</small></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span><b>Повернення в іншому місті</b><small>За додаткову плату можна повернути кемпер на погодженій партнерській базі, зокрема в іншій країні. <span class="tbd">уточнити міста й ціну</span></small></span></li>
+          </ul>
+          <button type="button" class="pc-link" data-pc="ret" aria-haspopup="dialog">Доступні локації та умови повернення</button>
+        </div>
+      </div>
+      <aside class="ux-note"><b>UX · ціна й умови</b>Переробка за ТЗ Юлії від 04.12. Після емоційного NOVARO READY блок дає раціональну паузу: світлий фон, жодних карток, чотири рівні з тонкими лініями. Рівень 1: заголовок і три швидкі факти. Рівень 2: «скільки я плачу» ліворуч і «що отримую» праворуч, щоб ціну одразу зважували з цінністю. Рівень 3: страхування й застава поруч, бо пакет страхування визначає суму застави; розширений пакет виділено лише легкою підкладкою, без нав'язування. Рівень 4: скасування (погоджено 26.11, крок 8) і повернення. Усі суми видно без кліків, у вікна винесено лише деталі. Сезонна таблиця тепер повністю в блоці (рішення Юлії 04.12; у картках моделей лишається діапазон). Що в ринку: COAST з розширеним страхуванням коштує €145 за день у низький сезон, тоді як у Лісабоні €41–100, а в приватника на Goboony €86 разом з нульовою франшизою. Ми дорожчі в 1,7 раза, тому блок показує, за що платить людина. Два наші факти сильніші за ринок: франшиза €1 000 проти €1 500–2 500 у конкурентів і нульова франшиза за €25, а не €45. Джерела: розділ 4 документа.</aside>
     </div>
   </section>
 
@@ -1246,6 +1386,41 @@ body.ux .ux-note { display: block }
     });
   }
   addEventListener('resize', fitSticky);
+  /* ---------- Ціна й умови: вікна ---------- */
+  var TB = '<span class="tbd">уточнити</span>';
+  var PC = {
+    season: function () { return head('Сезонні тарифи', 'Вартість за одну добу оренди', 'sh-t') + '<div class="sh-body pc-sheet">' +
+      '<table><thead><tr><th>Модель</th><th>Низький</th><th>Середній</th><th>Високий</th></tr></thead><tbody>' + MODELS.map(function (m) { return '<tr><td>' + m.id + '</td><td>' + eur(m.p[0]) + '</td><td>' + eur(m.p[1]) + '</td><td>' + eur(m.p[2]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<h3>Періоди сезонів</h3><ul><li>Низький: листопад–березень</li><li>Середній: квітень–червень, вересень–жовтень</li><li>Високий: липень–серпень</li></ul><p class="small muted">Так періоди задані в прототипі. ' + TB + ' межі сезонів.</p>' +
+      '<h3>Як рахується вартість</h3><p>Кожна доба рахується за тарифом свого сезону. Якщо подорож припадає на два сезони, сума складається з діб кожного з них. Точну суму ви бачите після вибору дат, ще до оплати.</p>' +
+      '<h3>Додаткові умови тарифікації</h3><p>Мінімальний строк оренди, святкові дати та інші умови: ' + TB + '.</p></div>'; },
+    ins: function () { return head('Що покриває страхування', 'Базове включено у вартість, розширене за бажанням', 'sh-t') + '<div class="sh-body pc-sheet">' +
+      '<table><thead><tr><th></th><th>Базове</th><th>Розширене</th></tr></thead><tbody><tr><td>Вартість</td><td>Включено</td><td>+€25 / доба</td></tr><tr><td>Франшиза</td><td>€1 000</td><td>€0</td></tr><tr><td>Застава</td><td>€1 000</td><td>€300</td></tr></tbody></table>' +
+      '<p class="small muted" style="margin-top:10px">Франшиза — частина збитків, яку ви сплачуєте самостійно у разі страхового випадку відповідно до умов договору.</p>' +
+      ['Страхові випадки', 'Технічна допомога', 'Евакуація та ремонт', 'Винятки зі страхового покриття', 'Обмеження'].map(function (t) { return '<h3>' + t + '</h3><p>' + TB + ' за договором зі страховиком.</p>'; }).join('') +
+      '<h3>Що робити у разі страхового випадку</h3><p>Зателефонуйте на нашу екстрену лінію, вона працює 24/7, поки ви в дорозі. Подальші кроки: ' + TB + ' за договором.</p></div>'; },
+    dep: function () { return head('Умови застави', 'Кошти блокуються, а не списуються', 'sh-t') + '<div class="sh-body pc-sheet">' +
+      '<table><thead><tr><th>Пакет страхування</th><th>Застава</th></tr></thead><tbody><tr><td>Базове</td><td>€1 000</td></tr><tr><td>Розширене</td><td>€300</td></tr></tbody></table>' +
+      '<h3>Блокування</h3><p>Під час видачі кемпера сума блокується на картці основного водія. Гроші не списуються.</p>' +
+      '<h3>Вимоги до картки</h3><p>Кредитні та дебетові картки Visa і Mastercard на ім\'я основного водія, якщо банк підтримує блокування відповідної суми.</p>' +
+      '<h3>Розблокування</h3><p>Після повернення та огляду кемпера блокування знімається за відсутності підстав для утримання коштів. Строк фактичного розблокування залежить від вашого банку.</p>' +
+      '<h3>Підстави для утримання</h3><p>Пошкодження або інші передбачені договором витрати. Перелік: ' + TB + '.</p>' +
+      '<h3>Огляд кемпера після повернення</h3><p>Порядок огляду: ' + TB + '.</p></div>'; },
+    cancel: function () { return head('Скасування та зміна бронювання', 'Повернення залежить від часу до початку оренди', 'sh-t') + '<div class="sh-body pc-sheet">' +
+      '<table><thead><tr><th>Коли скасовуєте</th><th>Повернення коштів</th></tr></thead><tbody><tr><td>За 14 днів і раніше</td><td>100%</td></tr><tr><td>За 7–13 днів</td><td>50%</td></tr><tr><td>Менше ніж за 7 днів</td><td>0%</td></tr></tbody></table>' +
+      '<h3>Зміна дат</h3><p>' + TB + '.</p><h3>Як подати запит</h3><p>' + TB + '.</p><h3>Додаткові умови</h3><p>Відповідно до договору оренди: ' + TB + '.</p></div>'; },
+    ret: function () { return head('Повернення кемпера', 'Де можна завершити подорож', 'sh-t') + '<div class="sh-body pc-sheet">' +
+      '<h3>Лісабон — основна база</h3><p>Кемпер повертаєте на нашу базу біля аеропорту Лісабона, де розпочалася ваша подорож. Без доплати.</p>' +
+      '<h3>Партнерські бази</h3><p>За доплату можна залишити кемпер на погодженій партнерській базі, наприклад в Іспанії. Міста й країни: ' + TB + '.</p>' +
+      '<h3>Вартість послуги</h3><p>' + TB + '.</p><h3>Попереднє погодження</h3><p>Як і коли замовити: ' + TB + '.</p></div>'; }
+  };
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-pc]'); if (b) openSheet(PC[b.dataset.pc](), false); });
+  (function () {
+    var sec = $('price'); if (!sec || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sec.classList.add('js');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('pc-vis'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    sec.querySelectorAll('.pc-level, .pc-keys').forEach(function (el) { io.observe(el); });
+  })();
   /* ---------- NOVARO READY ---------- */
   var RD_CATS = [
     ['Технічний стан', ['Шини', 'Гальмівна система', 'Рівні технічних рідин', 'Зовнішнє освітлення', 'Акумулятор автомобіля', 'Акумулятор житлового блоку', 'Основні системи автомобіля']],
