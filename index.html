@@ -296,6 +296,8 @@ section.ft { padding-block: 72px; border-top: 1px solid var(--line) }
 .ft-link::after { content: "→"; transition: transform .2s ease }
 .ft-link:hover::after { transform: translateX(4px) }
 .ft-link:focus-visible { outline: 2px solid var(--inv); outline-offset: 3px }
+.ft-txt .ft-price { margin: -4px 0 0; font-size: 13px; opacity: .6 }
+.ft-txt .ft-price .tbd { color: inherit; border-color: currentColor }
 .ft-ph { display: grid; place-items: end start; padding: 24px; background: var(--block); color: var(--muted); font-size: 13px; line-height: 1.45 }
 .ft-ph span { max-width: 340px }
 .ft.js .ft-txt > *, .ft.js .ft-ph { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease }
@@ -799,10 +801,11 @@ body.ux .ux-note { display: block }
           <h2 id="h-ft">Для пригод не потрібен досвід.</h2>
           <p>Вперше подорожуєте на кемпері? З додатковим пакетом First Trip ми допоможемо вам підготуватися до подорожі, звикнути до кемпера та спланувати перші дні вашої пригоди.</p>
           <button type="button" class="ft-link" data-ft aria-haspopup="dialog">Дізнатися більше про First Trip</button>
+          <p class="ft-price">€99 за всю подорож, додається при бронюванні <span class="tbd">уточнити</span></p>
         </div>
         <div class="ft-ph" role="img" aria-label="Місце для фото"><span>Фото: пара в кабіні кемпера на початку подорожі, спокійний ранок, дорога попереду. Або предметна композиція: ключі, карта маршруту, смартфон з путівником</span></div>
       </div>
-      <aside class="ux-note"><b>UX · First Trip</b>Окремий промоблок за ТЗ Юлії від 06.12. Стоїть після кемперів і перед NOVARO READY: людина вже обрала машину й саме тут починає сумніватися, чи впорається. Завдання блоку не продати пакет, а зняти страх першої поїздки, тому в ньому немає ні ціни, ні складу, лише одна думка і посилання на вікно з подробицями. Текст прямо каже, що пакет додатковий, щоб не здавалося, що все це вже в ціні оренди. Без анімації, закріплення й карток: це пауза між двома інтерактивними секціями. Склад пакета і ціна €99 за поїздку поки гіпотеза Юлії, позначені «уточнити». Плашку First Trip з блоку «Як це працює» прибрано.</aside>
+      <aside class="ux-note"><b>UX · First Trip</b>Окремий промоблок за ТЗ Юлії від 06.12. Стоїть після кемперів і перед NOVARO READY: людина вже обрала машину й саме тут починає сумніватися, чи впорається. Завдання блоку не продати пакет, а зняти страх першої поїздки, тому в ньому немає складу, лише одна думка, посилання на вікно з подробицями і тихий рядок з ціною під ним (рішення Юлії 06.12, щоб ціна не була несподіванкою у вікні). Текст прямо каже, що пакет додатковий, щоб не здавалося, що все це вже в ціні оренди. Без анімації, закріплення й карток: це пауза між двома інтерактивними секціями. Склад пакета і ціна €99 за поїздку поки гіпотеза Юлії, позначені «уточнити». Плашку First Trip з блоку «Як це працює» прибрано.</aside>
     </div>
   </section>
 
