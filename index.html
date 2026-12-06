@@ -288,7 +288,15 @@ body.modal-open { overflow: hidden }
 /* ---------- Маршрути ---------- */
 .rt-lead { margin: 0; max-width: 640px; font-size: 19px; line-height: 1.5; color: var(--muted) }
 #routes .sec-head h2 { font-size: clamp(36px, 3.6vw, 52px); letter-spacing: -.01em }
-.rts { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 20px; margin-top: 40px }
+.rts { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 16px; margin-top: 40px }
+.rt-route { position: absolute; left: 0; pointer-events: none; overflow: visible; z-index: 2 }
+.rt-route path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-dasharray: 5 6; opacity: .95 }
+.rt-route circle { fill: #fff }
+.rt-route .rt-van2 rect, .rt-route .rt-van2 circle { fill: #fff } .rt-route .rt-van2 path { fill: #8e8e8e; stroke: none; stroke-dasharray: none }
+@media (min-width: 861px) { .rts .rt-line, .rts .rt-vanw { display: none } }
+@media (max-width: 860px) { .rt-route { display: none } }
+#routes.js .rt-route { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s cubic-bezier(.4,0,.2,1) }
+#routes.js.rt-go .rt-route { clip-path: inset(0 -20px 0 -20px) }
 .rt { display: grid; grid-row: span 5; grid-template-rows: subgrid; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; min-height: 640px }
 .rt > h3, .rt > p { padding: 0 28px; margin: 0 }
 .rt > h3 { padding-top: 30px; font-size: 32px; font-weight: 500; line-height: 1.12; letter-spacing: -.01em; color: var(--strong); align-self: start }
@@ -304,11 +312,11 @@ body.modal-open { overflow: hidden }
 .rt-van { fill: #fff; stroke: none }
 .rt-vanw { position: absolute; width: 34px; height: 22px; pointer-events: none; transform: translate(-50%, -70%) }
 .rt-vanw svg { width: 100%; height: 100%; overflow: visible }
-.rt-note { position: absolute; top: -26px; left: 28px; width: 58%; min-width: 170px; max-width: 230px; padding: 18px 20px 16px; background: #fbfaf7; color: #111; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 18px -10px rgba(0,0,0,.35); transform: rotate(-3.5deg); transform-origin: 30% 0 }
+.rt-note { position: absolute; top: -30px; left: 20px; width: 62%; min-width: 180px; max-width: 250px; padding: 18px 20px 16px 36px; background: #fbfaf7; color: #111; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 18px -10px rgba(0,0,0,.35); transform: rotate(-3.5deg); transform-origin: 30% 0 }
 .rt:nth-child(2) .rt-note { transform: rotate(3deg) }
 .rt-note b { display: block; font-size: 23px; font-weight: 500; line-height: 1.15; letter-spacing: -.01em }
 .rt-note span { display: block; margin-top: 4px; font-size: 15px; color: #555 }
-.rt-clip { position: absolute; top: -18px; right: 22px; width: 14px; height: 34px; fill: none; stroke: #8a8a8a; stroke-width: 1.8; stroke-linecap: round }
+.rt-clip { position: absolute; top: -16px; left: 14px; width: 14px; height: 34px; fill: none; stroke: #8a8a8a; stroke-width: 1.8; stroke-linecap: round }
 .rt-cta { position: absolute; left: 28px; bottom: 24px; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer }
 .rt-cta::after { content: "→"; transition: transform .2s ease }
 .rt-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
@@ -328,7 +336,7 @@ body.modal-open { overflow: hidden }
   .rt-lead { font-size: 17px }
 }
 @media (max-width: 420px) { .rt > h3, .rt > p { padding-left: 20px; padding-right: 20px } .rt-note, .rt-cta { left: 20px } }
-@media (prefers-reduced-motion: reduce) { #routes.js .rt-line { clip-path: none; transition: none } #routes.js .rt-vanw { opacity: 1; transition: none } .rt-ph { transition: none } .rt:hover .rt-ph { transform: none } }
+@media (prefers-reduced-motion: reduce) { #routes.js .rt-line, #routes.js .rt-route { clip-path: none; transition: none } #routes.js .rt-vanw { opacity: 1; transition: none } .rt-ph { transition: none } .rt:hover .rt-ph { transform: none } }
 .rt-sheet .rt-ph2 { aspect-ratio: 16 / 5; display: flex; align-items: flex-end; padding: 14px; border-radius: 10px; background: linear-gradient(180deg, #a9a9a9, #6f6f6f); color: rgba(255,255,255,.85); font-size: 13px; margin-bottom: 16px }
 .rt-sheet .rt-facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 6px }
 .rt-sheet .rt-facts div { display: grid }
@@ -1133,7 +1141,7 @@ body.ux .ux-note { display: block }
         </article>
         </div>
       <p class="small muted rt-fine">Тривалість і кілометраж орієнтовні, з поверненням на базу в Лісабоні. <span class="tbd">перевірити маршрути</span></p>
-      <aside class="ux-note"><b>UX · маршрути</b>Переробка за ТЗ Юлії від 06.12: три вертикальні картки як сторінки дорожнього щоденника. Зверху назва, настрій, опис і зупинки; рядки всіх трьох карток вирівняні. На стику з фото — паперова нотатка на скріпці з тривалістю й кілометражем, щоб маршрути можна було порівняти одним поглядом. По фото йде пунктирна лінія з силуетом кемпера: при появі секції вона прорисовується зліва направо через усі три картки, але це образ подорожі, а не карта. На наведення фото ледь збільшується і зсувається стрілка, нотатка не рухається, бо вона не кнопка. «Переглянути маршрут» відкриває вікно з картою, зупинками, темпом і кнопкою «Перевірити наявність кемперів». Маршрути тепер для всіх, а не лише для новачків. Стандартна оренда дає ці маршрути й путівник після бронювання; First Trip — маршрут і місця для ночівлі під ваші інтереси. Повернення на базі партнера в Порту прибрано, бо не погоджене. Дні й кілометри орієнтовні, треба перевірити.</aside>
+      <aside class="ux-note"><b>UX · маршрути</b>Переробка за ТЗ Юлії від 06.12: три вертикальні картки як сторінки дорожнього щоденника. Зверху назва, настрій, опис і зупинки; рядки всіх трьох карток вирівняні. На стику з фото — паперова нотатка на скріпці з тривалістю й кілометражем, щоб маршрути можна було порівняти одним поглядом. По фото йде одна спільна пунктирна лінія з точкою старту й силуетом кемпера в першій картці (як у референсі): при появі секції вона прорисовується зліва направо через усі три фото, але це образ подорожі, а не карта. На телефоні у кожної картки своя лінія. На наведення фото ледь збільшується і зсувається стрілка, нотатка не рухається, бо вона не кнопка. «Переглянути маршрут» відкриває вікно з картою, зупинками, темпом і кнопкою «Перевірити наявність кемперів». Маршрути тепер для всіх, а не лише для новачків. Стандартна оренда дає ці маршрути й путівник після бронювання; First Trip — маршрут і місця для ночівлі під ваші інтереси. Повернення на базі партнера в Порту прибрано, бо не погоджене. Дні й кілометри орієнтовні, треба перевірити.</aside>
     </div>
   </section>
 
@@ -1665,6 +1673,29 @@ body.ux .ux-note { display: block }
       function place() { var L = path.getTotalLength(), pt = path.getPointAtLength(L * CX[k]); w.style.left = (pt.x / 400 * 100) + '%'; w.style.top = (pt.y / 260 * 100) + '%'; }
       place();
     });
+    // одна спільна лінія через усі фото (десктоп), як у референсі
+    var rts = sec.querySelector('.rts'), NS = 'http://www.w3.org/2000/svg';
+    var route = document.createElementNS(NS, 'svg'); route.setAttribute('class', 'rt-route'); route.setAttribute('aria-hidden', 'true'); rts.appendChild(route);
+    function drawRoute() {
+      var pics = [].map.call(sec.querySelectorAll('.rt-pic'), function (p) { return p.getBoundingClientRect(); }), R0 = rts.getBoundingClientRect();
+      if (!pics.length || pics[0].width === 0) return;
+      var top = pics[0].top - R0.top, H = pics[0].height, W = R0.width;
+      route.style.top = top + 'px'; route.setAttribute('width', W); route.setAttribute('height', H); route.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var y = function (f) { return (H * f).toFixed(1); }, x = function (f) { return (W * f).toFixed(1); };
+      var d = 'M ' + x(0) + ' ' + y(.72) +
+        ' C ' + x(.08) + ' ' + y(.62) + ', ' + x(.16) + ' ' + y(.52) + ', ' + x(.26) + ' ' + y(.5) +
+        ' S ' + x(.40) + ' ' + y(.72) + ', ' + x(.47) + ' ' + y(.6) +
+        ' S ' + x(.56) + ' ' + y(.36) + ', ' + x(.66) + ' ' + y(.46) +
+        ' S ' + x(.80) + ' ' + y(.66) + ', ' + x(.88) + ' ' + y(.52) +
+        ' S ' + x(.96) + ' ' + y(.38) + ', ' + x(1) + ' ' + y(.42);
+      route.innerHTML = '<circle cx="0" cy="' + y(.72) + '" r="4"/><path d="' + d + '"/><g class="rt-van2"></g>';
+      var path = route.querySelector('path'), L = path.getTotalLength(), pt = path.getPointAtLength(L * .12), pt2 = path.getPointAtLength(L * .125);
+      var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+      route.querySelector('.rt-van2').setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + (pt.y - 7).toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+      route.querySelector('.rt-van2').innerHTML = '<rect x="-15" y="-10" width="30" height="13" rx="3"/><path d="M7 -7h4l3 4v2H7z"/><circle cx="-8" cy="4" r="3"/><circle cx="8" cy="4" r="3"/>';
+    }
+    drawRoute(); addEventListener('resize', drawRoute); addEventListener('load', drawRoute);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawRoute);
     if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     sec.classList.add('js');
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sec.classList.add('rt-go'); io.disconnect(); } }, { threshold: .25 });
