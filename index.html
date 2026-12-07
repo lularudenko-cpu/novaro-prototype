@@ -1755,7 +1755,7 @@ body.ux .ux-note { display: block }
 </footer>
 
 <div class="mbar" id="mbar">
-  <span class="txt" id="mbarTxt">від <b>€120</b> за день</span>
+  <span class="txt" id="mbarTxt">від <b>€120</b> за добу</span>
   <a class="btn" href="#search" id="mbarBtn" data-cta>Перевірити наявність</a>
 </div>
 
@@ -2419,7 +2419,7 @@ body.ux .ux-note { display: block }
     ['home','book','thanks'].forEach(function (v) { $('view-' + v).hidden = v !== view; });
     var bar = $('mbarBtn');
     if (view === 'book') { renderBook(); bar.textContent = 'Оплатити'; bar.setAttribute('href', '#f-name'); bar.onclick = function (e) { e.preventDefault(); $('coForm').requestSubmit(); }; }
-    else { bar.onclick = null; bar.setAttribute('href', '#search'); bar.textContent = 'Перевірити наявність'; $('mbarTxt').innerHTML = 'від <b>€120</b> за день'; }
+    else { bar.onclick = null; bar.setAttribute('href', '#search'); bar.textContent = 'Перевірити наявність'; $('mbarTxt').innerHTML = 'від <b>€120</b> за добу'; }
     $('mbar').hidden = view === 'thanks';
     if (window.__hdrSolid) { window.__hdrSolid(); window.__hdrApply(); }
   }
