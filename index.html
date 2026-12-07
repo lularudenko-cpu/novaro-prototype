@@ -308,9 +308,9 @@ body.modal-open { overflow: hidden }
 @media (max-width: 1100px) and (min-width: 861px) { .ab-grid { grid-template-columns: 1fr 1fr; gap: 40px } }
 @media (max-width: 860px) { .ab-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 28px } .ab h2 { font-size: 38px } .ab-lead { font-size: 17px } .ab-wa { width: 100%; justify-content: center } }
 /* ---------- Наша база ---------- */
-.bs-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px; align-items: last baseline }
-.bs h2 { margin: 14px 0 0; font-size: clamp(36px, 3.7vw, 54px); font-weight: 600; line-height: 1.08; letter-spacing: -.015em; color: var(--strong); max-width: 16ch }
-.bs-lead { margin: 0; justify-self: end; text-align: right; max-width: 46ch; font-size: 19px; line-height: 1.5; color: var(--fg) }
+.bs-head { display: grid; grid-template-columns: 3fr 2fr; gap: 24px 60px; align-items: last baseline }
+.bs h2 { margin: 14px 0 0; font-size: clamp(36px, 3.7vw, 54px); font-weight: 600; line-height: 1.08; letter-spacing: -.015em; color: var(--strong) }
+.bs-lead { margin: 0; justify-self: end; text-align: right; text-wrap: balance; max-width: 46ch; font-size: 19px; line-height: 1.5; color: var(--fg) }
 .bs-grid { display: grid; grid-template-columns: 38fr 62fr; grid-template-areas: "info map"; gap: 0 60px; margin-top: 44px; align-items: start }
 .bs-canvas { position: relative }
 .bs-time { position: absolute; left: 16px; top: 16px; margin: 0; display: flex; align-items: baseline; gap: 8px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.06) }
@@ -318,8 +318,8 @@ body.modal-open { overflow: hidden }
 .bs-time span { font-size: 14.5px; color: var(--muted); white-space: nowrap }
 .bs-info { grid-area: info }
 .bs-addr { padding-bottom: 22px }
-.bs-k { display: block; font-size: 12.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
-.bs-addr-t { margin: 8px 0 0; font-size: 19px; font-weight: 500; line-height: 1.4; color: var(--strong) }
+.bs-k { display: block; font-size: 14px; font-weight: 500; color: var(--muted) }
+.bs-addr-t { margin: 6px 0 0; font-size: 20px; font-weight: 500; line-height: 1.4; color: var(--strong) }
 .bs-copy { display: inline-grid; place-items: center; vertical-align: -6px; width: 32px; height: 32px; margin-left: 8px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; position: relative }
 .bs-copy::before { content: ""; position: absolute; inset: -6px }
 .bs-copy svg { grid-area: 1 / 1 }
@@ -330,10 +330,12 @@ body.modal-open { overflow: hidden }
 .bs-copy.ok svg:first-child { opacity: 0 }
 .bs-copy.ok .bs-ok { opacity: 1 }
 .bs-addr .tbd { display: inline-block; margin-top: 6px }
+.bs-nw { white-space: nowrap }
 .bs-list { margin: 0; border-top: 1px solid var(--line) }
 .bs-list > div { padding: 18px 0; border-bottom: 1px solid var(--line) }
-.bs-list dt { font-size: 19px; font-weight: 500; color: var(--strong) }
-.bs-list dd { margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: var(--muted) }
+.bs-list dt { font-size: 14px; font-weight: 500; color: var(--muted) }
+.bs-list dd { margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: var(--fg) }
+.bs-info .tbd { font-size: 12px }
 .bs-gmap { gap: 8px; margin-top: 28px; font-weight: 500 }
 .bs-gmap:hover { background: var(--strong); color: var(--inv) }
 .bs-gmap:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px }
@@ -1359,8 +1361,8 @@ body.ux .ux-note { display: block }
         </figure>
         <div class="bs-info">
           <div class="bs-addr">
-            <span class="bs-k">Адреса бази</span>
-            <p class="bs-addr-t"><span id="bsAddr">Rua das Viagens 18, 2685-332 Prior Velho</span><button type="button" class="bs-copy" id="bsCopy" aria-label="Скопіювати адресу" title="Скопіювати адресу"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="bs-ok" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></p>
+            <span class="bs-k">Адреса</span>
+            <p class="bs-addr-t"><span id="bsAddr" data-copy="Rua das Viagens 18, 2685-332 Prior Velho">Rua das Viagens 18, <span class="bs-nw">2685-332 Prior Velho<button type="button" class="bs-copy" id="bsCopy" aria-label="Скопіювати адресу" title="Скопіювати адресу"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="bs-ok" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></span></span></p>
             <span class="tbd">приклад, адресу уточнити</span>
             <span class="sr" id="bsCopyMsg" aria-live="polite"></span>
           </div>
@@ -1372,7 +1374,7 @@ body.ux .ux-note { display: block }
           <a class="btn ghost bs-gmap" href="https://www.google.com/maps/dir/?api=1&amp;destination=Aeroporto+de+Lisboa" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Прокласти маршрут у Google Maps <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <aside class="ux-note"><b>UX · наша база</b>Переробка за ТЗ Юлії від 06.12: секцію розділено на «Нашу базу» і окремий фінальний блок. Тут відповідаємо на практичні запитання перед бронюванням: де база, як далеко від аеропорту, як доїхати, коли видача, де лишити машину. «≈ 10 хвилин» винесено окремим великим акцентом, бо це головна логістична перевага. Карта своя, чорно-біла, без зайвих назв, щоб урізноманітнити сторінку після багатьох фото. Поки адреси немає, карта умовна і так підписана. Лінія маршруту прорисовується один раз при появі, з prefers-reduced-motion одразу готова. Посилання Google Maps веде на побудову маршруту і на телефоні відкриває застосунок карт; зараз пункт призначення тимчасово аеропорт, адресу <span class="tbd">уточнити</span>. Трансфер і безкоштовне паркування були в прототипі з 26.11 як приклади, умови <span class="tbd">уточнити</span>. Для реальної карти потрібне джерело даних з дозволом (напр. OpenStreetMap з атрибуцією). 07.12 (рішення Юлії): вступ праворуч від заголовка, вирівняний по нижньому рядку; «≈ 10 хв» став невеликою плашкою на карті (на телефоні в нижньому куті, щоб не закривати маршрут); 07.12 плашку зменшено, щоб не сперечалась із заголовком, вступ вирівняно по правому краю, окремий підпис часу на лінії прибрано, щоб не дублювати; ліва колонка — чотири групи; Google Maps — вторинна кнопка з контуром, бо основна дія нижче, у фінальній формі. 07.12 (рішення Юлії): адреса окремим рядком над пунктами з маленькою іконкою копіювання поруч (щоб вставити в Uber або показати таксисту; після натискання — галочка на 2 с). Адреса Rua das Viagens 18, Prior Velho — вигаданий приклад біля аеропорту; пункти в порядку подорожі: як дістатися → видача та повернення → паркування.</aside>
+      <aside class="ux-note"><b>UX · наша база</b>Переробка за ТЗ Юлії від 06.12: секцію розділено на «Нашу базу» і окремий фінальний блок. Тут відповідаємо на практичні запитання перед бронюванням: де база, як далеко від аеропорту, як доїхати, коли видача, де лишити машину. «≈ 10 хвилин» винесено окремим великим акцентом, бо це головна логістична перевага. Карта своя, чорно-біла, без зайвих назв, щоб урізноманітнити сторінку після багатьох фото. Поки адреси немає, карта умовна і так підписана. Лінія маршруту прорисовується один раз при появі, з prefers-reduced-motion одразу готова. Посилання Google Maps веде на побудову маршруту і на телефоні відкриває застосунок карт; зараз пункт призначення тимчасово аеропорт, адресу <span class="tbd">уточнити</span>. Трансфер і безкоштовне паркування були в прототипі з 26.11 як приклади, умови <span class="tbd">уточнити</span>. Для реальної карти потрібне джерело даних з дозволом (напр. OpenStreetMap з атрибуцією). 07.12 (рішення Юлії): вступ праворуч від заголовка, вирівняний по нижньому рядку; «≈ 10 хв» став невеликою плашкою на карті (на телефоні в нижньому куті, щоб не закривати маршрут); 07.12 плашку зменшено, щоб не сперечалась із заголовком, вступ вирівняно по правому краю, окремий підпис часу на лінії прибрано, щоб не дублювати; ліва колонка — чотири групи; Google Maps — вторинна кнопка з контуром, бо основна дія нижче, у фінальній формі. 07.12 (рішення Юлії): адреса окремим рядком над пунктами з маленькою іконкою копіювання поруч (щоб вставити в Uber або показати таксисту; після натискання — галочка на 2 с). Адреса Rua das Viagens 18, Prior Velho — вигаданий приклад біля аеропорту; пункти в порядку подорожі: як дістатися → видача та повернення → паркування. 07.12: заголовок у 2 рядки за рахунок ширшої колонки (3:2), без зменшення шрифту; ієрархія лівої колонки: підписи пунктів дрібні й приглушені (14 px), значення основним текстом (17 px), адреса найпомітніша (20 px), позначки «уточнити» дрібніші (12 px).</aside>
     </div>
   </section>
 
@@ -2237,7 +2239,7 @@ body.ux .ux-note { display: block }
   renderCounters(); setDemoLinks(); renderCards(); window.finSync();
   (function () { var b = $('bsCopy'); if (!b) return; var t;
     b.addEventListener('click', function () {
-      var txt = $('bsAddr').textContent.trim(), done = function () { b.classList.add('ok'); b.title = 'Скопійовано'; $('bsCopyMsg').textContent = 'Адресу скопійовано'; clearTimeout(t); t = setTimeout(function () { b.classList.remove('ok'); b.title = 'Скопіювати адресу'; $('bsCopyMsg').textContent = ''; }, 2000); };
+      var txt = $('bsAddr').dataset.copy, done = function () { b.classList.add('ok'); b.title = 'Скопійовано'; $('bsCopyMsg').textContent = 'Адресу скопійовано'; clearTimeout(t); t = setTimeout(function () { b.classList.remove('ok'); b.title = 'Скопіювати адресу'; $('bsCopyMsg').textContent = ''; }, 2000); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
       function fallback() { var a = document.createElement('textarea'); a.value = txt; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); done(); }
     }); })();
