@@ -310,13 +310,12 @@ body.modal-open { overflow: hidden }
 /* ---------- Наша база ---------- */
 .bs-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px; align-items: last baseline }
 .bs h2 { margin: 14px 0 0; font-size: clamp(36px, 3.7vw, 54px); font-weight: 600; line-height: 1.08; letter-spacing: -.015em; color: var(--strong); max-width: 16ch }
-.bs-lead { margin: 0; max-width: 46ch; font-size: 19px; line-height: 1.5; color: var(--fg) }
+.bs-lead { margin: 0; justify-self: end; text-align: right; max-width: 46ch; font-size: 19px; line-height: 1.5; color: var(--fg) }
 .bs-grid { display: grid; grid-template-columns: 38fr 62fr; grid-template-areas: "info map"; gap: 0 60px; margin-top: 44px; align-items: start }
 .bs-canvas { position: relative }
-.bs-time { position: absolute; left: 20px; top: 20px; margin: 0; display: grid; gap: 4px; justify-items: start; max-width: 290px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.08) }
-.bs-time b { white-space: nowrap; font-size: clamp(30px, 2.6vw, 40px); font-weight: 500; line-height: 1; letter-spacing: -.02em; color: var(--strong) }
-.bs-time > span:not(.tbd) { font-size: 15px; line-height: 1.35; color: var(--muted) }
-.bs-time .tbd { margin-top: 4px }
+.bs-time { position: absolute; left: 16px; top: 16px; margin: 0; display: flex; align-items: baseline; gap: 8px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.06) }
+.bs-time b { white-space: nowrap; font-size: 17px; font-weight: 600; color: var(--strong) }
+.bs-time span { font-size: 14.5px; color: var(--muted); white-space: nowrap }
 .bs-info { grid-area: info }
 .bs-list { margin: 0; border-top: 1px solid var(--line) }
 .bs-list > div { padding: 18px 0; border-bottom: 1px solid var(--line) }
@@ -355,7 +354,7 @@ body.modal-open { overflow: hidden }
 }
 @media (max-width: 1100px) and (min-width: 861px) { .bs-grid { grid-template-columns: 1fr 1fr; gap: 0 36px } }
 @media (max-width: 860px) {
-  .bs-head { grid-template-columns: 1fr; gap: 18px }
+  .bs-head { grid-template-columns: 1fr; gap: 18px } .bs-lead { justify-self: start; text-align: left }
   .bs-grid { grid-template-columns: 1fr; grid-template-areas: "map" "info"; margin-top: 28px }
   .bs h2 { font-size: 36px } .bs-lead { font-size: 17px }
   .bs-map { margin-bottom: 24px }
@@ -363,7 +362,7 @@ body.modal-open { overflow: hidden }
 }
 @media (max-width: 420px) { .bs-gmap { padding: 0 14px; font-size: 15px; gap: 6px }
 }
-@media (max-width: 600px) { .bs-time { left: auto; top: auto; right: 10px; bottom: 10px; padding: 10px 12px; max-width: 170px } .bs-time b { font-size: 24px } .bs-time > span:not(.tbd) { font-size: 12.5px } .bs-time .tbd { display: none } }
+@media (max-width: 600px) { .bs-time { left: auto; top: auto; right: 10px; bottom: 10px; padding: 6px 12px; gap: 6px } .bs-time b { font-size: 15px } .bs-time span { font-size: 12.5px } }
 @media (max-width: 600px) { .bs-park { display: none } }
 /* ---------- Фінальний блок ---------- */
 section.fin { background: var(--block); padding-block: clamp(64px, 8vw, 112px); text-align: center }
@@ -1315,7 +1314,7 @@ body.ux .ux-note { display: block }
       <div class="bs-grid">
         <figure class="bs-map">
           <div class="bs-canvas">
-          <p class="bs-time"><b>≈ 10 хвилин</b><span>від аеропорту Лісабона на автомобілі</span><span class="tbd">уточнити після адреси</span></p>
+          <p class="bs-time"><b>≈ 10 хв</b><span>від аеропорту на автомобілі</span></p>
           <svg class="bs-svg" viewBox="0 0 800 600" role="img" aria-labelledby="bsMapT bsMapD">
             <title id="bsMapT">Умовна схема: аеропорт Лісабона і база NOVARO</title>
             <desc id="bsMapD">Від аеропорту до бази близько 10 хвилин автомобілем. Схема умовна, до підтвердження адреси бази.</desc>
@@ -1343,7 +1342,7 @@ body.ux .ux-note { display: block }
             <text class="bs-l3" x="40" y="362">Друга Кольцева</text>
           </svg>
           </div>
-          <figcaption>Умовна схема для демонстрації композиції. Реальний маршрут намалюємо після підтвердження адреси бази.</figcaption>
+          <figcaption>Умовна схема для демонстрації композиції. Реальний маршрут і час у дорозі <span class="tbd">уточнити після адреси</span></figcaption>
         </figure>
         <div class="bs-info">
           <dl class="bs-list">
@@ -1355,7 +1354,7 @@ body.ux .ux-note { display: block }
           <a class="btn ghost bs-gmap" href="https://www.google.com/maps/dir/?api=1&amp;destination=Aeroporto+de+Lisboa" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Прокласти маршрут у Google Maps <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <aside class="ux-note"><b>UX · наша база</b>Переробка за ТЗ Юлії від 06.12: секцію розділено на «Нашу базу» і окремий фінальний блок. Тут відповідаємо на практичні запитання перед бронюванням: де база, як далеко від аеропорту, як доїхати, коли видача, де лишити машину. «≈ 10 хвилин» винесено окремим великим акцентом, бо це головна логістична перевага. Карта своя, чорно-біла, без зайвих назв, щоб урізноманітнити сторінку після багатьох фото. Поки адреси немає, карта умовна і так підписана. Лінія маршруту прорисовується один раз при появі, з prefers-reduced-motion одразу готова. Посилання Google Maps веде на побудову маршруту і на телефоні відкриває застосунок карт; зараз пункт призначення тимчасово аеропорт, адресу <span class="tbd">уточнити</span>. Трансфер і безкоштовне паркування були в прототипі з 26.11 як приклади, умови <span class="tbd">уточнити</span>. Для реальної карти потрібне джерело даних з дозволом (напр. OpenStreetMap з атрибуцією). 07.12 (рішення Юлії): вступ праворуч від заголовка, вирівняний по нижньому рядку; «≈ 10 хвилин» став плашкою на карті (на телефоні в нижньому куті, щоб не закривати маршрут), окремий підпис часу на лінії прибрано, щоб не дублювати; ліва колонка — чотири групи; Google Maps — вторинна кнопка з контуром, бо основна дія нижче, у фінальній формі.</aside>
+      <aside class="ux-note"><b>UX · наша база</b>Переробка за ТЗ Юлії від 06.12: секцію розділено на «Нашу базу» і окремий фінальний блок. Тут відповідаємо на практичні запитання перед бронюванням: де база, як далеко від аеропорту, як доїхати, коли видача, де лишити машину. «≈ 10 хвилин» винесено окремим великим акцентом, бо це головна логістична перевага. Карта своя, чорно-біла, без зайвих назв, щоб урізноманітнити сторінку після багатьох фото. Поки адреси немає, карта умовна і так підписана. Лінія маршруту прорисовується один раз при появі, з prefers-reduced-motion одразу готова. Посилання Google Maps веде на побудову маршруту і на телефоні відкриває застосунок карт; зараз пункт призначення тимчасово аеропорт, адресу <span class="tbd">уточнити</span>. Трансфер і безкоштовне паркування були в прототипі з 26.11 як приклади, умови <span class="tbd">уточнити</span>. Для реальної карти потрібне джерело даних з дозволом (напр. OpenStreetMap з атрибуцією). 07.12 (рішення Юлії): вступ праворуч від заголовка, вирівняний по нижньому рядку; «≈ 10 хв» став невеликою плашкою на карті (на телефоні в нижньому куті, щоб не закривати маршрут); 07.12 плашку зменшено, щоб не сперечалась із заголовком, вступ вирівняно по правому краю, окремий підпис часу на лінії прибрано, щоб не дублювати; ліва колонка — чотири групи; Google Maps — вторинна кнопка з контуром, бо основна дія нижче, у фінальній формі.</aside>
     </div>
   </section>
 
