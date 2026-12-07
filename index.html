@@ -65,72 +65,194 @@ section.blk { padding-block: 72px; border-top: 1px solid var(--line) }
 .proto a, .proto button { color: var(--inv); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; font-size: 14px }
 .proto a.on { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--inv) }
 
-/* шапка */
-header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line) }
-header.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px }
-.logo { font-weight: 700; letter-spacing: .14em; font-size: 18px; text-decoration: none; color: var(--strong) }
-header nav { display: flex; gap: 24px; font-size: 15px }
-header nav a { text-decoration: none }
-header nav a:hover { text-decoration: underline }
-.contact { margin-left: auto; display: grid; line-height: 1.25; font-size: 14px; text-align: right }
-.contact a { font-weight: 600; text-decoration: none }
-@media (max-width: 960px) { header nav { display: none } }
-@media (max-width: 600px) { .contact .hours { display: none } header .btn { display: none } header.top .wrap { min-height: 56px } }
+/* top bar + шапка: прозора над фото, суцільна після першого екрана */
+:root { --tbh: 32px; --hdh: 64px }
+.tb { position: relative; z-index: 21; height: var(--tbh); color: #fff; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.18) }
+.tb .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px }
+.tb a { color: inherit; text-decoration: none }
+.tb a:hover { text-decoration: underline }
+.tb-r { display: flex; gap: 10px; align-items: center }
+.tb-r .dot { opacity: .5 }
+.tb-r .h { opacity: .8 }
+#view-home[hidden] ~ * .tb, body.no-hero .tb { display: none }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; height: var(--hdh); background: transparent; color: #fff; border-bottom: 1px solid transparent; transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease }
+header.top::before { content: ""; position: absolute; inset: 0 0 -40px; background: linear-gradient(rgba(0,0,0,.28), transparent); pointer-events: none; transition: opacity .3s ease; z-index: -1 }
+header.top.solid { background: var(--surface); color: var(--fg); border-bottom-color: var(--line); box-shadow: 0 1px 12px rgba(0,0,0,.05) }
+header.top.solid::before { opacity: 0 }
+header.top .wrap { display: flex; align-items: center; gap: 32px; height: 100% }
+.logo { font-weight: 700; letter-spacing: .14em; font-size: 18px; text-decoration: none; color: inherit }
+header nav { display: flex; gap: 26px; font-size: 15px }
+header nav a { text-decoration: none; color: inherit; padding: 6px 0; border-bottom: 1px solid transparent }
+header nav a:hover { border-bottom-color: currentColor }
+.hd-r { margin-left: auto; display: flex; align-items: center; gap: 8px; position: relative }
+.hd-ic { width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; transition: opacity .2s ease, visibility .2s }
+.hd-ic svg { width: 20px; height: 20px }
+.hd-ic:hover { background: rgba(127,127,127,.15) }
+header.top[data-mode=contact] .hd-ic.ctc { visibility: hidden; opacity: 0 }
+.hd-cta { display: grid; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #fff; background: #fff; color: #111; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; align-items: center; text-decoration: none; transition: background-color .3s ease, color .3s ease, border-color .3s ease }
+header.top.solid .hd-cta { background: var(--strong); color: var(--inv); border-color: var(--strong) }
+.hd-cta:hover { filter: brightness(.92) }
+.hd-cta > span { grid-area: 1 / 1; text-align: center; transition: opacity .25s ease, transform .25s ease; white-space: nowrap }
+header.top[data-mode=contact] .hd-cta .b, header.top[data-mode=book] .hd-cta .c { opacity: 0; transform: translateY(6px); pointer-events: none }
+.hd-cta [aria-hidden] { pointer-events: none }
+.hd-menu { display: none }
+.hd-panel { position: absolute; right: 0; top: calc(100% + 10px); width: 320px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.18); padding: 18px; display: grid; gap: 12px; z-index: 30 }
+.hd-panel[hidden] { display: none }
+.hd-panel h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600 }
+.hd-panel .row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--strong); font-weight: 600 }
+.hd-panel .row:hover { background: var(--bg) }
+.hd-panel .row small { display: block; font-weight: 400; color: var(--muted); font-size: 13px }
+.hd-panel .row svg { width: 20px; height: 20px; flex: none }
+.hd-panel p { font-size: 13px; color: var(--muted) }
+.mnav { position: fixed; inset: var(--hdh) 0 0; background: var(--surface); color: var(--fg); z-index: 19; padding: 16px 24px 32px; display: grid; align-content: start; gap: 4px; overflow: auto }
+.mnav[hidden] { display: none }
+.mnav a { text-decoration: none; font-size: 22px; font-weight: 600; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--strong) }
+.mnav .mc { margin-top: 20px; display: grid; gap: 6px; font-size: 15px }
+.mnav .mc a { font-size: 16px; border: 0; padding: 6px 0 }
+header.top a:focus-visible, header.top button:focus-visible, .tb a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+@media (max-width: 960px) { header nav { display: none } .hd-menu { display: grid } }
+@media (max-width: 600px) { :root { --tbh: 0px; --hdh: 56px } .tb { display: none } .hd-cta { display: none } header.top[data-mode] .hd-ic.ctc { visibility: visible; opacity: 1 } .hd-panel { position: fixed; left: 16px; right: 16px; top: calc(var(--hdh) + 8px); width: auto } }
 
-/* перший екран: фото на весь екран, текст по центру, букінг-бар у нижній третині */
-.hero { position: relative; min-height: max(640px, calc(100svh - 110px)); display: grid; grid-template-rows: 1fr auto; background: var(--block); padding-block: 56px 40px }
-.hero-photo { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 0 16px; color: var(--muted); font-size: 14px; pointer-events: none }
-.hero-photo span { border: 1px dashed var(--muted); border-radius: 4px; padding: 4px 8px; background: var(--bg) }
-.hero-copy { position: relative; align-self: center; text-align: center; display: grid; gap: 16px; justify-items: center; padding-bottom: 32px }
-.hero-copy h1 { font-size: clamp(34px, 5vw, 64px); max-width: 16ch }
-.hero-copy .sub { font-size: clamp(17px, 1.6vw, 20px); color: var(--fg); max-width: 54ch }
-.hero-bottom { position: relative; display: grid; gap: 14px }
-.bar { background: var(--surface); border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.12); display: grid; grid-template-columns: 2.2fr 1.3fr 1.3fr auto; align-items: stretch; padding: 8px }
-.seg { display: grid; gap: 2px; padding: 8px 18px; border-right: 1px solid var(--line); min-width: 0; align-content: center }
-.seg:last-of-type { border-right: 0 }
-.seg .lbl { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600 }
-.period { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px }
-.period .arrow { color: var(--muted) }
-.seg input[type=date], .seg select { border: 0; background: transparent; font-size: 16px; font-weight: 600; padding: 4px 0; min-width: 0; width: 100%; color: var(--strong) }
-.seg .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
-.field.err input { outline: 3px solid var(--strong); outline-offset: 2px; border-radius: 4px }
-.bar .btn { min-height: 60px; padding: 0 28px; border-radius: 10px; align-self: center }
+/* перший екран */
+.hero { position: relative; margin-top: calc(-1 * (var(--tbh) + var(--hdh))); padding-top: calc(var(--tbh) + var(--hdh)); min-height: max(680px, calc(100svh - 36px)); display: grid; grid-template-rows: 1fr auto; color: #fff; isolation: isolate; z-index: 2 }
+.hero-photo { position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 80% at 70% 30%, #8a8a8a 0%, #5a5a5a 45%, #2b2b2b 100%) }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%) }
+.hero-photo span { position: absolute; right: 24px; top: calc(var(--tbh) + var(--hdh) + 16px); z-index: 1; font-size: 13px; border: 1px dashed rgba(255,255,255,.6); border-radius: 4px; padding: 4px 8px; color: rgba(255,255,255,.85); max-width: 340px }
+.hero-copy { align-self: center; display: grid; justify-items: center; text-align: center; padding-block: 40px 32px }
+.hero-copy h1 { font-size: clamp(36px, 6.2vw, 96px); line-height: 1.02; letter-spacing: -.02em; font-weight: 600; color: #fff }
+.hero-copy h1 .l { display: block }
+.hero-copy .sub { margin-top: 28px; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.45; max-width: 600px; color: rgba(255,255,255,.92) }
+.hero.hero-b .hero-copy { justify-items: start; text-align: left }
+.hero > .wrap { width: 100% }
+.hero-bottom { display: grid; gap: 10px; padding-bottom: 32px }
+.hb-note { justify-self: end; font-size: 14px; color: rgba(255,255,255,.88) }
+.hb-note b { color: #fff }
+/* букінг-бар */
+.bar { background: var(--surface); color: var(--fg); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.22); display: grid; grid-template-columns: 1.7fr 1.15fr 1.15fr auto; align-items: stretch; min-height: 88px; padding: 8px }
+.seg { position: relative; min-width: 0; display: grid }
+.seg + .seg::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 1px; background: var(--line) }
+.seg-btn, .bar .pop > summary { all: unset; box-sizing: border-box; display: grid; align-content: center; gap: 4px; padding: 10px 22px; border-radius: 10px; cursor: pointer; min-width: 0; height: 100% }
+.seg-btn:hover, .bar .pop > summary:hover, .seg.open .seg-btn, .bar .pop[open] > summary { background: var(--bg) }
+.seg-btn:focus-visible, .bar .pop > summary:focus-visible { outline: 2px solid var(--strong); outline-offset: -2px }
+.bar .pop > summary::-webkit-details-marker { display: none }
+.seg .lbl { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600 }
+.seg .val { font-size: 17px; font-weight: 600; color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 8px }
+.seg .val.is-ph { color: var(--muted); font-weight: 500 }
+.seg .val .chev { margin-left: auto; color: var(--muted); font-weight: 400; transition: transform .2s ease; flex: none }
+.seg.open .chev, .pop[open] .chev { transform: rotate(180deg) }
+.seg.err .seg-btn { box-shadow: inset 0 0 0 2px var(--strong) }
+.seg .sr, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.bar > .btn { min-height: 64px; padding: 0 30px; border-radius: 12px; align-self: center; margin-left: 8px; font-size: 16px }
 .pop { position: relative }
+.bar .pop { height: 100% }
 .pop summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 16px; padding: 4px 0; color: var(--strong) }
 .pop summary::-webkit-details-marker { display: none }
-.pop summary::after { content: " ▾"; color: var(--muted) }
-.pop-body { position: absolute; z-index: 15; left: -18px; top: calc(100% + 14px); width: 300px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.15); padding: 16px; display: grid; gap: 12px }
-@media (min-width: 601px) { .pop-body { top: auto; bottom: calc(100% + 14px) } }
+.fin-pop summary::after { content: " ▾"; color: var(--muted) }
+.pop-body { position: absolute; z-index: 15; left: 0; bottom: calc(100% + 16px); width: 320px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.2); padding: 18px; display: grid; gap: 12px; color: var(--fg) }
+.fin .pop-body { bottom: auto; top: calc(100% + 14px) }
 .counter { display: flex; align-items: center; justify-content: space-between; gap: 10px }
 .counter .val { font-weight: 600; font-variant-numeric: tabular-nums }
 .counter .ctl { display: flex; gap: 6px }
-.counter button { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--strong); background: none; cursor: pointer; font-size: 18px; line-height: 1 }
+.counter button { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--strong); background: none; color: var(--strong); cursor: pointer; font-size: 18px; line-height: 1 }
 .counter button[disabled] { opacity: .3; cursor: default }
 .toggle { display: flex; gap: 10px; align-items: center; cursor: pointer; font-size: 15px }
 .toggle input { width: 20px; height: 20px }
 .done { justify-self: end }
-.bar-msg { background: var(--surface); border: 2px solid var(--strong); border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: 15px }
-.under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 15px; color: var(--strong) }
-.perks { display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 500 }
-.perks span::before { content: "✓ "; }
-.from b { font-size: 17px }
-.field .msg { display: none }
+/* календар діапазону */
+.cal { position: absolute; z-index: 16; left: 0; bottom: calc(100% + 16px); width: 640px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 14px 40px rgba(0,0,0,.2); padding: 20px 22px 16px }
+.cal[hidden], .lb-list[hidden] { display: none }
+.cal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px }
+.cal-nav { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--strong); cursor: pointer; font-size: 16px }
+.cal-nav:hover:not([disabled]) { border-color: var(--strong) }
+.cal-nav[disabled] { opacity: .3; cursor: default }
+.cal-months { display: grid; grid-template-columns: 1fr 1fr; gap: 28px }
+.cal-m h3 { font-size: 15px; font-weight: 600; text-align: center; margin: -36px 0 12px; height: 36px; line-height: 36px; text-transform: capitalize }
+.cal-g { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px }
+.cal-g .wd { font-size: 12px; color: var(--muted); text-align: center; padding-bottom: 6px }
+.cal-d { all: unset; box-sizing: border-box; height: 40px; display: grid; place-items: center; font-size: 15px; cursor: pointer; position: relative; font-variant-numeric: tabular-nums; color: var(--strong) }
+.cal-d > span { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 1 }
+.cal-d:hover:not([disabled]) > span { box-shadow: inset 0 0 0 1.5px var(--strong) }
+.cal-d:focus-visible > span { outline: 2px solid var(--strong); outline-offset: 1px }
+.cal-d[disabled] { color: var(--line); cursor: default; text-decoration: line-through; text-decoration-color: transparent }
+.cal-d.in { background: var(--block) }
+.cal-d.s, .cal-d.e { background: linear-gradient(90deg, transparent 50%, var(--block) 50%) }
+.cal-d.e { background: linear-gradient(90deg, var(--block) 50%, transparent 50%) }
+.cal-d.s.e, .cal-d.s.only { background: none }
+.cal-d.s > span, .cal-d.e > span { background: var(--strong); color: var(--inv) }
+.cal-d.today > span::after { content: ""; position: absolute; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: currentColor }
+.cal-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px }
+.cal-foot .cal-st { color: var(--muted); margin-right: auto }
+.cal-foot .cal-st b { color: var(--strong) }
+.cal-x { background: none; border: 0; color: var(--strong); text-decoration: underline; cursor: pointer; font: inherit }
+/* кастомний вибір кемпера */
+.lb-list { position: absolute; z-index: 16; left: 0; right: 0; min-width: 280px; bottom: calc(100% + 16px); margin: 0; padding: 6px; list-style: none; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.2) }
+.lb-list li { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 8px; cursor: pointer }
+.lb-list li b { font-weight: 600; color: var(--strong) }
+.lb-list li small { color: var(--muted); font-size: 13px; display: block }
+.lb-list li .ck { margin-left: auto; visibility: hidden }
+.lb-list li[aria-selected=true] .ck { visibility: visible }
+.lb-list li.act, .lb-list li:hover { background: var(--bg) }
+.bar-msg { background: var(--surface); color: var(--strong); border: 2px solid var(--strong); border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: 15px }
+.bar-msg button { font: inherit; text-decoration: underline; background: none; border: 0; cursor: pointer; color: inherit }
 .hint { font-size: 13px; color: var(--muted) }
-@media (max-width: 1000px) {
+/* trust bar */
+.tr { background: var(--surface); border-bottom: 1px solid var(--line) }
+.tr ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 1.1fr 1.3fr; min-height: 116px }
+.tr li { display: flex; gap: 14px; align-items: center; padding: 22px 24px; position: relative }
+.tr li:first-child { padding-left: 0 }
+.tr li + li::before { content: ""; position: absolute; left: 0; top: 30px; bottom: 30px; width: 1px; background: var(--line) }
+.tr svg { width: 28px; height: 28px; flex: none; color: var(--strong) }
+.tr b { display: block; font-size: 16px; font-weight: 600; color: var(--strong) }
+.tr span { font-size: 14px; color: var(--muted) }
+/* поява першого екрана: один раз, 1,1 с */
+@media (prefers-reduced-motion: no-preference) {
+  html.intro .hero-photo { animation: hIn .7s ease both }
+  html.intro header.top { animation: hIn .5s ease .1s both }
+  html.intro .tb { animation: hIn .5s ease .1s both }
+  html.intro .hero-copy h1 .l { animation: hUp .6s cubic-bezier(.2,.7,.2,1) both }
+  html.intro .hero-copy h1 .l:first-child { animation-delay: .2s }
+  html.intro .hero-copy h1 .l:last-child { animation-delay: .32s }
+  html.intro .hero-copy .sub { animation: hIn .5s ease .45s both }
+  html.intro .hero-bottom { animation: hUp .55s cubic-bezier(.2,.7,.2,1) .55s both }
+}
+@keyframes hIn { from { opacity: 0 } }
+@keyframes hUp { from { opacity: 0; transform: translateY(16px) } }
+@media (max-width: 900px) {
   .bar { grid-template-columns: 1fr 1fr; }
-  .seg:first-child { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line) }
-  .seg:nth-child(2) { border-right: 1px solid var(--line) }
-  .bar .btn { grid-column: 1 / -1; margin-top: 8px; width: 100% }
+  .seg:first-child { grid-column: 1 / -1 }
+  .seg:nth-child(2)::before { display: none }
+  .seg:first-child { border-bottom: 1px solid var(--line) }
+  .bar > .btn { grid-column: 1 / -1; margin: 8px 0 0; width: 100% }
+  .cal { width: min(640px, calc(100vw - 48px)) }
 }
+@media (max-width: 860px) { .tr ul { grid-template-columns: 1fr 1fr } .tr li:nth-child(3) { padding-left: 0 } .tr li:nth-child(3)::before { display: none } .tr li:nth-child(n+3) { border-top: 1px solid var(--line) } }
 @media (max-width: 600px) {
-  .hero { min-height: 0; padding-block: 140px 24px }
-  .hero-copy { padding-bottom: 20px }
-  .bar { grid-template-columns: 1fr }
-  .seg, .seg:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 12px }
-  .seg:first-child { grid-column: auto }
-  .pop-body { left: 0; width: min(300px, calc(100vw - 48px)) }
-  .under { flex-direction: column }
+  .hero { min-height: max(620px, 100svh) }
+  .hero-photo span { left: 16px; right: auto; max-width: none; font-size: 12px }
+  .hero-copy { padding-block: 48px 24px }
+  .hero-copy .sub { margin-top: 20px }
+  .hero-bottom { padding-bottom: 24px }
+  .bar { grid-template-columns: 1fr; padding: 6px; min-height: 0 }
+  .seg + .seg::before { display: none }
+  .seg { border-bottom: 1px solid var(--line) }
+  .seg:nth-of-type(3) { border-bottom: 0 }
+  .seg-btn, .bar .pop > summary { padding: 12px 14px; min-height: 64px }
+  .bar > .btn { min-height: 56px }
+  .hb-note { justify-self: center }
+  .bar .cal, .bar .lb-list, .bar .pop-body { position: absolute; left: 0; right: 0; width: auto; bottom: auto; top: calc(100% + 8px) }
+  .cal { padding: 16px 14px 12px }
+  .cal-months { grid-template-columns: 1fr }
+  .cal-months .cal-m + .cal-m { display: none }
+  .cal-foot .cal-st { flex: 1 1 100% }
+  .cal-foot .hint { margin-right: auto }
+  .tr li { padding: 18px 12px 18px 16px; align-items: flex-start; flex-direction: column; gap: 8px }
+  .tr li:nth-child(odd) { padding-left: 0 }
+  .tr li:nth-child(2)::before, .tr li:nth-child(4)::before { display: block; top: 18px; bottom: 18px }
+  .tr b { font-size: 15px }
+  .tr span { font-size: 13px }
 }
+.field.err input { outline: 3px solid var(--strong); outline-offset: 2px; border-radius: 4px }
+.field .msg { display: none }
 
 /* кемпери: три великі картки, що накладаються під час прокрутки */
 .status { border: 2px solid var(--strong); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; display: grid; gap: 10px; background: var(--surface) }
@@ -950,6 +1072,7 @@ body.ux .ux-note { display: block }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
 </style>
 
+<script>document.documentElement.classList.add('intro')</script>
 <div class="proto" role="note">
   <div class="wrap">
     <b>Навчальний прототип, оплата не списується</b>
@@ -962,13 +1085,21 @@ body.ux .ux-note { display: block }
         <a href="#demo-none" data-demo="none">Усе зайнято</a>
         <a href="#demo-declined" data-demo="declined">Оплату відхилено</a>
         <a href="#demo-taken" data-demo="taken">Забрали під час оформлення</a>
+        <span>Перший екран: <a href="#top" data-hero="a">A по центру</a> · <a href="#top" data-hero="b">B ліворуч</a></span>
         <button type="button" id="uxToggle">UX-нотатки: вимк.</button>
       </div>
     </details>
   </div>
 </div>
 
-<header class="top" id="top">
+<div class="tb" id="topbar">
+  <div class="wrap">
+    <span>Лісабон, Португалія</span>
+    <span class="tb-r"><a href="https://wa.me/351900000000" target="_blank" rel="noopener">WhatsApp</a><span class="dot" aria-hidden="true">·</span><a href="tel:+351900000000">+351 900 000 000</a><span class="dot" aria-hidden="true">·</span><span class="h">Щодня, 09:00–20:00 (час Лісабона)</span></span>
+  </div>
+</div>
+
+<header class="top" id="top" data-mode="contact">
   <div class="wrap">
     <a class="logo" href="#top" data-go="home">NOVARO</a>
     <nav aria-label="Розділи">
@@ -978,57 +1109,78 @@ body.ux .ux-note { display: block }
       <a href="#routes">Маршрути</a>
       <a href="#base">База</a>
     </nav>
-    <div class="contact">
-      <a href="https://wa.me/351000000000" target="_blank" rel="noopener">WhatsApp +351 900 000 000</a>
-      <span class="hours muted">або дзвінок · щодня 09:00–20:00, час Лісабона</span>
+    <div class="hd-r">
+      <button type="button" class="hd-ic ctc" id="hdIc" aria-label="Зв’язатися з нами" aria-haspopup="true" aria-expanded="false" aria-controls="hdPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></button>
+      <button type="button" class="hd-cta" id="hdCta" aria-haspopup="true" aria-expanded="false" aria-controls="hdPanel"><span class="c">Зв’язатися з нами ↗</span><span class="b" aria-hidden="true">Перевірити наявність</span></button>
+      <button type="button" class="hd-ic hd-menu" id="hdMenu" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      <div class="hd-panel" id="hdPanel" role="dialog" aria-label="Зв’язатися з нами" hidden>
+        <h2>Зв’язатися з нами</h2>
+        <a class="row" href="https://wa.me/351900000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>Написати у WhatsApp<small>Основний канал зв’язку</small></span></a>
+        <a class="row" href="tel:+351900000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Подзвонити<small>+351 900 000 000</small></span></a>
+        <p>Щодня, 09:00–20:00 (час Лісабона). У дорозі працює екстрена лінія 24/7.</p>
+      </div>
     </div>
-    <a class="btn sm" href="#search" data-cta>Перевірити наявність</a>
   </div>
 </header>
+<div class="mnav" id="mnav" hidden>
+  <a href="#models">Кемпери</a><a href="#price">Ціна й умови</a><a href="#gear">Оснащення</a><a href="#routes">Маршрути</a><a href="#base">База</a>
+  <div class="mc"><span class="muted">Лісабон, Португалія</span><a href="https://wa.me/351900000000" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+351900000000">+351 900 000 000</a><span class="muted">Щодня, 09:00–20:00 (час Лісабона)</span></div>
+</div>
 
 <!-- ============ ЛЕНДИНГ ============ -->
 <main id="view-home">
 
-  <section class="hero" aria-labelledby="h1">
-    <div class="hero-photo" role="img" aria-label="Місце для фото на весь екран"><span>Фото на весь екран: спальна зона COAST, денне світло, вид на узбережжя</span></div>
+  <section class="hero" id="hero" aria-labelledby="h1">
+    <div class="hero-photo" role="img" aria-label="Місце для фото на весь екран"><span>Фото: спальна зона COAST з видом на океан, м’яке світло</span></div>
     <div class="wrap hero-copy">
-      <h1 id="h1">Подорож починається з комфорту</h1>
-      <p class="sub">Оренда кемперів у Лісабоні, біля аеропорту. Кожен кемпер ми готуємо самі й передаємо з рук у руки.</p>
+      <h1 id="h1"><span class="l">Нові горизонти.</span> <span class="l">Звичний комфорт.</span></h1>
+      <p class="sub">Оренда преміальних кемперів у Лісабоні. Усе необхідне для подорожі вже на борту.</p>
     </div>
     <div class="wrap hero-bottom">
       <form class="bar" id="search" novalidate aria-label="Перевірити наявність">
-        <div class="seg">
-          <span class="lbl" id="l-period">Період поїздки</span>
-          <div class="period" role="group" aria-labelledby="l-period">
-            <div class="field" id="f-from"><label class="sr" for="from">Отримати</label><input type="date" id="from" name="from"><span class="msg">Оберіть дату, коли заберете кемпер</span></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div class="field" id="f-to"><label class="sr" for="to">Повернути</label><input type="date" id="to" name="to"><span class="msg" id="to-msg">Оберіть дату повернення</span></div>
-          </div>
+        <div class="seg" id="f-period">
+          <button type="button" class="seg-btn" id="periodBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal"><span class="lbl">Період подорожі</span><span class="val is-ph" id="periodTxt">Отримання → Повернення</span></button>
+          <input type="hidden" id="from" name="from"><input type="hidden" id="to" name="to">
+          <div class="cal" id="cal" role="dialog" aria-label="Оберіть період подорожі" hidden></div>
         </div>
         <div class="seg">
-          <span class="lbl">Мандрівники</span>
           <details class="pop" id="travPop">
-            <summary id="travTxt">2 дорослих</summary>
+            <summary><span class="lbl">Мандрівники</span><span class="val"><span id="travTxt">2 дорослих</span><span class="chev" aria-hidden="true">▾</span></span></summary>
             <div class="pop-body">
               <div class="counter" role="group" aria-labelledby="l-ad"><span><span id="l-ad">Дорослі</span><br><span class="val small muted" id="adTxt">2 дорослих</span></span><span class="ctl"><button type="button" data-c="ad" data-d="-1" aria-label="Менше дорослих">−</button><button type="button" data-c="ad" data-d="1" aria-label="Більше дорослих">+</button></span></div>
               <div class="counter" role="group" aria-labelledby="l-ch"><span><span id="l-ch">Діти</span><br><span class="val small muted" id="chTxt">без дітей</span></span><span class="ctl"><button type="button" data-c="ch" data-d="-1" aria-label="Менше дітей">−</button><button type="button" data-c="ch" data-d="1" aria-label="Більше дітей">+</button></span></div>
               <label class="toggle"><input type="checkbox" id="dog"> Їду із собакою (до двох, без доплати)</label>
+              <p class="small muted" style="margin:0">До 4 мандрівників в одному кемпері</p>
               <button type="button" class="btn sm ghost done" id="travDone">Готово</button>
             </div>
           </details>
         </div>
-        <div class="seg">
-          <label class="lbl" for="pref">Кемпер</label>
-          <select id="pref"><option value="">Будь-який</option><option value="COAST">COAST · для пари</option><option value="NOMAD">NOMAD · сім'я до 4</option><option value="HORIZON">HORIZON · 4 дорослих</option></select>
+        <div class="seg" id="f-pref">
+          <button type="button" class="seg-btn" id="prefBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="prefList"><span class="lbl" id="l-pref">Кемпер</span><span class="val"><span id="prefTxt">Будь-який</span><span class="chev" aria-hidden="true">▾</span></span></button>
+          <ul class="lb-list" id="prefList" role="listbox" aria-labelledby="l-pref" tabindex="-1" hidden>
+            <li role="option" id="po-" data-v=""><span><b>Будь-який</b><small>Покажемо всі вільні моделі</small></span><span class="ck" aria-hidden="true">✓</span></li>
+            <li role="option" id="po-COAST" data-v="COAST"><span><b>COAST</b><small>Для пари</small></span><span class="ck" aria-hidden="true">✓</span></li>
+            <li role="option" id="po-NOMAD" data-v="NOMAD"><span><b>NOMAD</b><small>Сім’я до 4</small></span><span class="ck" aria-hidden="true">✓</span></li>
+            <li role="option" id="po-HORIZON" data-v="HORIZON"><span><b>HORIZON</b><small>4 дорослих</small></span><span class="ck" aria-hidden="true">✓</span></li>
+          </ul>
+          <select id="pref" hidden tabindex="-1" aria-hidden="true"><option value="">Будь-який</option><option value="COAST">COAST</option><option value="NOMAD">NOMAD</option><option value="HORIZON">HORIZON</option></select>
         </div>
         <button class="btn" type="submit">Перевірити наявність</button>
       </form>
       <div class="bar-msg" id="barMsg" role="alert" hidden></div>
-      <div class="under">
-        <div class="perks"><span>Автомат у кожному кемпері</span><span>Жива підтримка, у дорозі 24/7</span><span>Готуємо кожен кемпер вручну</span><span>Кілометри без ліміту</span></div>
-        <p class="from">від <b>€120</b> за день · без реєстрації</p>
-      </div>
-      <aside class="ux-note"><b>UX · перший екран</b>Фото на весь екран, заголовок по центру, букінг-бар у нижній третині (рішення Юлії, 26.11). Бар читається зліва направо як речення: коли, хто, який кемпер, перевірити. Дві дати зібрані в одну групу «Період поїздки». Мандрівники розкриваються в панель з лічильниками, у полі видно текст «2 дорослих». «Кемпер» за замовчуванням «Будь-який». Переваги під баром повторюють обіцянку з підзаголовка. «Підтримка 24/7» написано як «у дорозі 24/7», бо WhatsApp працює 09:00–20:00.</aside>
+      <p class="hb-note">Від <b>€120</b>/доба · Без реєстрації</p>
+      <aside class="ux-note"><b>UX · перший екран</b>Переробка за ТЗ Юлії від 07.12. Top bar з містом і контактами над прозорою шапкою; під час скролу він їде разом зі сторінкою, а шапка стає суцільною, щойно H1 доходить до неї (а не в самому кінці першого екрана: інакше білий заголовок проїжджає під білим логотипом і меню), і лишається вгорі (висота шапки не змінюється, нічого не стрибає). Кнопка в шапці контекстна: поки на екрані є форма або кнопка бронювання, там «Зв’язатися з нами»; коли їх немає — «Перевірити наявність» і поруч маленька іконка контакту. Ширина кнопки стала. H1 у два рядки, підзаголовок зберігає «Оренда … кемперів у Лісабоні». Букінг-бар: один календар діапазону замість двох полів дати, кастомний вибір кемпера, усе поле клікабельне; стан спільний з картками, фінальним блоком і оформленням. Два варіанти композиції: A по центру, B ліворуч (перемикач у меню «Демо-стани»). Поява один раз за ~1,1 с, без анімації при prefers-reduced-motion. «24/7» у trust bar — це лінія в дорозі, а години в top bar — WhatsApp; це різні канали.</aside>
+    </div>
+  </section>
+
+  <section class="tr" aria-label="Переваги NOVARO">
+    <div class="wrap">
+      <ul>
+        <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="2"/><circle cx="14" cy="7" r="2"/><circle cx="21" cy="7" r="2"/><circle cx="7" cy="21" r="2"/><circle cx="14" cy="21" r="2"/><path d="M7 9v10M14 9v10M21 9v5H7"/></svg><div><b>Автоматична коробка</b><span>У кожному кемпері</span></div></li>
+        <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15v-2a9 9 0 0 1 18 0v2"/><rect x="4" y="15" width="4" height="7" rx="1.5"/><rect x="20" y="15" width="4" height="7" rx="1.5"/><path d="M22 22c0 2-2 3-6 3"/></svg><div><b>Підтримка 24/7</b><span>Під час подорожі</span></div></li>
+        <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="16" height="21" rx="2"/><path d="M10 4v2h8V4M10 13l2 2 4-4M10 20h8"/></svg><div><b>Персональна підготовка</b><span>Кожного кемпера</span></div></li>
+        <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14c-2.5-3.5-4.5-5-7-5a5 5 0 0 0 0 10c2.5 0 4.5-1.5 7-5s4.5-5 7-5a5 5 0 0 1 0 10c-2.5 0-4.5-1.5-7-5z"/></svg><div><b>Безлімітний пробіг</b><span>Подорожуйте без обмежень кілометражу</span></div></li>
+      </ul>
     </div>
   </section>
 
@@ -1795,7 +1947,8 @@ body.ux .ux-note { display: block }
       if (window.__ctaObs) window.__ctaObs.disconnect();
       var vis = new Set();
       window.__ctaObs = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }); $('mbar').classList.toggle('away', vis.size > 0); });
-      document.querySelectorAll('#cards .m-head .btn').forEach(function (b) { window.__ctaObs.observe(b); });
+      document.querySelectorAll('#cards .m-head .btn, #search, #miniSearch').forEach(function (b) { window.__ctaObs.observe(b); });
+      if (window.__hdrObserve) window.__hdrObserve();
     }
     var st = '';
     if (S.searched) {
@@ -1810,7 +1963,7 @@ body.ux .ux-note { display: block }
     var p = e.target.closest('[data-pick]');
     if (p) { S.model = p.dataset.pick; save(); location.hash = 'book'; return; }
     var a = e.target.closest('[data-alt]');
-    if (a) { var v = a.dataset.alt.split('|'); S.from = v[1]; S.to = v[2]; S.model = v[0]; $('from').value = S.from; $('to').value = S.to; if (S.demo === 'busy' || S.demo === 'none') S.demo = ''; setDemoLinks(); renderCards(); save(); $('resultStatus').scrollIntoView(); return; }
+    if (a) { var v = a.dataset.alt.split('|'); S.from = v[1]; S.to = v[2]; S.model = v[0]; window.finSync(); if (S.demo === 'busy' || S.demo === 'none') S.demo = ''; setDemoLinks(); renderCards(); save(); $('resultStatus').scrollIntoView(); return; }
   });
 
   function galSync(g) { var w = g.clientWidth || 1, n = g.children.length, i = Math.round(g.scrollLeft / w), box = g.parentNode;
@@ -2133,15 +2286,13 @@ body.ux .ux-note { display: block }
       var sug = addDays(v, Math.max(oldLen, MIN_N));
       var msg = 'Повернення ' + fmt(S.to) + ' тепер раніше за отримання. <button type="button" data-sug="' + sug + '">Перенести на ' + fmt(sug) + '</button>';
       if (src === 'fin') finErr('ff-to', msg, true);
-      else { $('barMsg').hidden = false; $('barMsg').innerHTML = msg; setErr('f-to', true); }
+      else { $('barMsg').hidden = false; $('barMsg').innerHTML = msg; setErr('f-period', true); }
     } else { finErr('ff-to', ''); }
     finErr('ff-from', ''); window.finSync();
   }
-  function setTo(v) { S.to = v; save(); finErr('ff-to', ''); setErr('f-to', false); if (!$('barMsg').querySelector('[data-sug]')) {} else $('barMsg').hidden = true; window.finSync(); }
+  function setTo(v) { S.to = v; save(); finErr('ff-to', ''); setErr('f-period', false); if (!$('barMsg').querySelector('[data-sug]')) {} else $('barMsg').hidden = true; window.finSync(); }
   $('from2').addEventListener('change', function () { setFrom(this.value, 'fin'); });
   $('to2').addEventListener('change', function () { setTo(this.value); });
-  $('from').addEventListener('change', function () { setFrom(this.value, 'hero'); });
-  $('to').addEventListener('change', function () { setTo(this.value); });
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-sug]'); if (g) { e.preventDefault(); setTo(g.dataset.sug); $('barMsg').hidden = true; finErr('ff-to', ''); return; }
     var c = e.target.closest('[data-close-pop]'); if (c) { c.closest('details').open = false; }
@@ -2170,20 +2321,18 @@ body.ux .ux-note { display: block }
   $('search').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = $('from').value, t = $('to').value, msg = '';
-    setErr('f-from', !f); setErr('f-to', false);
-    if (!f && !t) msg = 'Оберіть дати поїздки: коли заберете кемпер і коли повернете.';
+    if (!f && !t) msg = 'Оберіть період подорожі: коли заберете кемпер і коли повернете.';
     else if (!f) msg = 'Оберіть дату, коли заберете кемпер.';
-    else if (!t) { msg = 'Оберіть дату повернення.'; setErr('f-to', true); }
-    else if (t <= f) { msg = 'Дата повернення має бути пізніше за дату отримання.'; setErr('f-to', true); }
-    if (!t && !f) setErr('f-to', true);
+    else if (!t) msg = 'Оберіть дату повернення.';
+    else if (t <= f) msg = 'Дата повернення має бути пізніше за дату отримання.';
+    setErr('f-period', !!msg);
     var pm = S.pref && model(S.pref);
     if (!msg && pm && people() > pm.cap) msg = pm.id + ' розрахований на ' + pm.cap + ' мандрівників, а вас ' + people() + '. Оберіть NOMAD, HORIZON або «Будь-який».';
     $('barMsg').hidden = !msg; $('barMsg').textContent = msg;
-    if (msg) { var first = document.querySelector('#search .err input'); (first || $('pref')).focus(); return; }
+    if (msg) { if ($('f-period').classList.contains('err')) $('periodBtn').focus(); else $('prefBtn').focus(); return; }
     S.from = f; S.to = t; S.searched = true; save(); renderCards();
     $('models').scrollIntoView();
   });
-  ['from','to'].forEach(function (id) { $(id).addEventListener('change', function () { setErr('f-' + id, false); }); });
 
   /* ---------- оформлення ---------- */
   function ensureBooking() { if (!S.from || !S.to) { S.from = '2027-05-12'; S.to = '2027-05-20'; } }
@@ -2272,8 +2421,9 @@ body.ux .ux-note { display: block }
     if (view === 'book') { renderBook(); bar.textContent = 'Оплатити'; bar.setAttribute('href', '#f-name'); bar.onclick = function (e) { e.preventDefault(); $('coForm').requestSubmit(); }; }
     else { bar.onclick = null; bar.setAttribute('href', '#search'); bar.textContent = 'Перевірити наявність'; $('mbarTxt').innerHTML = 'від <b>€120</b> за день'; }
     $('mbar').hidden = view === 'thanks';
+    if (window.__hdrSolid) { window.__hdrSolid(); window.__hdrApply(); }
   }
-  function demoSearch() { if (!S.from) { S.from = '2027-05-12'; S.to = '2027-05-20'; } $('from').value = S.from; $('to').value = S.to; S.searched = true; }
+  function demoSearch() { if (!S.from) { S.from = '2027-05-12'; S.to = '2027-05-20'; } $('from').value = S.from; $('to').value = S.to; S.searched = true; if (window.finSync) window.finSync(); }
   function route() {
     var h = location.hash.replace('#', '');
     if (h === 'ux') { setUx(true); show('home'); return; }
@@ -2290,6 +2440,193 @@ body.ux .ux-note { display: block }
   }
   document.querySelector('[data-demo=""]').addEventListener('click', function () { S.demo = ''; S.searched = false; $('coAlert').innerHTML = ''; setDemoLinks(); save(); renderCards(); });
 
+  /* ---------- перший екран: календар діапазону, вибір кемпера, шапка ---------- */
+  (function () {
+    var MN = ['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
+    var WD = ['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
+    var cal = $('cal'), pbtn = $('periodBtn'), view = null, hover = null, focusD = null, mq = matchMedia('(max-width: 600px)');
+    function short(v) { var d = parse(v); return d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3); }
+    function ndb(n) { return n + ' ' + plural(n, 'доба', 'доби', 'діб'); }
+    function periodLabel() {
+      var t = $('periodTxt');
+      if (S.from && S.to) { t.textContent = short(S.from) + ' → ' + short(S.to) + ' · ' + ndb(days(S.from, S.to)); t.classList.remove('is-ph'); }
+      else if (S.from) { t.textContent = short(S.from) + ' → Повернення'; t.classList.remove('is-ph'); }
+      else { t.textContent = 'Отримання → Повернення'; t.classList.add('is-ph'); }
+    }
+    function monthStart(v) { var d = parse(v); return iso(new Date(d.getFullYear(), d.getMonth(), 1)); }
+    function addMonths(v, n) { var d = parse(v); return iso(new Date(d.getFullYear(), d.getMonth() + n, 1)); }
+    function picking() { return S.from && !S.to ? 'to' : 'from'; }
+    function renderCal() {
+      var today = iso(new Date()), n = mq.matches ? 1 : 2, h = '';
+      var minView = monthStart(today), canPrev = view > minView;
+      h += '<div class="cal-top"><button type="button" class="cal-nav" data-cm="-1" aria-label="Попередній місяць"' + (canPrev ? '' : ' disabled') + '>←</button><span class="sr" aria-live="polite">' + MN[parse(view).getMonth()] + ' ' + parse(view).getFullYear() + '</span><button type="button" class="cal-nav" data-cm="1" aria-label="Наступний місяць">→</button></div><div class="cal-months">';
+      for (var k = 0; k < 2; k++) {
+        var ms = addMonths(view, k), md = parse(ms), y = md.getFullYear(), m = md.getMonth();
+        var first = (md.getDay() + 6) % 7, len = new Date(y, m + 1, 0).getDate();
+        h += '<div class="cal-m"><h3>' + MN[m] + ' ' + y + '</h3><div class="cal-g" role="grid">' + WD.map(function (w) { return '<span class="wd" aria-hidden="true">' + w + '</span>'; }).join('');
+        for (var i = 0; i < first; i++) h += '<span></span>';
+        for (var dd = 1; dd <= len; dd++) {
+          var v = iso(new Date(y, m, dd)), cls = 'cal-d', dis = v < today;
+          var end = S.to || (picking() === 'to' && hover && hover > S.from ? hover : null);
+          if (picking() === 'to' && S.from && v > S.from && days(S.from, v) < MIN_N) dis = true;
+          if (S.from && v === S.from) cls += ' s' + (end ? '' : ' only');
+          if (end && v === end) cls += ' e';
+          if (S.from && end && v > S.from && v < end) cls += ' in';
+          if (v === today) cls += ' today';
+          var lab = dd + ' ' + MON[m] + ' ' + y + (v === S.from ? ', отримання' : '') + (v === S.to ? ', повернення' : '');
+          h += '<button type="button" class="' + cls + '" data-d="' + v + '" tabindex="' + (v === focusD ? 0 : -1) + '" aria-label="' + lab + '"' + (dis ? ' disabled' : '') + (v === S.from || v === S.to ? ' aria-pressed="true"' : '') + '><span>' + dd + '</span></button>';
+        }
+        h += '</div></div>';
+      }
+      var st = S.from && S.to ? '<b>' + short(S.from) + ' → ' + short(S.to) + '</b> · ' + ndb(days(S.from, S.to)) : S.from ? 'Тепер оберіть дату повернення' : 'Оберіть дату отримання';
+      h += '</div><div class="cal-foot"><span class="cal-st" aria-live="polite">' + st + '</span><span class="hint">Мінімум ' + ndb(MIN_N) + ' · <span class="tbd">уточнити</span></span><button type="button" class="cal-x" data-cx>Скинути</button><button type="button" class="btn sm" data-cdone>Готово</button></div>';
+      cal.innerHTML = h;
+    }
+    function ensureFocus() {
+      var today = iso(new Date());
+      if (!focusD || focusD < today) focusD = S.to || S.from || today;
+    }
+    function focusDay() { var b = cal.querySelector('[data-d="' + focusD + '"]'); if (b && !b.disabled) b.focus(); else { b = cal.querySelector('.cal-d:not([disabled])'); if (b) { b.tabIndex = 0; b.focus(); } } }
+    function openCal() {
+      closeAll('cal'); ensureFocus(); view = monthStart(S.from || iso(new Date())); renderCal();
+      cal.hidden = false; $('f-period').classList.add('open'); pbtn.setAttribute('aria-expanded', 'true'); focusDay(); if (mq.matches) cal.scrollIntoView({ block: 'nearest' });
+    }
+    function closeCal(back) { if (cal.hidden) return; cal.hidden = true; $('f-period').classList.remove('open'); pbtn.setAttribute('aria-expanded', 'false'); hover = null; if (back) pbtn.focus(); }
+    window.__closeCal = closeCal;
+    function pick(v) {
+      setErr('f-period', false);
+      if (picking() === 'to' && v > S.from) { setTo(v); focusD = v; renderCal(); setTimeout(function () { closeCal(true); }, 250); }
+      else { S.to = ''; setFrom(v, 'hero'); $('barMsg').hidden = true; focusD = v; renderCal(); focusDay(); }
+      periodLabel();
+    }
+    pbtn.addEventListener('click', function () { if (cal.hidden) openCal(); else closeCal(); });
+    cal.addEventListener('click', function (e) {
+      var d = e.target.closest('[data-d]'), nv = e.target.closest('[data-cm]');
+      if (d && !d.disabled) { pick(d.dataset.d); return; }
+      if (nv && !nv.disabled) { view = addMonths(view, +nv.dataset.cm); focusD = view; renderCal(); return; }
+      if (e.target.closest('[data-cx]')) { S.from = ''; S.to = ''; save(); window.finSync(); focusD = null; ensureFocus(); renderCal(); focusDay(); return; }
+      if (e.target.closest('[data-cdone]')) closeCal(true);
+    });
+    cal.addEventListener('mouseover', function (e) { var d = e.target.closest('[data-d]'); if (picking() !== 'to' || !d || d.disabled || d.dataset.d === hover) return; hover = d.dataset.d;
+      cal.querySelectorAll('.cal-d').forEach(function (b) { var v = b.dataset.d; b.classList.toggle('in', v > S.from && v < hover); b.classList.toggle('e', v === hover); b.classList.toggle('only', false); }); });
+    cal.addEventListener('keydown', function (e) {
+      var d = e.target.closest('[data-d]');
+      if (e.key === 'Escape') { e.preventDefault(); closeCal(true); return; }
+      if (!d) return;
+      var map = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }, v = d.dataset.d, nv = null, dd = parse(v);
+      if (map[e.key]) nv = addDays(v, map[e.key]);
+      else if (e.key === 'Home') nv = addDays(v, -((dd.getDay() + 6) % 7));
+      else if (e.key === 'End') nv = addDays(v, 6 - (dd.getDay() + 6) % 7);
+      else if (e.key === 'PageUp' || e.key === 'PageDown') { var x = new Date(dd.getFullYear(), dd.getMonth() + (e.key === 'PageUp' ? -1 : 1), Math.min(dd.getDate(), 28)); nv = iso(x); }
+      if (!nv) return;
+      e.preventDefault();
+      if (nv < iso(new Date())) return;
+      focusD = nv;
+      var vEnd = addMonths(view, mq.matches ? 1 : 2);
+      if (nv < view) view = monthStart(nv); else if (nv >= vEnd) view = addMonths(monthStart(nv), mq.matches ? 0 : -1);
+      if (view < monthStart(iso(new Date()))) view = monthStart(iso(new Date()));
+      if (picking() === 'to' && nv > S.from) hover = nv;
+      renderCal(); focusDay();
+    });
+
+    /* кастомний вибір кемпера */
+    var pb = $('prefBtn'), pl = $('prefList'), opts = [].slice.call(pl.querySelectorAll('li')), act = 0;
+    function prefLabel() { var v = $('pref').value; $('prefTxt').textContent = v || 'Будь-який'; opts.forEach(function (o) { o.setAttribute('aria-selected', o.dataset.v === v ? 'true' : 'false'); }); }
+    function setAct(i) { act = (i + opts.length) % opts.length; opts.forEach(function (o, k) { o.classList.toggle('act', k === act); }); pl.setAttribute('aria-activedescendant', opts[act].id); }
+    function openList() { closeAll('pref'); pl.hidden = false; $('f-pref').classList.add('open'); pb.setAttribute('aria-expanded', 'true'); setAct(Math.max(0, opts.findIndex(function (o) { return o.dataset.v === $('pref').value; }))); pl.focus(); }
+    function closeList(back) { if (pl.hidden) return; pl.hidden = true; $('f-pref').classList.remove('open'); pb.setAttribute('aria-expanded', 'false'); if (back) pb.focus(); }
+    function choose(i) { var v = opts[i].dataset.v; $('pref').value = v; $('pref').dispatchEvent(new Event('change')); prefLabel(); closeList(true); if (S.searched) renderCards(); }
+    pb.addEventListener('click', function () { if (pl.hidden) openList(); else closeList(); });
+    pb.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openList(); } });
+    pl.addEventListener('click', function (e) { var o = e.target.closest('li'); if (o) choose(opts.indexOf(o)); });
+    pl.addEventListener('mousemove', function (e) { var o = e.target.closest('li'); if (o) setAct(opts.indexOf(o)); });
+    pl.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') setAct(act + 1); else if (e.key === 'ArrowUp') setAct(act - 1);
+      else if (e.key === 'Home') setAct(0); else if (e.key === 'End') setAct(opts.length - 1);
+      else if (e.key === 'Enter' || e.key === ' ') choose(act);
+      else if (e.key === 'Escape' || e.key === 'Tab') { closeList(e.key === 'Escape'); if (e.key === 'Tab') return; }
+      else return;
+      e.preventDefault();
+    });
+
+    /* одна відкрита панель за раз */
+    function closeAll(except) {
+      if (except !== 'cal') closeCal(); if (except !== 'pref') closeList();
+      if (except !== 'trav') $('travPop').open = false;
+      if (except !== 'hd') hdPanel(false);
+    }
+    $('travPop').addEventListener('toggle', function () { if (this.open) closeAll('trav'); });
+    document.addEventListener('pointerdown', function (e) {
+      if (!e.target.closest('#f-period')) closeCal();
+      if (!e.target.closest('#f-pref')) closeList();
+      if (!e.target.closest('#travPop')) $('travPop').open = false;
+      if (!e.target.closest('.hd-r')) hdPanel(false);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return;
+      if ($('travPop').open) { $('travPop').open = false; $('travPop').querySelector('summary').focus(); }
+      if (!$('hdPanel').hidden) hdPanel(false, true);
+      if (!$('mnav').hidden) menu(false, true); });
+
+    /* синхронізація з рештою сторінки */
+    var fs = window.finSync;
+    window.finSync = function () { fs(); periodLabel(); prefLabel(); };
+    mq.addEventListener('change', function () { if (!cal.hidden) renderCal(); });
+
+    /* шапка: прозора над фото, суцільна після першого екрана; контекстний CTA */
+    var hdr = $('top'), hero = $('hero'), lastBtn = null;
+    function hdPanel(on, back) {
+      var p = $('hdPanel'); if (!p) return; p.hidden = !on;
+      [$('hdCta'), $('hdIc')].forEach(function (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+      if (on) { var a = p.querySelector('a'); a && a.focus(); } else if (back && lastBtn) lastBtn.focus();
+    }
+    function menu(on, back) { $('mnav').hidden = !on; $('hdMenu').setAttribute('aria-expanded', on ? 'true' : 'false'); $('hdMenu').setAttribute('aria-label', on ? 'Закрити меню' : 'Меню'); hdr.classList.toggle('menu', on); solid(); if (!on && back) $('hdMenu').focus(); }
+    $('hdMenu').addEventListener('click', function () { menu($('mnav').hidden); });
+    $('mnav').addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+    $('hdIc').addEventListener('click', function () { lastBtn = this; closeAll('hd'); hdPanel($('hdPanel').hidden); });
+    $('hdCta').addEventListener('click', function () {
+      lastBtn = this;
+      if (hdr.dataset.mode === 'contact') { closeAll('hd'); hdPanel($('hdPanel').hidden); return; }
+      hdPanel(false);
+      if ($('view-home').hidden) { location.hash = '#top'; }
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, done = false;
+      function go() { if (done) return; done = true; pbtn.focus({ preventScroll: true }); }
+      if ('onscrollend' in window && scrollY > 0 && !calm) { addEventListener('scrollend', go, { once: true }); setTimeout(go, 1500); } else setTimeout(go, 50);
+      window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+    });
+    function solid() {
+      var onHome = !$('view-home').hidden, r = $('h1').getBoundingClientRect();
+      // суцільна, щойно заголовок першого екрана доходить до шапки: білий текст не накладається на білий логотип і меню
+      var s = !onHome || r.top <= hdr.offsetHeight + 16 || !$('mnav').hidden;
+      hdr.classList.toggle('solid', s);
+      document.body.classList.toggle('no-hero', !onHome);
+    }
+    var ticking = false;
+    addEventListener('scroll', function () { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; solid(); }); }, { passive: true });
+    addEventListener('resize', solid);
+    window.__hdrSolid = solid;
+    var vis = new Set(), tmr = null, hObs = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); });
+      clearTimeout(tmr); tmr = setTimeout(applyMode, 180);
+    }, { rootMargin: '-64px 0px 0px 0px', threshold: 0.35 }) : null;
+    function applyMode() {
+      var live = 0; vis.forEach(function (el) { if (document.contains(el) && el.offsetParent !== null) live++; else vis.delete(el); });
+      var m = live > 0 ? 'contact' : 'book';
+      if (hdr.dataset.mode !== m) { hdr.dataset.mode = m; $('hdCta').querySelector('.c').toggleAttribute('aria-hidden', m !== 'contact'); $('hdCta').querySelector('.b').toggleAttribute('aria-hidden', m !== 'book'); $('hdCta').setAttribute('aria-haspopup', m === 'contact' ? 'true' : 'false'); if (m === 'book') hdPanel(false); }
+    }
+    window.__hdrObserve = function () {
+      if (!hObs) return; hObs.disconnect(); vis.clear();
+      document.querySelectorAll('#search, #miniSearch, #cards .m-head .btn').forEach(function (el) { hObs.observe(el); });
+    };
+    window.__hdrApply = function () { clearTimeout(tmr); tmr = setTimeout(applyMode, 60); };
+
+    /* варіант композиції першого екрана: A по центру, B ліворуч */
+    function setHero(v) { hero.classList.toggle('hero-b', v === 'b'); document.querySelectorAll('[data-hero]').forEach(function (a) { a.classList.toggle('on', a.dataset.hero === v); }); try { sessionStorage.setItem('novaroHero', v); } catch (e) {} }
+    document.querySelectorAll('[data-hero]').forEach(function (a) { a.addEventListener('click', function () { setHero(a.dataset.hero); }); });
+    var hv = new URLSearchParams(location.search).get('hero'); if (!hv) { try { hv = sessionStorage.getItem('novaroHero'); } catch (e) {} }
+    setHero(hv === 'b' ? 'b' : 'a');
+    setTimeout(function () { document.documentElement.classList.remove('intro'); }, 1500);
+  })();
+
   // параметри для версії на Vercel: ?ux=1&demo=busy|none|declined|taken
   load();
   var q = new URLSearchParams(location.search);
@@ -2297,7 +2634,7 @@ body.ux .ux-note { display: block }
   if (q.get('demo')) { S.demo = q.get('demo'); if (S.demo === 'busy' || S.demo === 'none') demoSearch(); }
   if (S.from) $('from').value = S.from; if (S.to) $('to').value = S.to; $('dog').checked = S.dog; $('pref').value = S.pref || '';
   var today = iso(new Date()); $('from').min = today;
-  renderCounters(); setDemoLinks(); renderCards(); window.finSync();
+  renderCounters(); setDemoLinks(); renderCards(); window.finSync(); window.__hdrObserve && window.__hdrObserve(); window.__hdrSolid && window.__hdrSolid();
   (function () { var b = $('bsCopy'); if (!b) return; var t;
     b.addEventListener('click', function () {
       var txt = $('bsAddr').dataset.copy, done = function () { b.classList.add('ok'); b.title = 'Скопійовано'; $('bsCopyMsg').textContent = 'Адресу скопійовано'; clearTimeout(t); t = setTimeout(function () { b.classList.remove('ok'); b.title = 'Скопіювати адресу'; $('bsCopyMsg').textContent = ''; }, 2000); };
