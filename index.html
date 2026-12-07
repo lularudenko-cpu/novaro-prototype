@@ -313,7 +313,14 @@ body.modal-open { overflow: hidden }
 .bs-lead { margin: 0; justify-self: end; text-align: right; text-wrap: balance; max-width: 46ch; font-size: 19px; line-height: 1.5; color: var(--fg) }
 .bs-grid { display: grid; grid-template-columns: 38fr 62fr; grid-template-areas: "info map"; gap: 0 60px; margin-top: 44px; align-items: start }
 .bs-canvas { position: relative }
-.bs-time { position: absolute; left: 16px; top: 16px; margin: 0; display: flex; align-items: baseline; gap: 8px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.06) }
+@media (min-width: 861px) {
+  .bs-grid { align-items: stretch; margin-bottom: 44px }
+  .bs-map { position: relative; display: flex; flex-direction: column }
+  .bs-canvas { flex: 1; min-height: 420px }
+  .bs-canvas .bs-svg { position: absolute; inset: 0; width: 100%; height: 100% }
+  .bs-map figcaption { position: absolute; top: 100%; left: 0; right: 0 }
+}
+.bs-time { position: absolute; z-index: 1; left: 16px; top: 16px; margin: 0; display: flex; align-items: baseline; gap: 8px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.06) }
 .bs-time b { white-space: nowrap; font-size: 17px; font-weight: 600; color: var(--strong) }
 .bs-time span { font-size: 14.5px; color: var(--muted); white-space: nowrap }
 .bs-info { grid-area: info }
@@ -367,7 +374,7 @@ body.modal-open { overflow: hidden }
   .bs.js .bs-route { clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(.4,0,.2,1) .2s }
   .bs.js.in .bs-route { clip-path: inset(0 0 0 0) }
 }
-@media (max-width: 1100px) and (min-width: 861px) { .bs-grid { grid-template-columns: 1fr 1fr; gap: 0 36px } }
+@media (max-width: 1100px) and (min-width: 861px) { .bs-grid { grid-template-columns: 1fr 1fr; gap: 0 36px; margin-bottom: 64px } }
 @media (max-width: 860px) {
   .bs-head { grid-template-columns: 1fr; gap: 18px } .bs-lead { justify-self: start; text-align: left }
   .bs-grid { grid-template-columns: 1fr; grid-template-areas: "map" "info"; margin-top: 28px }
@@ -1330,7 +1337,7 @@ body.ux .ux-note { display: block }
         <figure class="bs-map">
           <div class="bs-canvas">
           <p class="bs-time"><b>≈ 10 хв</b><span>від аеропорту на автомобілі</span></p>
-          <svg class="bs-svg" viewBox="0 0 800 600" role="img" aria-labelledby="bsMapT bsMapD">
+          <svg class="bs-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="bsMapT bsMapD">
             <title id="bsMapT">Умовна схема: аеропорт Лісабона і база NOVARO</title>
             <desc id="bsMapD">Від аеропорту до бази близько 10 хвилин автомобілем. Схема умовна, до підтвердження адреси бази.</desc>
             <path class="bs-water" d="M660 0 C630 120 610 210 585 300 C560 390 520 470 470 600 L800 600 L800 0 Z"/>
@@ -1344,7 +1351,7 @@ body.ux .ux-note { display: block }
             <path class="bs-r2" d="M0 210 C90 200 160 196 222 196"/>
             <path class="bs-r2" d="M300 600 C305 520 315 450 336 352"/>
             <path class="bs-bridge" d="M618 150 L800 92"/>
-            <text class="bs-l2" x="676" y="112" transform="rotate(-17 676 112)">Міст Васко да Гама</text>
+            <text class="bs-l2" x="640" y="124" transform="rotate(-17 640 124)">Міст Васко да Гама</text>
             <g class="bs-air"><path d="M262 300 L438 150" class="bs-rw"/><path d="M300 318 L410 224" class="bs-rw bs-rw2"/></g>
             <path class="bs-route-base" d="M398 276 C420 286 444 292 462 280 S500 252 528 244"/>
             <path class="bs-route" d="M398 276 C420 286 444 292 462 280 S500 252 528 244"/>
@@ -1374,7 +1381,7 @@ body.ux .ux-note { display: block }
           <a class="btn ghost bs-gmap" href="https://www.google.com/maps/dir/?api=1&amp;destination=Aeroporto+de+Lisboa" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Прокласти маршрут у Google Maps <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <aside class="ux-note"><b>UX · наша база</b>Переробка за ТЗ Юлії від 06.12: секцію розділено на «Нашу базу» і окремий фінальний блок. Тут відповідаємо на практичні запитання перед бронюванням: де база, як далеко від аеропорту, як доїхати, коли видача, де лишити машину. «≈ 10 хвилин» винесено окремим великим акцентом, бо це головна логістична перевага. Карта своя, чорно-біла, без зайвих назв, щоб урізноманітнити сторінку після багатьох фото. Поки адреси немає, карта умовна і так підписана. Лінія маршруту прорисовується один раз при появі, з prefers-reduced-motion одразу готова. Посилання Google Maps веде на побудову маршруту і на телефоні відкриває застосунок карт; зараз пункт призначення тимчасово аеропорт, адресу <span class="tbd">уточнити</span>. Трансфер і безкоштовне паркування були в прототипі з 26.11 як приклади, умови <span class="tbd">уточнити</span>. Для реальної карти потрібне джерело даних з дозволом (напр. OpenStreetMap з атрибуцією). 07.12 (рішення Юлії): вступ праворуч від заголовка, вирівняний по нижньому рядку; «≈ 10 хв» став невеликою плашкою на карті (на телефоні в нижньому куті, щоб не закривати маршрут); 07.12 плашку зменшено, щоб не сперечалась із заголовком, вступ вирівняно по правому краю, окремий підпис часу на лінії прибрано, щоб не дублювати; ліва колонка — чотири групи; Google Maps — вторинна кнопка з контуром, бо основна дія нижче, у фінальній формі. 07.12 (рішення Юлії): адреса окремим рядком над пунктами з маленькою іконкою копіювання поруч (щоб вставити в Uber або показати таксисту; після натискання — галочка на 2 с). Адреса Rua das Viagens 18, Prior Velho — вигаданий приклад біля аеропорту; пункти в порядку подорожі: як дістатися → видача та повернення → паркування. 07.12: заголовок у 2 рядки за рахунок ширшої колонки (3:2), без зменшення шрифту; ієрархія лівої колонки: підписи пунктів дрібні й приглушені (14 px), значення основним текстом (17 px), адреса найпомітніша (20 px), позначки «уточнити» дрібніші (12 px).</aside>
+      <aside class="ux-note"><b>UX · наша база</b>Переробка за ТЗ Юлії від 06.12: секцію розділено на «Нашу базу» і окремий фінальний блок. Тут відповідаємо на практичні запитання перед бронюванням: де база, як далеко від аеропорту, як доїхати, коли видача, де лишити машину. «≈ 10 хвилин» винесено окремим великим акцентом, бо це головна логістична перевага. Карта своя, чорно-біла, без зайвих назв, щоб урізноманітнити сторінку після багатьох фото. Поки адреси немає, карта умовна і так підписана. Лінія маршруту прорисовується один раз при появі, з prefers-reduced-motion одразу готова. Посилання Google Maps веде на побудову маршруту і на телефоні відкриває застосунок карт; зараз пункт призначення тимчасово аеропорт, адресу <span class="tbd">уточнити</span>. Трансфер і безкоштовне паркування були в прототипі з 26.11 як приклади, умови <span class="tbd">уточнити</span>. Для реальної карти потрібне джерело даних з дозволом (напр. OpenStreetMap з атрибуцією). 07.12 (рішення Юлії): вступ праворуч від заголовка, вирівняний по нижньому рядку; «≈ 10 хв» став невеликою плашкою на карті (на телефоні в нижньому куті, щоб не закривати маршрут); 07.12 плашку зменшено, щоб не сперечалась із заголовком, вступ вирівняно по правому краю, окремий підпис часу на лінії прибрано, щоб не дублювати; ліва колонка — чотири групи; Google Maps — вторинна кнопка з контуром, бо основна дія нижче, у фінальній формі. 07.12 (рішення Юлії): адреса окремим рядком над пунктами з маленькою іконкою копіювання поруч (щоб вставити в Uber або показати таксисту; після натискання — галочка на 2 с). Адреса Rua das Viagens 18, Prior Velho — вигаданий приклад біля аеропорту; пункти в порядку подорожі: як дістатися → видача та повернення → паркування. 07.12: заголовок у 2 рядки за рахунок ширшої колонки (3:2), без зменшення шрифту; ієрархія лівої колонки: підписи пунктів дрібні й приглушені (14 px), значення основним текстом (17 px), адреса найпомітніша (20 px), позначки «уточнити» дрібніші (12 px). Карта на десктопі тягнеться на всю висоту лівої колонки: нижній край карти на рівні нижнього краю кнопки Google Maps.</aside>
     </div>
   </section>
 
