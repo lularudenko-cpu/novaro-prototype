@@ -520,9 +520,13 @@ body.modal-open { overflow: hidden }
 section.fin { background: var(--block); padding-block: clamp(64px, 8vw, 112px); text-align: center }
 .fin h2 { margin: 0; font-size: clamp(36px, 3.7vw, 54px); font-weight: 600; line-height: 1.08; letter-spacing: -.015em; color: var(--strong) }
 .fin-sub { margin: 18px 0 0; font-size: 19px; color: var(--fg) }
-.fin-bar { margin: 36px auto 0; max-width: 980px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 0; background: var(--surface); border-radius: 14px; padding: 8px; text-align: left; box-shadow: 0 8px 30px rgba(0,0,0,.08) }
+.fin-bar { margin: 36px auto 0; max-width: 1120px; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 0; background: var(--surface); border-radius: 14px; padding: 8px; text-align: left; box-shadow: 0 8px 30px rgba(0,0,0,.08) }
 .fin-f { position: relative; display: grid; align-content: center; gap: 2px; min-height: 60px; padding: 6px 18px; border-right: 1px solid var(--line) }
-.fin-f:nth-child(3) { border-right: 0 }
+.fin-f:nth-child(4) { border-right: 0 }
+.fin-sel { position: relative; display: block }
+.fin-sel select { appearance: none; -webkit-appearance: none; border: 0; padding: 0 22px 0 0; background: none; font: inherit; font-size: 17px; font-weight: 500; color: var(--strong); width: 100%; min-height: 28px; cursor: pointer }
+.fin-sel select:focus-visible { outline: 2px solid var(--strong); outline-offset: 4px; border-radius: 4px }
+.fin-sel::after { content: "▾"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none }
 .fin-f label, .fin-lbl { font-size: 13px; font-weight: 500; color: var(--muted) }
 .fin-f input { border: 0; padding: 0; background: none; font: inherit; font-size: 17px; font-weight: 500; color: var(--strong); width: 100%; min-width: 0; min-height: 28px }
 .fin-f input:focus-visible { outline: 2px solid var(--strong); outline-offset: 4px; border-radius: 4px }
@@ -541,15 +545,13 @@ section.fin { background: var(--block); padding-block: clamp(64px, 8vw, 112px); 
 .fin-go:hover { opacity: .88 }
 .fin-go:focus-visible { outline: 3px solid var(--strong); outline-offset: 3px }
 .fin-go.loading { opacity: .7; cursor: progress }
-.fin-pref { grid-column: 1 / -1; margin: 8px 10px 4px; font-size: 14.5px; color: var(--muted) }
-.fin-pref b { color: var(--strong) }
 .fin-x { margin-left: 6px; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; color: var(--strong); min-height: 32px }
 .fin-note { margin: 18px 0 0; font-size: 15px; color: var(--muted) }
 .fin .ux-note { text-align: left }
 @media (max-width: 860px) {
   .fin-bar { grid-template-columns: 1fr; padding: 6px }
   .fin-f { border-right: 0; border-bottom: 1px solid var(--line); min-height: 64px }
-  .fin-f:nth-child(3) { border-bottom: 0 }
+  .fin-f:nth-child(4) { border-bottom: 0 }
   .fin-go { width: 100%; margin-top: 6px }
   .fin h2 { font-size: 34px } .fin-sub { font-size: 17px }
   .fin-pop .pop-body { left: 0 }
@@ -1585,8 +1587,8 @@ body.ux .ux-note { display: block }
               <button type="button" class="btn sm ghost done" data-close-pop>Готово</button>
             </div>
           </details><span class="fin-msg" id="m-trav2" aria-live="polite"></span></div>
+        <div class="fin-f" id="ff-pref"><label for="pref2">Кемпер</label><span class="fin-sel"><select id="pref2"><option value="">Будь-який</option><option value="COAST">COAST</option><option value="NOMAD">NOMAD</option><option value="HORIZON">HORIZON</option></select></span><span class="fin-msg" aria-live="polite"></span></div>
         <button class="btn fin-go" type="submit"><span>Перевірити наявність</span></button>
-        <p class="fin-pref" id="finPref" hidden>Обрано кемпер: <b id="finPrefName"></b> <button type="button" class="fin-x" id="finPrefX">Скинути</button></p>
       </form>
       <p class="fin-note">Від €120 за добу · Без реєстрації</p>
       <aside class="ux-note"><b>UX · фінальний блок</b>Окремий короткий блок перед футером (ТЗ Юлії від 06.12): заголовок, підзаголовок, одна форма і рядок з ціною. Без фото й повторення переваг. Тон фону темніший за попередню секцію, щоб відділити фінал. Форма синхронізована з першим екраном: дати, мандрівники й обраний кемпер — один спільний стан, тож введене вгорі вже стоїть тут, і навпаки. Без дат за замовчуванням, минулі дати недоступні, повернення не раніше наступного дня після отримання. Якщо змінили дату отримання і повернення стало неможливим, пропонуємо нову дату з тією ж тривалістю. Помилки показуємо під полем. Кнопка запускає той самий пошук, що й перший екран. Мінімальна тривалість оренди <span class="tbd">уточнити</span> (зараз 1 доба).</aside>
@@ -2285,7 +2287,7 @@ body.ux .ux-note { display: block }
     $('to').min = S.from ? addDays(S.from, MIN_N) : t;
     ['from2', 'to2'].forEach(function (id) { $(id).classList.toggle('empty', !$(id).value); });
     var pm = S.pref && model(S.pref);
-    $('finPref').hidden = !pm; if (pm) $('finPrefName').textContent = pm.id;
+    $('pref2').value = S.pref || '';
   };
   function setFrom(v, src) {
     var oldLen = (S.from && S.to) ? days(S.from, S.to) : 0;
@@ -2306,7 +2308,7 @@ body.ux .ux-note { display: block }
     var g = e.target.closest('[data-sug]'); if (g) { e.preventDefault(); setTo(g.dataset.sug); $('barMsg').hidden = true; finErr('ff-to', ''); return; }
     var c = e.target.closest('[data-close-pop]'); if (c) { c.closest('details').open = false; }
   });
-  $('finPrefX').addEventListener('click', function () { S.pref = ''; $('pref').value = ''; save(); window.finSync(); $('to2').focus(); });
+  $('pref2').addEventListener('change', function () { $('pref').value = this.value; $('pref').dispatchEvent(new Event('change')); finErr('ff-trav', ''); if (S.searched) renderCards(); });
   $('miniSearch').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = $('from2').value, t = $('to2').value, td = iso(new Date()), bad = null;
@@ -2316,7 +2318,7 @@ body.ux .ux-note { display: block }
     if (!t) { finErr('ff-to', 'Оберіть дату повернення.'); bad = bad || 'to2'; }
     else if (f && days(f, t) < MIN_N) { finErr('ff-to', 'Повернення має бути хоча б на ' + nd(MIN_N).replace('1 день', 'день') + ' пізніше за отримання.'); bad = bad || 'to2'; }
     var pm = S.pref && model(S.pref);
-    if (pm && people() > pm.cap) { finErr('ff-trav', pm.id + ' розрахований на ' + pm.cap + ' мандрівників. Зменште кількість або скиньте вибір кемпера.'); bad = bad || 'travTxt2'; }
+    if (pm && people() > pm.cap) { finErr('ff-trav', pm.id + ' розрахований на ' + pm.cap + ' мандрівників. Зменште кількість або оберіть інший кемпер.'); bad = bad || 'pref2'; }
     if (bad) { $(bad).focus(); return; }
     var btn = this.querySelector('.fin-go'); btn.classList.add('loading'); btn.setAttribute('aria-busy', 'true'); btn.firstChild.textContent = 'Перевіряємо…';
     setTimeout(function () {
