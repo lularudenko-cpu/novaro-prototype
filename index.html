@@ -253,6 +253,15 @@ header.top a:focus-visible, header.top button:focus-visible, .tb a:focus-visible
 }
 .field.err input { outline: 3px solid var(--strong); outline-offset: 2px; border-radius: 4px }
 .field .msg { display: none }
+/* 08.12: базові стилі полів оформлення (їх бракувало з 26.11: підсумок накривав опції, на телефоні був горизонтальний скрол) */
+.field { display: grid; gap: 6px; min-width: 0 }
+.field label { font-size: 15px; font-weight: 500; color: var(--strong) }
+.field input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--surface); font: inherit; font-size: 16px; color: var(--strong) }
+.field input:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px }
+.field.err .hint { display: none }
+.field.err .msg { display: block; font-size: 13px; font-weight: 600; color: var(--strong) }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px }
+@media (max-width: 600px) { .row2 { grid-template-columns: minmax(0, 1fr) } }
 
 /* кемпери: три великі картки, що накладаються під час прокрутки */
 .status { border: 2px solid var(--strong); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; display: grid; gap: 10px; background: var(--surface) }
@@ -1047,15 +1056,15 @@ footer.fo { background: var(--strong); color: var(--inv); padding-top: clamp(64p
 .back { display: inline-block; margin-bottom: 20px; font-size: 15px }
 .co-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: start; margin-top: 24px }
 .co-main { display: grid; gap: 28px; min-width: 0 }
-.step-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: grid; gap: 18px }
+.step-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) }
 .step-box .n { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase }
-.opt { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; cursor: pointer }
+.opt { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; cursor: pointer }
 .opt:first-of-type { border-top: 0 }
 .opt input { width: 20px; height: 20px; margin-top: 2px }
 .opt .p { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums }
 .opt .d { font-size: 14px; color: var(--muted) }
 .excl { font-size: 14px; border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted) }
-.card-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px }
+.card-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px }
 @media (max-width: 480px) { .card-row { grid-template-columns: 1fr 1fr } .card-row .field:first-child { grid-column: 1 / -1 } }
 .agree { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15px; align-items: start }
 .agree input { width: 20px; height: 20px; margin-top: 2px }
