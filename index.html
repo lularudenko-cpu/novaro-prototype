@@ -672,12 +672,7 @@ section.pc { background: var(--surface) }
 .pc-head { display: grid; gap: 14px; max-width: 760px }
 .pc-head h2 { font-size: 46px; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; color: var(--strong) }
 .pc-head p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--fg) }
-.pc-keys { display: grid; grid-template-columns: repeat(3, 1fr); margin: 36px 0 0 }
-.pc-keys > div { padding: 4px 32px; border-left: 1px solid var(--line) }
-.pc-keys > div:first-child { padding-left: 0; border-left: 0 }
-.pc-keys dt { font-size: 44px; font-weight: 500; line-height: 1.1; color: var(--strong); letter-spacing: -.01em }
-.pc-keys dd { margin: 6px 0 0; font-size: 15px; color: var(--muted) }
-.pc-track { position: relative; margin-top: 44px }
+.pc-track { position: relative; margin-top: 36px }
 .pc-pin .pc-stage { position: sticky; top: calc(var(--hh, 68px) + 12px) }
 .pc-tabs { display: flex; gap: 6px; align-items: flex-end; position: relative; z-index: 1; margin-bottom: -1px }
 .pc-tab { display: inline-flex; gap: 10px; align-items: baseline; min-height: 46px; padding: 12px 22px; border: 1px solid var(--line); border-radius: 12px 12px 0 0; background: var(--bg); color: var(--muted); font: inherit; font-size: 16px; font-weight: 500; line-height: 1.25; text-align: left; cursor: pointer; transition: padding .25s ease, background .25s ease, color .25s ease }
@@ -724,6 +719,7 @@ section.pc { background: var(--surface) }
 .pc-incl2 { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 24px }
 .pc-incl2 li { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 500; color: var(--strong); line-height: 1.3 }
 .pc-incl2 .ico { flex: none }
+@media (prefers-reduced-motion: reduce) { .pc-panel, .pc-panel.on, .pc-tab, .pc-bar i { transition: none; transform: none } }
 @media (max-width: 1100px) { .pc-incl2 { grid-template-columns: repeat(3, 1fr) } }
 @media (max-width: 760px) { .pc-models { grid-template-columns: 1fr; gap: 10px } .pc-models .pm-who { white-space: nowrap } .pc-models li { grid-template-columns: 1fr auto; column-gap: 12px; padding: 16px 18px } .pc-models .pm-from { margin: 0; grid-row: 1 / span 2; grid-column: 2; align-self: center; text-align: right } .pc-models .pm-from b { font-size: 24px } .pc-models .pm-range { grid-column: 1 / -1; margin-top: 4px } .pc-incl2 { grid-template-columns: 1fr 1fr; gap: 12px 16px } .pc-incl2 li { font-size: 14px } }
 .pc-tbl, .pc-ins { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
@@ -767,8 +763,6 @@ section.pc { background: var(--surface) }
 .pc-cancel b { font-size: 34px; font-weight: 500; color: var(--strong); line-height: 1.1; font-variant-numeric: tabular-nums }
 .pc-cancel small { font-size: 13.5px; color: var(--muted) }
 .pc-ret { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px }
-.pc.js .pc-keys { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease }
-.pc.js .pc-keys.pc-vis { opacity: 1; transform: none }
 .pc-sheet h3 { font-size: 17px; font-weight: 500; color: var(--strong); margin: 22px 0 8px }
 .pc-sheet p { margin: 0 0 8px; font-size: 15px; line-height: 1.5 }
 .pc-sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
@@ -779,11 +773,6 @@ section.pc { background: var(--surface) }
 @media (max-width: 1100px) { .pc-grid { gap: 40px } .pc-panels { padding: 30px 28px 24px } .pc-incl { grid-template-columns: 1fr } .pc-steps { grid-template-columns: 1fr; gap: 14px } .pc-steps li { grid-template-columns: 30px 1fr; column-gap: 12px } .pc-steps li > :not(.ico) { grid-column: 2 } .pc-steps .ico { grid-row: 1 / span 3; margin: 0 } .pc-steps li:not(:last-child)::after { top: 30px; bottom: -12px; left: 11px; right: auto; width: 1px; height: auto } }
 @media (max-width: 860px) {
   .pc-head h2 { font-size: 34px }
-  .pc-keys { grid-template-columns: 1fr; gap: 14px; margin-top: 28px }
-  .pc-keys > div, .pc-keys > div:first-child { padding: 0 0 14px; border-left: 0; border-bottom: 1px solid var(--line) }
-  .pc-keys > div:last-child { border-bottom: 0; padding-bottom: 0 }
-  .pc-keys dt { font-size: 32px }
-  .pc-keys dd { margin: 4px 0 0 }
   .pc-cancel .per { min-height: 2.9em }
   .pc-track { margin-top: 32px }
   .pc-grid, .pc-grid.pc-eq { grid-template-columns: 1fr; gap: 32px }
@@ -807,7 +796,6 @@ section.pc { background: var(--surface) }
   .pc-cancel li { padding-right: 10px }
 }
 @media (max-width: 420px) { .pc-incl { grid-template-columns: 1fr } }
-@media (prefers-reduced-motion: reduce) { .pc.js .pc-keys { opacity: 1; transform: none; transition: none } .pc-panel, .pc-panel.on, .pc-tab, .pc-bar i { transition: none; transform: none } }
 /* ---------- NOVARO READY ---------- */
 .rd { --hh: 68px; --d: 0; background: #f2efe9; color: #1d1d1d }
 .rd-track { position: relative; height: calc(100svh - var(--hh) + 80vh) }
@@ -1292,13 +1280,8 @@ body.ux .ux-note { display: block }
       <div class="pc-head">
         <span class="eyebrow">Prices & terms</span>
         <h2 id="h-price">Clear prices. No hidden costs.</h2>
-        <p>You see the full rental price before you pay. Everything essential is included, and you choose any extras yourself.</p>
+        <p>You see the full rental price before you pay, with no mandatory fees on top. Everything essential is included, and you choose any extras yourself.</p>
       </div>
-      <dl class="pc-keys">
-        <div><dt>€0</dt><dd>hidden mandatory fees</dd></div>
-        <div><dt>Unlimited</dt><dd>No per-kilometre charges</dd></div>
-        <div><dt>24/7</dt><dd>Support on the road</dd></div>
-      </dl>
 
       <div class="pc-track">
         <div class="pc-stage">
@@ -2190,12 +2173,6 @@ body.ux .ux-note { display: block }
       '<h3>Price</h3><p>' + TB + '.</p><h3>Booking in advance</h3><p>How and when to arrange it: ' + TB + '.</p></div>'; }
   };
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-pc]'); if (b) openSheet(PC[b.dataset.pc](), false); });
-  (function () {
-    var sec = $('price'); if (!sec || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    sec.classList.add('js');
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('pc-vis'); io.unobserve(e.target); } }); }, { threshold: .15 });
-    io.observe(sec.querySelector('.pc-keys'));
-  })();
   /* ---------- Ціна й умови: папка з вкладками ---------- */
   (function () {
     var sec = $('price'), track = sec.querySelector('.pc-track'), stage = sec.querySelector('.pc-stage'), folder = sec.querySelector('.pc-folder');
