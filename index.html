@@ -710,6 +710,22 @@ section.pc { background: var(--surface) }
 .pc-link::after { content: "→"; transition: transform .15s }
 .pc-link:hover { text-decoration: underline; text-underline-offset: 4px } .pc-link:hover::after { transform: translateX(3px) }
 .pc-link:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px; border-radius: 4px }
+.pc-rate-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap }
+.pc-rate-head h3 { margin: 0 }
+.pc-models { list-style: none; padding: 0; margin: 14px 0 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
+.pc-models li { display: grid; gap: 4px; align-content: start; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg) }
+.pc-models .pm-who { font-size: 13px; color: var(--muted); letter-spacing: .02em }
+.pc-models .pm-name { font-size: 20px; font-weight: 600; letter-spacing: .04em; color: var(--strong) }
+.pc-models .pm-from { margin-top: 8px; font-size: 15px; color: var(--fg) }
+.pc-models .pm-from b { font-size: 30px; font-weight: 500; color: var(--strong); font-variant-numeric: tabular-nums }
+.pc-models .pm-range { font-size: 13.5px; color: var(--muted) }
+.pc-inc2 { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 14px }
+.pc-inc2 h4 { margin: 0 }
+.pc-incl2 { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 24px }
+.pc-incl2 li { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 500; color: var(--strong); line-height: 1.3 }
+.pc-incl2 .ico { flex: none }
+@media (max-width: 1100px) { .pc-incl2 { grid-template-columns: repeat(3, 1fr) } }
+@media (max-width: 760px) { .pc-models { grid-template-columns: 1fr; gap: 10px } .pc-models .pm-who { white-space: nowrap } .pc-models li { grid-template-columns: 1fr auto; column-gap: 12px; padding: 16px 18px } .pc-models .pm-from { margin: 0; grid-row: 1 / span 2; grid-column: 2; align-self: center; text-align: right } .pc-models .pm-from b { font-size: 24px } .pc-models .pm-range { grid-column: 1 / -1; margin-top: 4px } .pc-incl2 { grid-template-columns: 1fr 1fr; gap: 12px 16px } .pc-incl2 li { font-size: 14px } }
 .pc-tbl, .pc-ins { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
 .pc-tbl th, .pc-tbl td { padding: 14px 0; border-bottom: 1px solid var(--line); text-align: right; font-size: 17px; font-weight: 500; color: var(--strong) }
 .pc-tbl thead th { font-size: 13px; font-weight: 400; color: var(--muted); padding-top: 0 }
@@ -1290,37 +1306,30 @@ body.ux .ux-note { display: block }
             <div class="pc-tabs" role="tablist" aria-label="Prices & terms"><button type="button" class="pc-tab" role="tab" id="pc-t1" aria-controls="pc-p1" aria-selected="true" tabindex="0"><span class="n">01</span>Rental price</button><button type="button" class="pc-tab" role="tab" id="pc-t2" aria-controls="pc-p2" aria-selected="false" tabindex="-1"><span class="n">02</span>Insurance & deposit</button><button type="button" class="pc-tab" role="tab" id="pc-t3" aria-controls="pc-p3" aria-selected="false" tabindex="-1"><span class="n">03</span>Rental terms</button></div>
             <div class="pc-panels">
               <div class="pc-panel on" role="tabpanel" id="pc-p1" aria-labelledby="pc-t1" tabindex="0">
-                <div class="pc-grid">
-                  <div class="pc-col">
-                    <h3>Seasonal rates</h3>
-                    <div class="tbl-wrap">
-            <table class="pc-tbl">
-              <thead><tr><th scope="col">Model</th><th scope="col">Low season</th><th scope="col">Mid season</th><th scope="col">High season</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">COAST</th><td>€120</td><td>€145</td><td>€175</td></tr>
-                <tr><th scope="row">NOMAD</th><td>€150</td><td>€180</td><td>€215</td></tr>
-                <tr><th scope="row">HORIZON</th><td>€190</td><td>€225</td><td>€265</td></tr>
-              </tbody>
-            </table>
-          </div>
-                    <p class="pc-note">Prices are per night. The exact total depends on the model and your travel dates.</p>
-                    <button type="button" class="pc-link" data-pc="season" aria-haspopup="dialog">More about seasonal rates</button>
-                  </div>
-                  <div class="pc-col">
-                    <h4>Already included in the price</h4>
-                    <ul class="pc-incl">
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 12h18"/></svg><span><b>Bedding & towels</b><small>Fresh bed linen and towels for every traveller.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 9h2M20 9h2M9 5h6"/></svg><span><b>Equipped kitchen</b><small>Appliances, dishes and the cooking basics.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-2 6H5z"/><path d="M5 12v8M19 12v8"/></svg><span><b>Camping gear</b><small>Grill, table, camping chairs and awning.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5.5-6"/></svg><span><b>Preparation & cleaning</b><small>Preparation to the NOVARO READY standard and standard cleaning after return.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span><b>Basic insurance</b><small>Insurance cover is already included in the rental price.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>Support on the road</b><small>Help with the unexpected, 24/7.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21l3-18M17 21l-3-18M12 7v2M12 12v2M12 17v2"/></svg><span><b>Unlimited mileage</b><small>No extra charge per kilometre.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.5" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="19" cy="10.5" r="1.8"/><path d="M8.5 18c0-3 2-5.5 4.5-5.5s4 2 4 4.2c0 2-1.5 2.8-3 2.3-1-.3-1.8-.3-2.8.1-1.6.6-2.7-.2-2.7-1.1z"/></svg><span><b>Up to two dogs free</b><small>Bring your pets along.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span><b>Travel across Europe</b><small>You can drive outside Portugal under the rental terms.</small></span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span><b>Personal manager</b><small>Help with the practical details and support throughout. <span class="tbd">format to confirm</span></small></span></li>
-          </ul>
-                  </div>
+                <div class="pc-rate-head">
+                  <h3>Price per night</h3>
+                  <button type="button" class="pc-link" data-pc="season" aria-haspopup="dialog">More about seasonal rates</button>
+                </div>
+                <ul class="pc-models">
+<li><span class="pm-who">For couples</span><b class="pm-name">COAST</b><span class="pm-from">from <b>€120</b> / night</span><span class="pm-range">€120–175 depending on season<span class="tip"><button type="button" class="tip-btn" aria-label="Seasonal rates for COAST" aria-describedby="tip-coast">i</button><span class="tip-box" role="tooltip" id="tip-coast"><span>Low season</span><b>€120</b><span>Mid season</span><b>€145</b><span>High season</span><b>€175</b></span></span></span></li>
+<li><span class="pm-who">Family of up to 4</span><b class="pm-name">NOMAD</b><span class="pm-from">from <b>€150</b> / night</span><span class="pm-range">€150–215 depending on season<span class="tip"><button type="button" class="tip-btn" aria-label="Seasonal rates for NOMAD" aria-describedby="tip-nomad">i</button><span class="tip-box" role="tooltip" id="tip-nomad"><span>Low season</span><b>€150</b><span>Mid season</span><b>€180</b><span>High season</span><b>€215</b></span></span></span></li>
+<li><span class="pm-who">For 4 adults</span><b class="pm-name">HORIZON</b><span class="pm-from">from <b>€190</b> / night</span><span class="pm-range">€190–265 depending on season<span class="tip"><button type="button" class="tip-btn" aria-label="Seasonal rates for HORIZON" aria-describedby="tip-horizon">i</button><span class="tip-box" role="tooltip" id="tip-horizon"><span>Low season</span><b>€190</b><span>Mid season</span><b>€225</b><span>High season</span><b>€265</b></span></span></span></li>
+                </ul>
+                <p class="pc-note">The exact total depends on the model and your travel dates. You see it before you pay.</p>
+                <div class="pc-inc2">
+                  <h4>Already included in the price</h4>
+                  <ul class="pc-incl2">
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 12h18"/></svg><span>Bedding & towels</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 9h2M20 9h2M9 5h6"/></svg><span>Equipped kitchen</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-2 6H5z"/><path d="M5 12v8M19 12v8"/></svg><span>Camping gear</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5.5-6"/></svg><span>Preparation & cleaning</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span>Basic insurance</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Support on the road</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21l3-18M17 21l-3-18M12 7v2M12 12v2M12 17v2"/></svg><span>Unlimited mileage</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.5" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="19" cy="10.5" r="1.8"/><path d="M8.5 18c0-3 2-5.5 4.5-5.5s4 2 4 4.2c0 2-1.5 2.8-3 2.3-1-.3-1.8-.3-2.8.1-1.6.6-2.7-.2-2.7-1.1z"/></svg><span>Up to two dogs free</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>Travel across Europe</span></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Personal manager</span></li>
+                  </ul>
                 </div>
                 <div class="pc-dep"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><p>Basic insurance is included. The deposit is <b>€1 000</b> with basic or <b>€300</b> with extended insurance.</p><button type="button" class="pc-link" data-pc-go="1">More about insurance and the deposit</button></div>
               </div>
